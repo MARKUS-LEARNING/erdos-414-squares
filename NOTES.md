@@ -446,5 +446,5 @@ Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete e
 - **The sanity check** passed (data/regime3/lay_checks.txt (d)).
 - **Theorem R / Corollary D now rest on elementary facts only:** Chebyshev, Mertens' first theorem, Stirling, Rankin, plus Lean-checked lemmas. Still Proved (informal) and unreviewed.
 - **Next:**
-  - re-read the whole of D_full_proof §0–14 as a single argument and write a clean v2 (one document, no addenda) for an expert;
+  - clean v2 written: theory/D_proof_v2.md (one document, no addenda; §8 says where an expert should look hardest);
   - optionally formalize Lemma P's combinatorial core.
