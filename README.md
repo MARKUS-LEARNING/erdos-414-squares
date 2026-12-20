@@ -34,7 +34,7 @@ Every claim carries one status label:
 | Bridge: if k², …, (k+m−1)² have no feeders, then Li's frontier satisfies \|W_{k,s}\| ≥ 2 for s < m, so d(k) ≥ m. | **Formalized** (`frontier_two_le`, `lean/E414/AnnularDynamics.lean`) |
 | Every feeder offset d = τ(n) of a square is even. | **Formalized** (`feeder_offset_even`, `lean/E414/Feeders.lean`) |
 | Kill lemma: if v_q(N) = ℓ − 1 and ℓ ∤ d, then τ(N) ≠ d. | **Formalized** (`lean/E414/Kill.lean`) |
-| **Theorem B2 (candidate):** for every m, infinitely many runs of m consecutive feederless squares exist; hence limsup d(k) = ∞. | **Proved (informal), under audit.** See branch `b2-audit` (theory/B2_feederless_runs.md). It relies on Li Prop 8.4 (erratum-corrected Henriot) and Shiu 1980. **Not expert-reviewed** |
+| **Theorem B2 (candidate):** for every m, infinitely many runs of m consecutive feederless squares exist; hence limsup d(k) = ∞. | **Proved (informal), under audit.** See `theory/B2_feederless_runs.md` and `theory/B2_quantitative.md` (merged via PR #1, 2026-12-20). It relies on Li Prop 8.4 (erratum-corrected Henriot) and Shiu 1980. **Not expert-reviewed** |
 | About 34% of squares have no feeder; runs of feederless squares look geometric (ratio about ⅓), longest run 11 for j ≤ 10⁶; feeder counts depend strongly on j mod 120. | Observed (pre-registered P8–P12 passed; two independent programs) |
 | 99.77% of feeder offsets are 5-smooth. | Observed (j ∈ [5·10⁵, 5.4·10⁵]) |
 | Collapse depth to k ≤ 2·10⁵: mean 16.98 on (10⁵, 2·10⁵]; max 141. | Observed (pre-registered P14–P17 passed) |
@@ -54,7 +54,7 @@ We searched Li ([arXiv:2606.17926](https://arxiv.org/abs/2606.17926)), Mian–Si
 | `README.md` | This overview and the status of every claim |
 | `NOTES.md` | The full research log, with tables, caveats and every correction |
 | `MANIFEST.md` | How each data file was produced: exact command, bound, runtime, cross-check |
-| `theory/` | Manuscripts. `B2_feederless_runs.md` (theorem candidate, under audit in PR #1) |
+| `theory/` | Manuscripts. `B2_feederless_runs.md` (theorem candidate, audit v1) and `B2_quantitative.md` (runs of length (log X)^{1/3−ε}, candidate) |
 | `lean/` | Lean 4 project (`lake build`). See `lean/README.md` for the theorem list |
 | `predictions/` | **Frozen** pre-registrations plus `SHA256SUMS`. Never edited; they keep the file paths in use at freezing time (see `docs/PATHS.md`) |
 | `corrections/` | Dated correction notes. Each points to what it corrects |
