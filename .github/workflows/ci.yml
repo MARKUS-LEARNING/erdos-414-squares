@@ -35,6 +35,9 @@ jobs:
           #print axioms Erdos414.avoid_data
           #print axioms Erdos414.finite_offset_avoidance
           #print axioms Erdos414.limsup_depth_of_tail
+          #print axioms Erdos414.kill_shifted_square
+          #print axioms Erdos414.coincidence_classification
+          #print axioms Erdos414.prime_pow_dvd_of_dvd_card_divisors
           EOF
           lake env lean /tmp/Axioms.lean | tee /tmp/axioms.txt
           ! grep -q sorryAx /tmp/axioms.txt

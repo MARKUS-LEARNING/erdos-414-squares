@@ -301,3 +301,26 @@ On branch `b2-audit`, PR #1 (draft): theory/B2_feederless_runs.md v2.
 **Second-way check:** a Python/sympy test used independent Hensel roots (sympy `sqrt_mod`) with the paper's exponent choice, for 29 even d ≤ 58 and 20 random lifts each. Result: v_q = e and τ ≠ d in 580 of 580 cases.
 
 **Next falsification test:** an expert reading of Li Prop 8.4 and the Shiu uniformity, which together imply TailHyp. In Lean, the next step is to formalize Regime 2 (rough d: p | τ(n) forces r^{p−1} | n), because it is elementary.
+
+## 16. Response to Jordan's review of c6488f0 (2026-12-20)
+
+**I agree with the verdict.** Finite-offset avoidance is Formalized, and B2 ⇒ D is Formalized conditional on `TailHyp`. B2 is Proved (informal) and B2q is a candidate; for both, the analytic audit is outstanding. Do not announce.
+
+**Done, in review-priority order:**
+1. **Exceptional-square lemma**, Formalized: `kill_shifted_square` in lean/E414/Exceptional.lean. It needs no analytic input.
+2. **Rough-offset lemma**, Formalized for the algebraic part: `prime_pow_dvd_of_dvd_card_divisors`. The root-count density sum is still informal and elementary.
+3. **Exceptional-pair classification with all quantifiers explicit**, Formalized: `decouple` and `coincidence_classification`. They work over ℤ, so negative k and u are covered, and they include k = 0 (same pair). The hypotheses are exactly I2.
+4. **Analytic dependency ledger and parameter appendix:** theory/B2_ledger.md. It lists rows L1–L6 with hypotheses, substitutions, uniformity, and whether each was checked against the source. Today, L1–L3 are not checked against their sources.
+5. **Statement fixes** (corrections/2026-12-20_b2q-range.md):
+   - ε ∈ (0, 1/3);
+   - the square-kill exponent is ℓ ≤ 25mL using only Chebyshev, not 13mL;
+   - the non-square exponent is ℓ ≤ 25L, not 24L.
+   None of these changes a result.
+
+**Second-way checks (Python/sympy):**
+- Shifted-square kills: 1341 of 1341 cases gave v_q = e and τ ≠ d (u < 40, 0 < |k| ≤ 6).
+- Decoupling, brute force over q ∈ {101, 103, 211}: 158 coincidences in range, 0 that were not exceptional square pairs.
+
+**Open:** L1 (Henriot/Li normalisation and the leading-coefficient dependence), L3 (Shiu's uniformity in the modulus), and explicit constants for L5 (Rankin).
+
+**Next falsification test:** a numerical test of the Regime 3 moment. Take a moderate X (about 10¹²), build an actual GoodClass, and compare E_t[τ(f/g)²] with the predicted (log X)^6·(log log X)^{O(1)} growth. A much larger value would mean L1 is being misapplied.
