@@ -257,3 +257,9 @@ Full write-up: theory/B2_feederless_runs.md.
 - "Independence via the second moment" (review 3): not needed. B1 now follows from B2.
 
 **Next falsification test:** the doc's §8 lists what would break the proof. The highest-value check is an expert reading of the Henriot specialisation (§5).
+
+**Orbit-prefix spot check (review priority 1).**
+- orb3 logs 14,491 orbit checkpoints from 1 to 4.86·10¹¹ (data/orb3_states.txt).
+- code/chainver.c re-walks a segment with τ computed by factoring each term: trial division, deterministic Miller–Rabin, Pollard rho. This is a different algorithm from orb3's sieve.
+- Result: 241 of 241 segments landed exactly on the next checkpoint, 276.7M steps in total. The sample was 240 random segments (seed 414) plus the segment containing the exit 2·478205² and both new squares.
+- Status: Observed for those segments (about 1.7% of the chain). The full chain would take about 12 h on 4 cores and is not yet done.

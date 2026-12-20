@@ -1,0 +1,3 @@
+segments ok=81 bad=0 steps=93170812
+segments ok=80 bad=0 steps=91805406
+segments ok=80 bad=0 steps=91704300
