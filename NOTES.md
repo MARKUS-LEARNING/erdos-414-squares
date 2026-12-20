@@ -211,3 +211,16 @@ Caution: mean d / mean ln k is 1.434, 1.479, 1.427 over the decades 10³–10⁴
 | D (limsup d = ∞) | Conjectured (true trivially if #414 is false) |
 
 **Next falsification test:** measure the block probabilities P(m consecutive feederless) against the product of class-conditional rates (mod 840), for m = 2..6 on 10⁵ < j ≤ 10⁶. A clear excess or deficit in long blocks would refute the class-conditional independence model.
+
+## 12. New square pair on the orbit of 1 (2026-12-20)
+
+**Observed:** the orbit of 1 hits 676284² = 457360048656 and 676289² = 457366811521, its 20th and 21st squares. There are no other squares between 1.85·10⁹ and 4.6·10¹¹.
+- Mechanism, as Conjecture A describes: a highway exit at 2s² with s = 478205 = 5·7·13·1051 (odd, τ(s²) = 81), then 67 steps up to k², gap g = k² − 2s² = 4606. Then 435,757 steps from k² to the odd square 676289².
+- Two methods: orb3 (C sieve) found it. A sympy re-walk of 2s² → k² → 676289² reproduces both hits and the same step count (code/walk_check.py).
+- What only one program checks: that 2s² lies on the orbit of 1. orb3 itself is cross-checked against orb2 to 10¹⁰ and verify.py to 10⁸.
+
+**Pre-registration A (PREREG_2026-12-20.md, frozen) partial check, run at 4.6·10¹¹ of 10¹².** Not final; the file is unedited.
+- P1 (one to three new pairs by 10¹²): one pair so far. Consistent.
+- P3 (k ≡ 0 mod 4, probability 0.75): yes.
+- P4 (g < 10⁴, and at least half of new hits have g ≤ 1500): g = 4606. That is < 10⁴, but it is not in candidates_1e11_1e13.csv. 0 of 1 so far.
+- P7 (hit rate falls with gap): this hit is in the ≥ 2000 bin.
