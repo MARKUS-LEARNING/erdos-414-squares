@@ -31,6 +31,10 @@ jobs:
           #print axioms Erdos414.frontier_two_le
           #print axioms Erdos414.feeder_offset_even
           #print axioms Erdos414.card_divisors_ne_of_valuation
+          #print axioms Erdos414.hensel_sq
+          #print axioms Erdos414.avoid_data
+          #print axioms Erdos414.finite_offset_avoidance
+          #print axioms Erdos414.limsup_depth_of_tail
           EOF
           lake env lean /tmp/Axioms.lean | tee /tmp/axioms.txt
           ! grep -q sorryAx /tmp/axioms.txt
