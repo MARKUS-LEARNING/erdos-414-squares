@@ -7,3 +7,4 @@ import E414.Avoidance
 import E414.Exceptional
 import E414.LocalFactor
 import E414.Diagonal
+import E414.RootCount
