@@ -46,6 +46,8 @@ jobs:
           #print axioms Erdos414.count_interval_le_gen
           #print axioms Erdos414.rho_mul_le
           #print axioms Erdos414.count_prime_pow_le
+          #print axioms Erdos414.count_interval_le_class
+          #print axioms Erdos414.rhoClass_le
           #print axioms Erdos414.exists_good_choice_sum
           #print axioms Erdos414.pow_succ_le_choose
           EOF
