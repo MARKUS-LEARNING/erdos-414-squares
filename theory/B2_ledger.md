@@ -150,3 +150,5 @@ an absolute constant, uniform in a = v_p(d). The factor (1 − ρ(p)/p) is ≤ 1
 The Regime 3 non-square sum is then Σ_{d>D₁} (log X)^{6+o(1)}·d^{o(1)}/d² = (log X)^{6−12+o(1)} → 0, which is I6 unchanged. **L2 is no longer needed.** Li's sharper 𝔇_C(d) would only improve constants.
 
 **Update (same day).** The bound has been sharpened to ρ(p^ν) ≤ **2**·p^{⌊ν/2⌋}, uniformly for all p including 2. The proof is one step: if x₀ and y are both roots, p^ν | (y − x₀)(y + x₀), so p^{⌈ν/2⌉} divides one factor; each of the two residue classes mod p^{⌈ν/2⌉} holds p^{⌊ν/2⌋} values below p^ν. This is **Formalized** as `sqrt_count_le` (lean/E414/LocalFactor.lean). The local constant becomes C₀ = 1 + Σ 2(ν+1)²2^{⌊ν/2⌋−ν} = 115.
+
+**Regime 2 root count is also Formalized.** `sqrt_count_le_of_root`: given any root x₀ ≠ 0 with e = v_p(2x₀) ≤ ν, there are at most 2p^e roots mod p^ν. When v_p(d) = a < ν, this gives e = a/2 + [p = 2], hence ≤ 4p^{a/2}, the bound B2 §5 uses. Python check: 0 violations across all roots for p ≤ 7, p^ν ≤ 5000, −50 ≤ d < 300.
