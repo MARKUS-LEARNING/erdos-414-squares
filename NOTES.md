@@ -157,3 +157,14 @@ Computed twice: feed3 (C, incremental sieve) and sympy factorization on 40 rando
 
 **Open:** B1, B2, limsup d = ∞. The bridge E_k → d(k) is not yet in Lean (AnnularDynamics.lean).
 **Next falsification test:** freeze a local-density model of P(feederless | j mod M) fitted on j ≤ 10⁶, then test it on 10⁶ < j ≤ 1.2·10⁶ (D ≥ 6912 is needed there). Separately, check whether the best class's mean keeps falling as M grows (mod 2520, 27720).
+
+**Pre-registered depth tests (predictions/PREREG_2026-12-20c_depth.md)** on 10⁵ < k ≤ 2·10⁵. Fixed ann.c, 22 min, exit 0. The first 10⁵ rows are identical to the old file.
+
+| | prediction | result | verdict |
+|---|---|---|---|
+| P14 | mean d ∈ [16.9, 18.1] | 16.98 | pass (low edge; point estimate was 17.5) |
+| P15 | P(d ≤ 5) ∈ [0.205, 0.235] | 0.229 (was 0.238 on 5·10⁴–10⁵) | pass |
+| P16 | max d ∈ [120, 230] | 141 | pass |
+| P17 | d(k) ≥ feederless run, 0 violations | 0 | pass (consistency) |
+
+Caution: mean d / mean ln k is 1.434, 1.479, 1.427 over the decades 10³–10⁴, 10⁴–10⁵, 10⁵–2·10⁵. Growth is real (P15 falling), but "1.47 ln k" is a rough fit, not a law. A form a·ln k + b, or a slower rate, is not excluded.
