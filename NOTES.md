@@ -324,3 +324,18 @@ On branch `b2-audit`, PR #1 (draft): theory/B2_feederless_runs.md v2.
 **Open:** L1 (Henriot/Li normalisation and the leading-coefficient dependence), L3 (Shiu's uniformity in the modulus), and explicit constants for L5 (Rankin).
 
 **Next falsification test:** a numerical test of the Regime 3 moment. Take a moderate X (about 10¹²), build an actual GoodClass, and compare E_t[τ(f/g)²] with the predicted (log X)^6·(log log X)^{O(1)} growth. A much larger value would mean L1 is being misapplied.
+
+## 17. Regime 3 falsification test and source check (2026-12-20)
+
+- **P18 (pre-registered, sha bb6f5a37…): FAILED, 14 of 15 rows.**
+  - The test: does the leading coefficient M act on E τ(n²−d)² only through local factors?
+  - Within u64 values (log V ≈ 43), local-factor effects are **damped**: R_obs ≈ R_pred^κ with κ̄ ≈ 0.85.
+  - The damping is never in the dangerous direction. No moment exceeded the local prediction by more than 7%.
+  - Details: predictions/RESULT_2026-12-20_p18.md.
+- **P19 (pre-registered before its data): INCONCLUSIVE.** κ̄ = 0.845 → 0.856 → 0.866 as V grows. That direction fits finite-size damping, but each step is below the 0.03 threshold.
+- **Source check** (theory/B2_ledger.md §4):
+  - Henriot's erratum makes the constants depend only on g, α, δ, A, B, so M enters only through ‖Q‖^δ.
+  - Audit point 1, the ρ̆ normalisation, is resolved for irreducible Q: ρ̆(a) = κ(a)ρ(a) by counting.
+  - Shiu's uniformity was checked against a 2025 restatement.
+- **Open:** L2 (Li's Lemma 8.5 at p | 2d); the original Shiu paper; outside expert review.
+- **Next falsification test:** check B2's conclusion directly. Pre-register that, in the GoodClass for S = small smooth offsets, the fraction of fully feederless blocks of length m is higher than in a random class, by the factor the Regime 1 kills predict. Then measure it with feed3.

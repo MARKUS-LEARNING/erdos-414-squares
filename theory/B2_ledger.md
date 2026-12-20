@@ -90,3 +90,42 @@ All three tend to 0 for m ≤ (log X)^{1/3}.
 ## 3. Statement corrections
 
 See corrections/2026-12-20_b2q-range.md. B2q holds for 0 < ε < 1/3. For ε ≥ 1/3, m(X) is eventually 0 and the statement is empty. This is credited to Jordan's review of c6488f0.
+
+
+## 4. Source check of L1 and L3 (2026-12-20, later the same day)
+
+**L1, Henriot erratum, New Theorem 5.** Read from the Cambridge PDF. Its text extraction is partly garbled, so the symbols below are inferred where noted.
+- The implied constant and c₀ depend **only on g, α, δ, A, B**. The range is x ≥ c₀‖Q‖^δ with x^α < y ≤ x.
+  So the leading coefficient M²/g and the discriminant 4dM² enter **only** through ‖Q‖^δ, which is our I9, and through the local factors.
+- The erratum's correction concerns primes p | a*D*. The bound (2·5), which replaces ρ̆ by ρ, holds only for p ∤ a*D*.
+- **Normalisation, audit point 1: resolved for non-square d.** With d not a square, f/g = ((c+Mt)² − d)/g is irreducible over ℚ, so r = 1.
+  Display (0·1) then reduces to "a | R(n)", because the condition on ∏_{j≠i} a_j is vacuous.
+  (0·2) is ρ̆(a) = #{n mod aκ(a) : a | R(n)}. That condition depends only on n mod a, so ρ̆(a) = κ(a)·ρ(a). Hence ρ̆(a)/(aκ(a)) = ρ(a)/a **exactly**, for any integer κ(a) ≥ 1.
+  Status: Proved (informal, elementary), given our reading of the garbled (0·1). An expert should confirm the wording.
+- **Hypotheses for f/g, audit point 2.**
+  - primitive (by construction);
+  - irreducible (d is not a square);
+  - no fixed prime divisor: a fixed prime would have to be ≤ deg = 2, and p = 2 is not fixed because c + Mt alternates parity (M is odd);
+  - F = τ² is in the Nair–Tenenbaum class, since it is submultiplicative and τ² ≪ n^ε.
+  Status: Proved (informal).
+- **Still open in L1:** evaluating the main term at p | 2d, where ρ(p^ν) can be as large as about 2p^{ν/2}. We take this from Li's Lemma 8.5 (row L2), which we have not yet checked against its source.
+
+**L3, Shiu 1980, Theorem 1.** Checked against the restatement in arXiv 2508.17217 (Thm 1.1), not the original paper:
+- f ≥ 0 multiplicative, f(p^l) ≤ A₁^l, f(n) ≤ A₂(ε)n^ε;
+- (a, k) = 1, k < y^{1−α}, x^κ ≤ y ≤ x;
+- bound ≪ y/(φ(k) log x) · exp(Σ_{p≤x, p∤k} f(p)/p).
+- The stated dependence is on α, κ, ε, A₁, A₂ only, not on k or a.
+
+Our use:
+- f = τ⁴ (A₁ = 16), so the bound is ≪ (k/φ(k))·(log x)^{15} per term.
+- k = M/g_± = X^{o(1)} < y^{1−α}.
+- Coprimality: g_± = gcd(A, M) for L = A + Mt, so (A/g_±, M/g_±) = 1.
+
+Status: consistent with the uniformity we need. The original paper has not been read.
+
+**Net:** of the three open audit points in B2 §7:
+- point 1 is resolved for the case where it is used (irreducible Q);
+- point 2 is checked;
+- point 3 is checked against a secondary source.
+
+What remains: L2 (Li's Lemma 8.5 at p | 2d), the original Shiu paper, and an outside expert.
