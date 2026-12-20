@@ -42,6 +42,7 @@ jobs:
           #print axioms Erdos414.sqrt_count_le_of_root
           #print axioms Erdos414.kill_diagonal_block
           #print axioms Erdos414.sqrt_count_le_val
+          #print axioms Erdos414.landreau_weak
           EOF
           lake env lean /tmp/Axioms.lean | tee /tmp/axioms.txt
           ! grep -q sorryAx /tmp/axioms.txt

@@ -411,4 +411,5 @@ Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete e
   - write R3_elementary §4's CRT layer-cake as a Lean statement;
   - have an expert check the whole chain.
 - **Falsification attempt on Lemma L (done):** 37,145 structured n ≤ 10^{18} (Hardy–Ramanujan numbers, optionally times one or two large primes), 0 failures, worst ratio 0.75 (data/regime3/lay_checks.txt (c)).
-- **Next falsification test:** formalize Lemma L (a Lean proof is the strongest check). Then pre-register a numeric check of R3_elementary Lemma 4.1's valuation tail on real CRT classes (P23).
+- **Lemma L Formalized (weak form):** `landreau_weak`, τ(n) ≤ 64τ(e)⁸ with e⁴ ≤ n (lean/E414/Landreau.lean, standard axioms). It removes Lay's paper from the inputs; K becomes 2^{32}+3 (R3_elementary §8). The inputs left are textbook (Siegel–Walfisz, Mertens, Chebyshev, Rankin) plus the informal CRT counting.
+- **Next falsification test:** Then pre-register a numeric check of R3_elementary Lemma 4.1's valuation tail on real CRT classes (P23).

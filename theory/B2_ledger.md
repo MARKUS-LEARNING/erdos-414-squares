@@ -211,4 +211,4 @@ The price is (log X)^{2^{28}} in place of (log X)^{6} or (log X)^{15}. We absorb
 | L4 Siegel–Walfisz | still used (textbook) |
 | L5 smooth numbers | Rankin's trick, elementary; R3_elementary §5 table |
 | L6 Chebyshev | still used (textbook) |
-| L7 (new) Lay 2018 Thm 1.1 | elementary; statement and proof outline read on ar5iv; numerically checked for n ≤ 10⁸; Lean formalization is the next target |
+| L7 (new) Lay 2018 Thm 1.1 | elementary; statement and proof outline read on ar5iv; numerically checked for n ≤ 10⁸. **Superseded the same day** by our own `landreau_weak` (Formalized, τ(n) ≤ 64τ(e)⁸ with e⁴ ≤ n), with K = 2^{32}+3 (R3_elementary §8) |

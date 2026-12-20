@@ -137,3 +137,23 @@ for m ≤ (log X)^{1−ε}.
 ## 7. Novelty
 
 We did not find, in the sources we could reach, a result giving unbounded, or (log k)^{1−ε}, collapse depth for Erdős #414. The method (Landreau-type pointwise bound plus CRT counting) is standard in analytic number theory. Applying it here to remove Henriot/Shiu is routine for an expert. The point of this note is that the remaining dependency list becomes textbook-level.
+
+## 8. Addendum (same day): Lemma L is now Formalized, in a weak form
+
+`lean/E414/Landreau.lean` proves **`landreau_weak`** (Formalized, standard axioms only): every n ≠ 0 has a divisor e with e⁴ ≤ n and τ(n) ≤ 64·τ(e)⁸.
+
+*Proof idea.*
+- Primes with exponent a ≥ 4 contribute p^{⌊a/4⌋} to e, and a + 1 ≤ (⌊a/4⌋ + 1)³.
+- Primes with exponent ≤ 3 are handled by `quarter_subset`: take about a quarter of them, chosen as the minimum plus induction, so that (∏ chosen)⁴ ≤ ∏ all. The resulting factor 4^{|S|} ≤ 64·(2^{|T|})⁸.
+
+**Using it in place of Lay's 8τ(e)^7:**
+- Lemma 3.1 becomes E_t τ(N₂)⁴ ≤ 64⁴·Σ τ(e)^{32}·… ≤ C·(log X)^{2^{33}}·d^{o(1)}.
+- The R3 bound carries (log X)^{2^{32}}.
+- Take K = 2^{32} + 3. Every row of the §5 table holds for any fixed K.
+
+So Lay's paper is **no longer an input**. The inputs to Theorem D (B2₁ form) are now:
+- Siegel–Walfisz, Mertens and Chebyshev (textbook);
+- Rankin's trick (elementary, written out in §5);
+- Lean-checked lemmas.
+
+The parts of the argument still informal are the CRT counting and averaging (§3–5, B2₁ §2–3, R2).
