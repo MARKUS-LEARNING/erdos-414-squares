@@ -415,3 +415,17 @@ Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete e
 - **Next falsification test:** pre-register a numeric check of R3_elementary Lemma 4.1's valuation tail on real CRT classes (P23).
 
 - **Consolidated proof:** theory/D_full_proof.md is a self-contained statement and proof of Theorem R / Corollary D. Every step has a status label, and §8 lists what an expert should check. It supersedes reading B2_* and R3_elementary in sequence.
+
+## 22. CRT counting Formalized (2026-12-20)
+
+- `lean/E414/Counting.lean` contains:
+  - `count_interval_le_gen`: the count of t in an interval with E ∣ (x₀+Mt)² − d is ≤ ρ_d(E)(n/(E/gcd(E,M)) + 1);
+  - `rho_mul_le`: CRT submultiplicativity;
+  - `count_prime_pow_le`.
+  All are Formalized with standard axioms.
+- These cover every counting step of D_full_proof §5–6 (addendum §11).
+- **Still informal:** the summations (Mertens, layer cake), the averaging over prime choices (§6.4), and the textbook inputs (Siegel–Walfisz, Rankin).
+- **Averaging Formalized (same day):** Averaging.lean proves `exists_good_choice_sum`, so some single prime choice achieves the averaged bound for all targets at once. It also contains `sum_choices_prod` (the exact independence identity) and `pow_card_le_of_primes_dvd`.
+- **Simplification:** disjoint eligible sets replace the distinctness conditioning (D_full_proof §12).
+- **What remains informal:** the analytic summations (Mertens, layer cake), Rankin, Siegel–Walfisz, and the final assembly.
+- **Next falsification test:** P23, pre-registered. For explicit small parameters, build disjoint E_π, compute the left side of F14 exactly over all choices, and compare it with the right side and with the realised minimum. The prediction: the minimum is ≤ the average (a theorem), and the average equals F13's product exactly (an identity). It is a check of our code, not of mathematics.

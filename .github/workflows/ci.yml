@@ -43,6 +43,10 @@ jobs:
           #print axioms Erdos414.kill_diagonal_block
           #print axioms Erdos414.sqrt_count_le_val
           #print axioms Erdos414.landreau_weak
+          #print axioms Erdos414.count_interval_le_gen
+          #print axioms Erdos414.rho_mul_le
+          #print axioms Erdos414.count_prime_pow_le
+          #print axioms Erdos414.exists_good_choice_sum
           EOF
           lake env lean /tmp/Axioms.lean | tee /tmp/axioms.txt
           ! grep -q sorryAx /tmp/axioms.txt
