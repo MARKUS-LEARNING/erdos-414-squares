@@ -1,6 +1,6 @@
 # Growing feederless runs: m(X) = (log X)^{1/3 − ε}
 
-**Status: Proved (informal), candidate.** Builds on B2_feederless_runs.md (audit v1) and inherits its open audit points (§7 there). Not expert-reviewed. Date: 2026-12-20.
+**Superseded 2026-12-20 by theory/B2_half.md (exponent 1/2 − ε, via diagonal kills).** **Status: Proved (informal), candidate.** Builds on B2_feederless_runs.md (audit v1) and inherits its open audit points (§7 there). Not expert-reviewed. Date: 2026-12-20.
 
 **Candidate Theorem B2q.** Fix 0 < ε < 1/3 (range corrected 2026-12-20; see corrections/2026-12-20_b2q-range.md and theory/B2_ledger.md). For all large X, some J ∈ [X, 2X] has J², …, (J+m−1)² all feederless, where m = ⌊(log X)^{1/3−ε}⌋.
 
