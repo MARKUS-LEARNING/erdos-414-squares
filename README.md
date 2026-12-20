@@ -35,6 +35,7 @@ Every claim carries one status label:
 | Every feeder offset d = τ(n) of a square is even. | **Formalized** (`feeder_offset_even`, `lean/E414/Feeders.lean`) |
 | Kill lemma: if v_q(N) = ℓ − 1 and ℓ ∤ d, then τ(N) ≠ d. | **Formalized** (`lean/E414/Kill.lean`) |
 | B2 elementary core (Hensel + CRT finite-offset avoidance) and B2 ⇒ D, with the Henriot/Shiu moment bound as the named hypothesis `TailHyp`. | **Formalized** modulo `TailHyp` (`lean/E414/Avoidance.lean`); `TailHyp` itself is Proved (informal), audit open |
+| Exceptional-square kill, coincidence classification (decoupling), Regime 2 prime-power lemma. | **Formalized** (`lean/E414/Exceptional.lean`); analytic inputs listed in `theory/B2_ledger.md` |
 | **Theorem B2 (candidate):** for every m, infinitely many runs of m consecutive feederless squares exist; hence limsup d(k) = ∞. | **Proved (informal), under audit.** See `theory/B2_feederless_runs.md` and `theory/B2_quantitative.md` (merged via PR #1, 2026-12-20). It relies on Li Prop 8.4 (erratum-corrected Henriot) and Shiu 1980. **Not expert-reviewed** |
 | About 34% of squares have no feeder; runs of feederless squares look geometric (ratio about ⅓), longest run 11 for j ≤ 10⁶; feeder counts depend strongly on j mod 120. | Observed (pre-registered P8–P12 passed; two independent programs) |
 | 99.77% of feeder offsets are 5-smooth. | Observed (j ∈ [5·10⁵, 5.4·10⁵]) |

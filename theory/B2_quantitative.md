@@ -2,7 +2,7 @@
 
 **Status: Proved (informal), candidate.** Builds on B2_feederless_runs.md (audit v1) and inherits its open audit points (§7 there). Not expert-reviewed. Date: 2026-12-20.
 
-**Candidate Theorem B2q.** Fix ε > 0. For all large X, some J ∈ [X, 2X] has J², …, (J+m−1)² all feederless, where m = ⌊(log X)^{1/3−ε}⌋.
+**Candidate Theorem B2q.** Fix 0 < ε < 1/3 (range corrected 2026-12-20; see corrections/2026-12-20_b2q-range.md and theory/B2_ledger.md). For all large X, some J ∈ [X, 2X] has J², …, (J+m−1)² all feederless, where m = ⌊(log X)^{1/3−ε}⌋.
 
 **Corollary.** d(k) ≥ (log k)^{1/3−ε} for infinitely many k (via `frontier_two_le`).
 For comparison, the observed mean is about 1.47 ln k (Observed, k ≤ 2·10⁵), so the corollary is consistent with the data.

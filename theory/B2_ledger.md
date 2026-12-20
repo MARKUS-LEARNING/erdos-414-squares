@@ -1,0 +1,92 @@
+# B2 / B2q: analytic dependency ledger and parameter appendix
+
+Date: 2026-12-20. This file answers Jordan's review of c6488f0 (priorities 3 and 4). It changes no status:
+- **B2** is Proved (informal), and the analytic audit is outstanding.
+- **B2q** is a candidate, and the analytic audit is outstanding.
+- **B2 ⇒ D** is Formalized, conditional on `TailHyp`.
+- **Finite-offset avoidance** is Formalized.
+
+Do not announce any of this. An outside expert must read §1 first.
+
+## 0. What is machine-checked versus what is not
+
+| step | where | status |
+|---|---|---|
+| Hensel lift; exact valuation q^e ∥ (J+i)² − d on the class | `Avoidance.lean` `hensel_sq`, `GoodClass` | Formalized |
+| Kill: v_q(N) = e, e+1 ∤ d ⇒ τ(N) ≠ d | `Kill.lean`, `Exceptional.lean` `kill_of_exact` | Formalized |
+| CRT class for any admissible data (Regime 1) | `avoid_data`, `kills_of_goodClass` | Formalized |
+| B2 ⇒ D | `limsup_depth_of_tail` (hypothesis `TailHyp`) | Formalized, conditional |
+| F2: p \| τ(n) ⇒ r^{p−1} \| n (Regime 2, algebraic part) | `prime_pow_dvd_of_dvd_card_divisors` | Formalized |
+| Coincidence classification (Regime 3 content, B2 §6(a)) | `coincidence_classification`, `decouple` | Formalized |
+| Exceptional square pairs are killed (B2q §2) | `kill_shifted_square` | Formalized |
+| Regime 2 root count and density sum | B2 §5 | Proved (informal), elementary |
+| Regime 3 moment bounds | B2 §6 | Proved (informal), **depends on §1 below** |
+| Parameter inequalities | §2 below | Proved (informal), elementary |
+
+## 1. Analytic dependency ledger
+
+Each row records the exact input, the hypotheses it needs, our substitution, the uniformity we need, and whether we have checked it against the primary source.
+
+| # | input (source) | hypotheses | our substitution | uniformity needed | checked against source? |
+|---|---|---|---|---|---|
+| L1 | Henriot 2012, Thm 5 (arXiv 1102.1643), **as corrected by** Henriot 2014 erratum, New Thm 5; used through Li 2026 (arXiv 2606.17926) Prop 8.4 | Q ∈ ℤ[t] primitive, irreducible, no fixed prime divisor; F multiplicative in a Nair–Tenenbaum class; ‖Q‖ ≤ T^δ | Q = f/g, f(t) = (J₀+i+Mt)² − d, g = content; F = τ² | ‖Q‖ = X^{o(1)} ≤ T^δ (I9), leading coefficient M²/g up to X^{o(1)} | **No.** Open audit points 1–2 (B2 §7). Specifically: the normalisation ρ̆(a)/(aκ(a)) ≤ ρ(a)/a, and whether the implied constant depends on the discriminant 4dM² only through 𝔇_C(d) |
+| L2 | Li 2026 Lemma 8.5 | as L1 | 𝔇_C(d) = ∏_{p\|2d}(1+1/p)^C | d ≤ X^{o(1)} | **No** (taken as stated by Li) |
+| L3 | Shiu 1980, Thm 1 (Brun–Titchmarsh for multiplicative functions) | f ≥ 0 multiplicative, f(p^ν) ≤ A₁^ν, f(n) ≪ n^η; gcd(a, k) = 1; k < y^{1−β}, x^α < y ≤ x | f = τ⁴, so f(p) = 16; progression a + Mt after dividing by g_±; k = M | k = M = X^{o(1)}, y = T | **No.** Audit point 3. Shiu's constant depends on α, β, A₁, η but not on k. This must be confirmed, along with the factor M/φ(M) ≪ log log M |
+| L4 | Siegel–Walfisz | modulus 4d ≤ (log Q)^{N} for a fixed N | primes q ∈ [Q, 2Q] with (d/q) = 1 | N = 24 (B2) and N = 36 (B2q), fixed | Standard (Known). Ineffective constant, but harmless because only existence is used |
+| L5 | Rankin / de Bruijn: Ψ(x, y) for y = c·log x | — | Ψ(D₁, y) and Ψ(√D₁, y), with y ≈ 69 log log X ≈ 5.75 log D₁ | — | **Partly.** For y = c·log x, de Bruijn (1966) gives log Ψ(x, y) ≍_c log x / log log x, so Ψ = x^{o(1)} = (log X)^{o(1)}. To do: write out the Rankin bound with explicit constants |
+| L6 | Chebyshev / Prime Number Theorem: θ(z) ~ z | — | exponent choice ℓ for square kills (B2q) | — | Known. §2.4 uses only θ(z) ≥ z/2 for z ≥ 7 |
+
+**What would break the proof.**
+- L1: the normalisation fails, or the constant depends on the leading coefficient by more than X^{o(1)}·(log)^{O(1)}.
+- L3: Shiu's constant depends on k.
+Either one invalidates Regime 3, and with it `TailHyp`.
+
+## 2. Parameter appendix (Proved, informal, elementary)
+
+Notation: L = log log X; D₁ = (log X)^{12}; y = 48·log₂ log X = (48/log 2)·L ≈ 69.2L; Q = exp((log X)^θ), with θ = 1/2 (B2) or θ = 1/3 (B2q); |k| < m.
+
+**2.1 Exponents of non-square offsets.** ℓ(d) is the least prime not dividing d.
+- Every prime ≤ ℓ − 1 divides d, so θ(ℓ − 1) ≤ log d.
+- θ(z) ≥ z/2 for all z ≥ 7. This was checked numerically for 7 ≤ z < 2000; for z ≥ 41 it follows from Rosser–Schoenfeld.
+- So ℓ(d) ≤ max(8, 2 log d + 1) ≤ 25L for d ≤ D₁ and X large.
+
+Hence I3: ℓ ≤ 25L < y ≈ 69L. (Audit v1 wrote 24L; the +1 was missing. This is harmless.)
+
+**2.2 Decoupling range (I2).** Here d' ≤ D₁, |k| < m, and d < Q^{1/3}.
+- 4k²d' < 4m²D₁ = (log X)^{12 + O(1)} < Q.
+- |d − d' − k²| < Q^{1/3} + D₁ + m², so its square is < 4Q^{2/3} < Q for X large.
+
+So `coincidence_classification` applies. Every CRT prime dividing the content of f_{i,d} (d < Q^{1/3}) belongs either to the same pair or to an exceptional pair d' = u², d = (u+k)², with k = i − i' ≠ 0. Negative k and u are covered, since the Lean lemma is over ℤ.
+
+**2.3 Kill for exceptional pairs needs q ∤ 2u and q ∤ 2(u+k).** Both 0 < |2u| ≤ 2√D₁ < Q ≤ q and 0 < |2(u+k)| < 2(√D₁ + m) < Q hold. The case u + k = 0 gives d = 0, which is not an offset. So `kill_shifted_square` applies, with e + 1 = ℓ prime and ℓ ∤ (u+k), hence ℓ ∤ (u+k)².
+
+**2.4 Exponents of square offsets (B2q).**
+- P_u = ∏_{|k|<m, u+k≠0} |u+k| ≤ (√D₁ + m)^{2m−1}.
+- If every prime ≤ z divides P_u, then θ(z) ≤ log P_u, so z ≤ 2 log P_u (using θ(z) ≥ z/2 for z ≥ 7).
+- Hence ℓ_u ≤ max(8, 2(2m−1)·log(√D₁ + m) + 1) ≤ 4m·(6L + o(1)) ≤ 25mL.
+
+The earlier text said ℓ ≤ 13mL, via θ(z) ~ z. That is asymptotically true, but 25mL is the bound proved here, using only Chebyshev. The constant does not matter in 2.5. The bound is uniform in u ≤ √D₁ and in m.
+
+**2.5 Modulus size.** There are K = m(|S_ns| + |S_sq|) pairs, where |S_ns| ≤ Ψ(D₁, y) and |S_sq| ≤ Ψ(√D₁, y), both (log X)^{o(1)} by L5.
+- B2 (fixed m, θ = 1/2): log M ≤ K·25L·log(2Q) = (log X)^{1/2+o(1)}.
+- B2q (θ = 1/3):
+  log M ≤ m|S_ns|·25L·log 2Q + m|S_sq|·25mL·log 2Q = m²(log X)^{1/3+o(1)}.
+  With m = (log X)^{1/3−ε}, this is (log X)^{1−2ε+o(1)} = o(log X). So M = X^{o(1)} and T = X/M = X^{1−o(1)}.
+
+**2.6 Content for large d (I8).**
+- log τ(M²) ≤ K·log(2ℓ_max + 1). This is (log X)^{o(1)} in B2, and m·(log X)^{o(1)} = (log X)^{1/3−ε+o(1)} in B2q.
+- For d ≥ Q^{1/3}, log d ≥ (log X)^θ/3.
+- So log τ(M²) ≤ (1/4)·log d in both cases, for X large. **This is where ε > 0 is used.**
+
+**2.7 Prime supply (I1).** Siegel–Walfisz gives ≫ Q/(φ(4d)·log Q) ≥ Q·(log X)^{−12−θ}/4 primes in [Q, 2Q] with (d/q) = 1. We need K + (pairs already used) ≤ m·(log X)^{o(1)} ≪ Q of them.
+
+**2.8 Regime sums.**
+- Regime 2: m·(log X)^{12+6−48} → 0.
+- Regime 3, non-square: m·(log X)^{6−12+o(1)} → 0, given L1/L2.
+- Regime 3, square: m·(log X)^{15−18} → 0, given L3.
+
+All three tend to 0 for m ≤ (log X)^{1/3}.
+
+## 3. Statement corrections
+
+See corrections/2026-12-20_b2q-range.md. B2q holds for 0 < ε < 1/3. For ε ≥ 1/3, m(X) is eventually 0 and the statement is empty. This is credited to Jordan's review of c6488f0.
