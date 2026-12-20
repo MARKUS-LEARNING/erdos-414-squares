@@ -429,3 +429,13 @@ Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete e
 - **Simplification:** disjoint eligible sets replace the distinctness conditioning (D_full_proof §12).
 - **What remains informal:** the analytic summations (Mertens, layer cake), Rankin, Siegel–Walfisz, and the final assembly.
 - **Next falsification test:** P23, pre-registered. For explicit small parameters, build disjoint E_π, compute the left side of F14 exactly over all choices, and compare it with the right side and with the realised minimum. The prediction: the minimum is ≤ the average (a theorem), and the average equals F13's product exactly (an identity). It is a check of our code, not of mathematics.
+
+## 23. Mertens removed (2026-12-20)
+
+- The §6.2 Euler product is replaced by τ(e)^{32}ρ_d(e) ≤ τ_{2^{33}}(e) off the (2d)-part, together with Σ_{e≤x} τ_k(e)/e ≤ H(x)^k (D_full_proof §13). The second fact is elementary: count tuples.
+- **Remaining textbook inputs:** Siegel–Walfisz, Rankin's trick, and Chebyshev's θ(z) ≥ z/2.
+- τ^r ≤ τ_{2^r} at prime powers: Formalized (`pow_succ_le_choose`).
+- **Next Lean candidates:**
+  - Σ τ_k(e)/e ≤ H^k;
+  - the prime-supply step. Siegel–Walfisz could be avoided if we only need many primes q ≡ 1 (mod 4d′) in a long range. Even then this is not elementary; keep it as the one deep textbook input.
+- PR 9 merged (CRT counting and averaging Formalized).
