@@ -47,6 +47,7 @@ jobs:
           #print axioms Erdos414.rho_mul_le
           #print axioms Erdos414.count_prime_pow_le
           #print axioms Erdos414.exists_good_choice_sum
+          #print axioms Erdos414.pow_succ_le_choose
           EOF
           lake env lean /tmp/Axioms.lean | tee /tmp/axioms.txt
           ! grep -q sorryAx /tmp/axioms.txt

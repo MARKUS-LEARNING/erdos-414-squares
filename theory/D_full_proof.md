@@ -190,7 +190,7 @@ The step-by-step counting that §8 item 1 asked about is now Lean-checked. The a
 
 §6.2 used Mertens' estimate for ∏_{p≤x}(1 + 2^{33}/p + …). Harmonic sums suffice instead.
 
-**Step 1 (Known, classical; proof included).** τ(n)^r ≤ τ_{2^r}(n), where τ_k(n) counts ordered k-tuples with product n.
+**Step 1 (Known, classical; prime-power case Formalized as `pow_succ_le_choose`, lean/E414/DivisorPower.lean).** τ(n)^r ≤ τ_{2^r}(n), where τ_k(n) counts ordered k-tuples with product n.
 - Both sides are multiplicative, so it suffices to check prime powers: (ν+1)^r ≤ C(ν + k − 1, ν) with k = 2^r.
 - Write both sides as products over j = 1..ν:
   - (ν+1)^r = ∏_j (1 + 1/j)^r;
