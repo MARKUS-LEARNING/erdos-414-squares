@@ -369,3 +369,5 @@ Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete e
 - **Prediction:** the class's feederless rate equals the rate, among all j ≤ 10⁶, of "no feeder with offset ≠ 2", reweighted per offset by its local factor at 7. Tolerance ±15%.
 - A large shortfall would mean the class distorts the other offsets beyond local factors, which is TailHyp's mechanism failing at small scale.
 - (The earlier sketch, with q ≈ 10³ and m = 3, is not computable: M would be about 10^{135}.)
+
+**P20 result (2026-12-20): PASSED.** In the GoodClass j² ≡ 51 (mod 343), j ≤ 10⁶, offset 2 is killed (0 of 5831) and the feederless rate is 0.3866, against a local-factor prediction of 0.3781 (ratio 1.022 ± 0.017). sympy check: 600 of 600 agree. Timeline caveat: see RESULT_2026-12-20_p20.md.
