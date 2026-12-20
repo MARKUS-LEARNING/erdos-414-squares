@@ -105,15 +105,55 @@ Hence: **arbitrarily long runs of feederless squares ⇒ limsup d(k) = ∞.**
 
 **Data. Observed (k ≤ 10⁵, `data/feeder_counts_1e5.txt`).**
 - P(feederless) ≈ 0.340, flat from k = 10³ to 10⁵. A Poisson model with the measured mean of 0.97 feeders would give 0.38.
-- Run lengths of feederless squares: 1: 15107, 2: 5057, 3: 1651, 4: 576, 5: 183, 6: 64, 7: 18, 8: 6, 9: 2, 10: 1. Each count is about ⅓ of the one before (geometric), as if squares were independent.
-- The longest run is 10, close to the independence prediction log₃(10⁵) ≈ 10.5.
+- Run lengths of feederless squares: 1: 15108, 2: 5057, 3: 1651, 4: 576, 5: 183, 6: 64, 7: 18, 8: 6, 9: 2, 10: 1. Each count is about ⅓ of the one before. **Heuristic:** that is what independent squares would give (an independence model, not a consequence of the data).
+- The longest run is 10. The independence model (Heuristic) predicts about log₃(10⁵) ≈ 10.5.
 - d(k) ≥ (length of the feederless run starting at (k+1)²) held for every k (0 failures). Mean d rises with run length: 15.0, 16.0, 16.9, 17.8, 18.9, 20.3 for runs 0–5.
 
-**Conjecture B (feederless runs). Conjectured.** For every m, some m consecutive squares are feederless. A sharper form: the longest run up to K is about log K / log 3.
+**Conjecture B2 (feederless runs). Conjectured.** For every m, some m consecutive squares are feederless. (B1, the weaker statement, says infinitely many squares are feederless. B2 ⇒ B1, but not conversely.) A sharper form: the longest run up to K is about log K / log 3.
 B implies limsup d = ∞, with d(k) ≳ 0.91 ln k infinitely often. The observed mean is 1.47 ln k, so the reduction loses only a constant factor.
 
 **Why B is not proved here.** Making j² feederless means ruling out τ(j² − d) = d for every even d up to about exp(c·log j / log log j).
-A CRT (Chinese Remainder Theorem) construction needs one modulus per d, and the product of those moduli grows faster than j². So B is a correlation statement about τ along the shifts j² − d, in the same family as Chowla-type problems.
+The *obvious* CRT (Chinese Remainder Theorem) construction needs one modulus per d, and their product grows faster than j². That does not rule out a cleverer construction. So B is a correlation statement about τ along the shifts j² − d, in the same family as Chowla-type problems.
 Even "infinitely many feederless squares" is open here, but it looks much easier: if the average number of feeders per square were proved < 1, counting alone would give a positive proportion of feederless squares. That average is Observed ≈ 0.97, uncomfortably close to 1.
 
 Status: **limsup d(k) = ∞ is reduced to Conjecture B; it is not proved.**
+
+## 10. Harder push on B2, and the review response (2026-12-20, after commit 93f0bb5)
+
+Corrections from Jordan's review are listed in corrections/2026-12-20_review-response.md: run count 15,108; D documented; ann.c bounds; labels; B1/B2.
+
+**Literature (Known).** Li (arXiv 2606.17926) proves limsup |E_k| = ∞ (Cor. 7.3) and states nothing about the growth of collapse depth.
+Li's Remark 8.34 says density-one two-branch collapse "requires genuinely dynamical information about same-parity annular coalescence." That matches our obstacle.
+Mian–Siddique (arXiv 2609.22298) have no depth-growth claim. We did not find limsup d = ∞ stated or proved anywhere.
+Observed (k ≤ 10⁵): corr(|E_k|, d(k)) = 0.06, so Li's unbounded |E_k| does not by itself drive depth.
+
+**Why an unconditional proof is out of reach here (Proved, informal, as an analysis of the obstruction).**
+- One-step collapse is *local*: it is decided by τ near k², which gives the prime obstruction (Known, Hyp6666).
+- Depth m ≥ 2 can collapse through a front orbit hitting a later square. Whether that happens depends on a whole orbit across an annulus, about k/ln k steps. So no finite set of congruence conditions decides it.
+- Dichotomy (Proved, informal, trivial): if Erdős #414 were false, two orbits would never merge, so d(k) = ∞ for all large k. So limsup d = ∞ is in doubt only if #414 is true.
+
+**Pre-registered tests (predictions/PREREG_2026-12-20b_feederless.md, SHA-256 e70fbec9…)**, on 10⁵ < j ≤ 10⁶:
+
+| | prediction | result | verdict |
+|---|---|---|---|
+| P8 | feederless fraction ∈ [0.330, 0.350] | 0.3400 (no drift: 0.3407 / 0.3392 / 0.3402 by thirds) | pass |
+| P9 | run ratios ∈ [0.29, 0.39] | 0.336, 0.330, 0.352, 0.331, 0.314 | pass |
+| P10 | longest run ≤ 10⁶ ∈ [11, 14] | 11 (ends at j = 590022) | pass (low edge; model said 12.4) |
+| P11 | P(next feederless given this one) − p ∈ ±0.015 | −0.0044 | pass |
+| P12 | mean feeders ∈ [0.94, 1.00] | 0.9755 | pass |
+
+Computed twice: feed3 (C, incremental sieve) and sympy factorization on 40 random j, with 0 mismatches. feed3 also reproduces feed2 exactly on j ≤ 10⁵.
+
+**New observation: feeder counts depend strongly on j modulo small numbers (Observed, 10⁵ < j ≤ 10⁶; replicated on 10⁴ < j ≤ 10⁵).**
+- j mod 12: class 6 has mean 1.64 feeders (P(feederless) = 0.15). Classes 3 and 9 have about 1.01, the rest 0.86–0.96.
+- j mod 120: lowest means are 0.63 (classes 10, 50, 70, 110; P(feederless) ≈ 0.49); highest is 1.94 (classes 6, 54, 66, 114; P(feederless) ≈ 0.10).
+- j mod 840: lowest mean 0.46 (P(feederless) 0.60); highest 2.1.
+- Mechanism (Heuristic, from 150-sample factorizations, code/dshape.py): τ(j² − d) = d is a fixed-point equation, and it is p-adically consistent more often in some classes.
+  - For j ≡ 6 (mod 12), feeders n = j² − d have v₂(n) = 2 and 3 | n, with d ∈ {24, 20, 48, 72, …}.
+  - For odd j, feeders are mostly odd near-squarefree n with d a power of 2: 8, 64, 2, 16, 32.
+  - j ≡ ±3 (mod 7) makes 7 | j² − 2, which kills the d = 2 feeders (j² − 2 prime).
+- Why it matters for B1: along residue classes, the mean number of feeders goes well below 1. If a mean < 1 could be *proved* for one class, counting would give B1 (positive density of feederless squares in that class).
+  The open analytic problem is the distribution of τ along j² − d jointly over d. Upper-bound sieves lose constant factors, and the slack here is about 1.6× (or 2.2× mod 840). Whether a cleverer modulus gives more slack is untested.
+
+**Open:** B1, B2, limsup d = ∞. The bridge E_k → d(k) is not yet in Lean (AnnularDynamics.lean).
+**Next falsification test:** freeze a local-density model of P(feederless | j mod M) fitted on j ≤ 10⁶, then test it on 10⁶ < j ≤ 1.2·10⁶ (D ≥ 6912 is needed there). Separately, check whether the best class's mean keeps falling as M grows (mod 2520, 27720).

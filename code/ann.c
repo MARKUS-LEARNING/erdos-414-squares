@@ -29,9 +29,9 @@ int main(int c,char**v){
     u64 lo=k*k, len=2*k+1; tau_range(lo,len,tc,rem); // tau on I_k ; tp holds I_{k-1}
     // advance existing fronts through I_{k-1}: done below for annulus k-1 before computing E_k. (see order)
     // E_k from I_{k-1} (offset j: k^2-j = (k-1)^2 + (2k-1-j))
-    if(k<=K){ Front*f=&act[na++]; if(na>MAXACT){fprintf(stderr,"too many active\n");return 1;}
+    if(k<=K){ if(na>=MAXACT){fprintf(stderr,"ERROR: too many active fronts (MAXACT=%d) at k=%llu\n",MAXACT,(unsigned long long)k);return 2;} Front*f=&act[na++];
       f->k0=k; f->n=0;
-      for(u64 j=1;j<=2*k-1;j++){ u64 t=tp[2*k-1-j]; if(t>=j){ f->r[f->n++]=t-j; } }
+      for(u64 j=1;j<=2*k-1;j++){ u64 t=tp[2*k-1-j]; if(t>=j){ if(f->n>=MAXSET){fprintf(stderr,"ERROR: |E_k| exceeds MAXSET at k=%llu\n",(unsigned long long)k);return 3;} f->r[f->n++]=t-j; } }
       qsort(f->r,f->n,4,cmpu); int m=0; for(int i=0;i<f->n;i++) if(m==0||f->r[i]!=f->r[m-1]) f->r[m++]=f->r[i]; f->n=m; esz[k]=m;
       if(m==1){dep[k]=0; na--;} }
     // apply A_k to all active fronts (their offsets live in I_k)
@@ -42,7 +42,7 @@ int main(int c,char**v){
       if(m==1){ dep[f->k0]=s; act[a]=act[--na]; a--; } }
     uint32_t*sw=tp; tp=tc; tc=sw;
     if(k>=K && na==0) break;
-    if(k>K+390){fprintf(stderr,"depth overflow, %d active\n",na); break;}
+    if(k>K+390){fprintf(stderr,"ERROR: depth overflow, %d unresolved fronts; no output written\n",na); return 4;}
   }
   // output
   double sum=0; u64 mx=0, mxk=0; u64 hist[64]={0};
