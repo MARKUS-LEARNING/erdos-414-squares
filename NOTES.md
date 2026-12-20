@@ -365,4 +365,7 @@ Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete e
 - An outside expert reading of Henriot's New Thm 5 and Shiu's Thm 1 as applied here. These are the only unformalized, non-elementary inputs.
 - The original Shiu paper, and Li §8, could not be read from this environment.
 
-**Next falsification test:** P20, to be pre-registered. Build actual small GoodClasses for S = {2, 4, 6, 8, 12}, with m = 3 and q ≈ 10³. Count fully feederless blocks among J in the class, up to the reachable bound. Compare with the rate from an independence model, ∏ over offsets ∉ S of (1 − p_d), using p_d measured outside the class. A rate far below the model would contradict TailHyp's mechanism at small scale.
+**Next falsification test:** P20, to be pre-registered; this version is feasible with feed3d. Take j ≤ 10⁶ in the GoodClass for offset 2 at q = 7: j² ≡ 2 + 49 (mod 343), about 2900 values of j.
+- **Prediction:** the class's feederless rate equals the rate, among all j ≤ 10⁶, of "no feeder with offset ≠ 2", reweighted per offset by its local factor at 7. Tolerance ±15%.
+- A large shortfall would mean the class distorts the other offsets beyond local factors, which is TailHyp's mechanism failing at small scale.
+- (The earlier sketch, with q ≈ 10³ and m = 3, is not computable: M would be about 10^{135}.)
