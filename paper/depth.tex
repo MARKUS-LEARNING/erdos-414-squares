@@ -1,0 +1,132 @@
+% DRAFT FOR EXPERT REVIEW ONLY -- not submitted, not announced.
+% Status of the main theorem: Proved (informal); Lean-checked lemmas are marked [L].
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Lc}{\mathcal{L}}
+\title[Feederless squares and collapse depth]{Long runs of feederless squares for $n+\tau(n)$\\ and near-logarithmic collapse depth (draft)}
+\author{Draft for expert review --- authors to be determined}
+\date{20 December 2026}
+\begin{document}
+\begin{abstract}
+Let $h(n)=n+\tau(n)$. A square $j^2$ is \emph{feederless} if $h(n)\neq j^2$ for all $n\ge 1$.
+We show, by an elementary argument, that for all large $X$ there are
+$m=\lfloor \log X\cdot \exp(-A\log\log X/\log\log\log X)\rfloor$ consecutive feederless squares
+$J^2,\dots,(J+m-1)^2$ with $J\in[X,3X]$. By a reduction of Li, this gives
+$d(k)\ge \log k\cdot\exp(-A\log\log k/\log\log\log k)$ for infinitely many $k$, where $d(k)$ is the collapse depth
+attached to Erd\H{o}s Problem \#414. Heuristics suggest the true order is $\asymp\log k$.
+Several combinatorial lemmas are verified in Lean~4/Mathlib.
+\end{abstract}
+\maketitle
+
+\noindent\textbf{Status.} This is an unrefereed draft prepared for expert checking. The argument is
+complete on paper but has not been independently reviewed. Statements marked [L] are machine-checked
+(repository \texttt{MARKUS-LEARNING/erdos-414-squares}, directory \texttt{lean/}).
+
+\section{Introduction}
+Erd\H{o}s Problem \#414 asks whether all orbits of $h(n)=n+\tau(n)$ eventually merge.
+Li (arXiv:2606.17926) introduced a collapse depth $d(k)$ and showed that a run of $m$ consecutive
+feederless squares beginning at $(k+1)^2$ forces $d(k)\ge m$ (our [L] \texttt{frontier\_two\_le}).
+Numerically (Mian--Siddique, arXiv:2609.22298; our computations to $k\le 10^6$), feederless runs look
+geometric with ratio $\approx 1/3$, suggesting longest runs of size $\asymp \log K$ up to $K$.
+
+\begin{theorem}\label{thm:main}
+There is an absolute $A>0$ such that for all large $X$ some $J\in[X,3X]$ has $J^2,\dots,(J+m-1)^2$ all
+feederless, where $m=\lfloor \log X\exp(-A L/\log L)\rfloor$ and $L=\log\log X$.
+\end{theorem}
+
+\begin{corollary}
+$d(k)\ge \log k\cdot \exp(-A\log\log k/\log\log\log k)$ for infinitely many $k$; in particular $\limsup d(k)=\infty$.
+\end{corollary}
+
+The proof uses only Chebyshev's bounds, Mertens' first theorem, Stirling's formula and elementary counting;
+no $L$-functions or sieve theorems are needed.
+
+\paragraph{Method.} A feeder of $j^2$ with offset $d=j^2-n$ is a solution of $\tau(j^2-d)=d$; offsets are even.
+We choose $J$ in a residue class modulo $M=\prod q^{\ell}$ built by the Chinese remainder theorem so that:
+(i) for each small smooth non-square $d$ and each position $i<m$, some prime $q$ divides $(J+i)^2-d$
+to an exponent $\ell-1$ with $\ell\nmid d$, forcing $\tau\neq d$;
+(ii) square offsets $(i+s)^2$ are killed simultaneously along each ``diagonal'' $s$ using
+$(J+i)^2-(i+s)^2=(J-s)(J+2i+s)$;
+(iii) offsets with a large prime factor force a high prime power divisor and are rare;
+(iv) large offsets are handled by Markov's inequality and a second-moment bound obtained from a
+Landreau-type pointwise inequality; the CRT primes are chosen at random from disjoint sets, which controls
+their interaction with large offsets on average.
+
+\section{Lemmas}
+Throughout, $\rho_d(E)=\#\{y\bmod E: y^2\equiv d\}$.
+\begin{lemma}[L]\label{lem:facts}\leavevmode
+\begin{enumerate}
+\item Feeder offsets are even. \hfill(\texttt{feeder\_offset\_even})
+\item If $p\mid\tau(n)$ with $p$ prime then $r^{p-1}\mid n$ for some prime $r$. \hfill(\texttt{prime\_pow\_dvd\_of\_dvd\_card\_divisors})
+\item If $v_q(N)=\ell-1$ with $\ell$ prime, $\ell\nmid d$, then $\tau(N)\neq d$. \hfill(\texttt{card\_divisors\_ne\_of\_valuation})
+\item If $q^{\ell-1}\parallel J-s$, $q\nmid 2(i+s)$, $\ell\nmid i+s$, then $\tau((J+i)^2-(i+s)^2)\ne(i+s)^2$. \hfill(\texttt{kill\_diagonal\_block})
+\item If $q\mid r^2-d'$ and $q\mid (r+k)^2-d$ then $q\mid 4k^2d'-(d-d'-k^2)^2$; if $d'$ is not a square this vanishes only for $k=0,d=d'$. \hfill(\texttt{coincidence\_classification})
+\item For $q$ odd prime and $d\ne0$: $\rho_d(q^w)\le 2q^{\lfloor v_q(d)/2\rfloor}$. \hfill(\texttt{sqrt\_count\_le\_val})
+\item Every $n\ge1$ has $e\mid n$, $e^4\le n$, $\tau(n)\le 64\tau(e)^8$. \hfill(\texttt{landreau\_weak})
+\item $\#\{t\in[a,a+n): E\mid (x_0+Mt)^2-d\}\le \rho_d(E)\,(n/(E/\gcd(E,M))+1)$. \hfill(\texttt{count\_interval\_le\_gen})
+\item $\rho_d(ab)\le\rho_d(a)\rho_d(b)$ for coprime $a,b$. \hfill(\texttt{rho\_mul\_le})
+\item $(\nu+1)^r\le\binom{\nu+2^r-1}{\nu}$; hence $\tau^r\le\tau_{2^r}$. \hfill(\texttt{pow\_succ\_le\_choose})
+\item If $P$ is a set of primes $\ge Q$ dividing $W\ne0$ then $Q^{|P|}\le W$. \hfill(\texttt{pow\_card\_le\_of\_primes\_dvd})
+\item (Averaging) For independent choices $q_\pi\in E_\pi$ and nonzero $W_{\tau,\pi}<Q^k$, some choice satisfies
+$\sum_\tau w_\tau\prod_\pi(1+B_\tau[q_\pi\mid W_{\tau,\pi}])\le\sum_\tau w_\tau\prod_\pi(1+B_\tau k/|E_\pi|)$. \hfill(\texttt{exists\_good\_choice\_sum})
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[split primes]\label{lem:P}
+Let $a\ge2$ be a non-square and $N=Q^2$ with $\sqrt a(\log Q)^3=o(Q^2)$. For $Q$ large, at least $Q/9$ primes
+$p\in(Q,Q^4]$ satisfy $(a/p)=1$.
+\end{lemma}
+\begin{proof}
+$S=\sum_{\sqrt{2a}<n\le N}\log(n^2-a)\ge 4N\log Q-O(N)$. Expanding $\log$ over prime powers and counting
+with Lemma~\ref{lem:facts}(8),(6): primes $p\le Q$, $p\nmid 2a$ contribute $\le 2N\log Q+O(N)$ (Mertens);
+$p\mid 2a$ contribute $o(N\log Q)$; $p>Q$ with exponent $\ge2$ contribute $O(N)$ (Chebyshev).
+Hence primes $p\in(Q,N^2]$ dividing some $n^2-a$ carry weight $\ge 2N\log Q(1-o(1))$; each has $(a/p)=1$ and
+weight $\le 16N\log Q/Q$.
+\end{proof}
+
+\begin{lemma}[smooth numbers]\label{lem:S}
+$\Psi(x,y)\le (\log x+\theta(y))^{n}/(n!\prod_{p\le y}\log p)$ with $n=\pi(y)$. Consequently
+$\Psi(x,c\log x)\le \exp(O_c(\log x/\log\log x))$.
+\end{lemma}
+\begin{proof}
+Unit cubes at the exponent vectors of $y$-smooth $k\le x$ are disjoint and lie in the simplex
+$\sum u_p\log p\le \log x+\theta(y)$. The consequence follows from Chebyshev and $\log n!\ge n\log n-n$.
+\end{proof}
+
+\section{Construction}
+Let $K_0=2^{33}$, $D_1=(\log X)^{K_0}$, $y=2K_0\log_2\log X$, $Q=(\log X)^{K_0+10}$.
+Let $S$ be the even $y$-smooth non-squares $d\le D_1$; $U$ the even $y$-smooth $u\le\sqrt{D_1}$;
+$\Sigma=\{u-i:u\in U,0\le i<m\}$; $\Lc$ the odd primes $\le z$ with $P=\prod\Lc>\sqrt{D_1}+m$.
+Kills: for $(i,d)\in[0,m)\times S$ a prime $q$ with $(d/q)=1$ and the Hensel class giving
+$v_q((J+i)^2-d)=\ell(d)-1$, $\ell(d)$ the least prime not dividing $d$; for $(s,\ell)\in\Sigma\times\Lc$ a prime $q$
+and the class $J\equiv s+q^{\ell-1}\pmod{q^\ell}$. Each kill receives a set of $\lceil Q/(18\mathcal K)\rceil$
+primes from $(Q,Q^4]$ (Lemma~\ref{lem:P}), the sets pairwise disjoint; $\mathcal K\le m\exp(O(L/\log L))$ by
+Lemma~\ref{lem:S}. Then $\log M\le m\exp(O(L/\log L))L^3=o(\log X)$ for $A$ large, and
+$J=J_0+Mt$, $t\in(T,2T]$, $T=X/M\ge X^{2/3}$.
+
+\section{The three regimes}
+\emph{Smooth $d\le D_1$}: killed for every $t$ by Lemma~\ref{lem:facts}(3),(4).
+\emph{$d\le D_1$ with a prime factor $p>y$}: by (2) some $r^{p-1}\mid N$; by (8),(6) the density is
+$\le 8mD_1^{3/2}2^{-y}+o(1)\to0$ (and $\le 2q^{\ell-b}$ when $r=q$ is a CRT prime).
+\emph{$d>D_1$}: write $N=N_1N_2$ with $N_1$ the part supported on chosen primes $G$ dividing $x_0^2-d$.
+By Markov and Cauchy--Schwarz, $P(\tau(N)=d)\le (E\tau(N_1)^4)^{1/2}(E\tau(N_2)^4)^{1/2}/d^2$.
+By (7),(8),(9),(10) and $\sum_{e\le x}\tau_k(e)/e\le(1+\log x)^k$, $E\tau(N_2)^4\ll(\log X)^{2^{33}}d^{o(1)}$.
+By (8),(6) and a layer-cake expansion, $E\tau(N_1)^4\le d^{1/2}\Gamma+$ boundary, where $\Gamma$ and the boundary
+are products over $G$ of factors $\le(3\log X)^5$; by (5) each $q\in G$ divides a fixed nonzero $W_\pi$ of size
+$\le d^3$ (exceptional pairs being killed outright), so (11),(12) give a single choice for which all these products
+are $1+o(1)$ on weighted average. Summing,
+$\sum_{i,d}P\ll m(\log X)^{2^{32}}D_1^{-3/4+o(1)}\to0$.
+Hence the expected number of feeders in the block is $o(1)$, proving Theorem~\ref{thm:main}.
+
+\section*{Appendix: evidence and provenance}
+Observed: feederless runs to $k\le10^6$ (longest 11); pre-registered checks P8--P22 (repository
+\texttt{predictions/}). The detailed argument with all parameter checks is in \texttt{theory/D\_proof\_v2.md}
+and \texttt{theory/D\_near\_log.md}; corrections are logged in \texttt{corrections/}.
+We did not find these results in Li (arXiv:2606.17926; \S8 not accessible to us) or Mian--Siddique
+(arXiv:2609.22298).
+\end{document}
