@@ -2,7 +2,7 @@
 
 Spiro's map is h(n) = n + τ(n), where τ(n) is the number of divisors of n. [Erdős Problem 414](https://www.erdosproblems.com/414) asks whether any two orbits eventually meet. A key open step, the "square-hitting" question, asks whether the orbit of 1 (OEIS A064491) lands on infinitely many perfect squares. τ(n) is odd only when n is a square, so the orbit's parity can change only at squares.
 
-This repository records **computations, a heuristic, a conjecture, and one Lean-verified lemma** about that question. It does **not** solve Problem 414.
+This repository records computations, heuristics, conjectures, several Lean-verified lemmas, and one theorem candidate that is under audit. It does **not** solve Problem 414.
 
 Every claim carries one status label:
 - **Known**: in the literature. The source is cited.
@@ -10,6 +10,7 @@ Every claim carries one status label:
 - **Proved (informal)**: a written argument, not machine-checked.
 - **Observed**: seen in computed data up to the stated bound.
 - **Conjectured**: a precise statement that fits the data.
+- **Heuristic**: a model-based estimate, not a consequence of the data.
 
 ## Results at a glance
 
@@ -17,14 +18,26 @@ Every claim carries one status label:
 |---|---|
 | For odd m, h(2m) = 2h(m). The class n ≡ 2 (mod 4) (the "highway" H) is closed under h, except at n = 2s² with s odd. | Known ([Hyp6666/erdos-414-spiro](https://github.com/Hyp6666/erdos-414-spiro)); independently **Formalized** here |
 | `highway_exit`: if an orbit term is ≡ 2 (mod 4) and a later term is a square, some term in between equals 2s² with s odd. | **Formalized** (`lean/E414/Highway.lean`) |
-| The orbit of 1 hits exactly 19 squares below 1.1·10¹⁰. Their roots are 1, 2, 3, 8, 9, 28, 39, 172, 185, 364, 369, 2236, 2253, 3936, 3943, 17320, 17323, 43002, 43005. After 1 they come in pairs, an even square and then an odd one. | Observed (the pairing follows from parity) |
-| **New (2026-12-20):** the orbit also hits 676284² = 457360048656 and 676289² = 457366811521. The exit is 2s² with s = 478205 = 5·7·13·1051, gap k² − 2s² = 4606, k ≡ 0 (mod 4). There are no other squares below 4.6·10¹¹, so the orbit has 21 squares below 4.6·10¹¹. | Observed (orb3; local path re-walked independently with sympy) |
+| The orbit of 1 hits exactly 21 squares below 4.6·10¹¹. Their roots are 1, 2, 3, 8, 9, 28, 39, 172, 185, 364, 369, 2236, 2253, 3936, 3943, 17320, 17323, 43002, 43005, 676284, 676289. After 1 they come in pairs, an even square and then an odd one. The newest pair exits at 2s² with s = 478205 and gap 4606. | Observed (orb3). The newest pair's local path was re-walked with sympy, and 241 random checkpoint segments were re-walked by factorization; the full prefix is not yet independently re-walked |
 | The orbit sits almost entirely on H, with visit density ρ_H ≈ c/ln X, c ≈ 3.6 (10⁷–10¹⁰). | Observed |
 | An even square k² is reachable only on a short excursion that starts at 2s², so k² − 2s² must be small (≥ 6 and ≡ 2 mod 4), which forces k/s ≈ √2. Of 1,887 excursions below 1.1·10⁹, 63 had an even square in range and 8 hit it. | Observed. We found no earlier source (see "Novelty") |
 | **Conjecture A.** If Q(X) is the number of squares on the orbit of 1 below X, then Q(X) = Θ(log X), with heuristic constant 12/(π²√2) ≈ 0.86 (uniform 2-adic weights). | Conjectured |
 | Exact return criterion. For n = 2ᵃu (a ≥ 2, u odd), h(n) ≡ 2 (mod 4) iff (a+1)τ(u) ≡ 2 (mod 4). So: a ≡ 3 (mod 4) means return is impossible; a ≡ 1 (mod 4) (a ≥ 5) means return iff u is a square (e.g. 32 → 38); a even means return iff τ(u) ≡ 2 (mod 4). | **Formalized** (`highway_return_iff`, `_a3`, `_a1`, `_even`) |
 | A 2-adic trap: excursions entering at 0 (mod 8) (τ(s²) ≡ 3 mod 4) run longer, because they spend many steps at odd v₂(n), where return to H is impossible (a ≡ 3 mod 4) or needs a square odd part (a ≡ 1 mod 4). A 3-adic bias: 38.9% of highway halves are ≡ 0 (mod 3). | Observed; heuristic model by Jordan |
 | *Correction (20 Dec 2026):* an earlier version said steps at odd v₂ "cannot return to H". That is false: 18 → 24 → 32 → 38 returns from a = 5. Thanks to Jordan for the counterexample. | — |
+
+### Annular track (Li's framework: collapse depth d(k))
+
+| Claim | Status |
+|---|---|
+| Parity freeze: in a window with no feeders of squares, orbits keep their parity, and orbits of opposite parity never meet. | **Formalized** (`lean/E414/Collapse.lean`) |
+| Bridge: if k², …, (k+m−1)² have no feeders, then Li's frontier satisfies \|W_{k,s}\| ≥ 2 for s < m, so d(k) ≥ m. | **Formalized** (`frontier_two_le`, `lean/E414/AnnularDynamics.lean`) |
+| Every feeder offset d = τ(n) of a square is even. | **Formalized** (`feeder_offset_even`, `lean/E414/Feeders.lean`) |
+| Kill lemma: if v_q(N) = ℓ − 1 and ℓ ∤ d, then τ(N) ≠ d. | **Formalized** (`lean/E414/Kill.lean`) |
+| **Theorem B2 (candidate):** for every m, infinitely many runs of m consecutive feederless squares exist; hence limsup d(k) = ∞. | **Proved (informal), under audit.** See branch `b2-audit` (theory/B2_feederless_runs.md). It relies on Li Prop 8.4 (erratum-corrected Henriot) and Shiu 1980. **Not expert-reviewed** |
+| About 34% of squares have no feeder; runs of feederless squares look geometric (ratio about ⅓), longest run 11 for j ≤ 10⁶; feeder counts depend strongly on j mod 120. | Observed (pre-registered P8–P12 passed; two independent programs) |
+| 99.77% of feeder offsets are 5-smooth. | Observed (j ∈ [5·10⁵, 5.4·10⁵]) |
+| Collapse depth to k ≤ 2·10⁵: mean 16.98 on (10⁵, 2·10⁵]; max 141. | Observed (pre-registered P14–P17 passed) |
 
 Pre-registered test (20 Dec 2026, before the run passed 1.5·10¹⁰): **Q(10¹²) ≈ 23.**
 
