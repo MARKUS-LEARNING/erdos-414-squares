@@ -168,3 +168,46 @@ Computed twice: feed3 (C, incremental sieve) and sympy factorization on 40 rando
 | P17 | d(k) ≥ feederless run, 0 violations | 0 | pass (consistency) |
 
 Caution: mean d / mean ln k is 1.434, 1.479, 1.427 over the decades 10³–10⁴, 10⁴–10⁵, 10⁵–2·10⁵. Growth is real (P15 falling), but "1.47 ln k" is a rough fit, not a law. A form a·ln k + b, or a slower rate, is not excluded.
+
+## 11. Lean bridge closed; record certificate; honest residue test (review 2, 2026-12-20)
+
+**Bridge: Formalized** (`lean/E414/AnnularDynamics.lean`; no sorry; `#print axioms` gives only propext, Classical.choice, Quot.sound; Lean 4.38.0-rc2, Mathlib cea72d4).
+- Li's objects, defined as Li defines them:
+  - `E k` = {τ(k²−j) − j : 1 ≤ j ≤ 2k−1, τ(k²−j) ≥ j}.
+  - `A k r` = the overshoot past (k+1)² of the orbit started at k² + r.
+  - `W k 0 = E k`, and `W k (s+1) = A (k+s) '' W k s`.
+- `frontier_two_le`: for k ≥ 2, if no n has h(n) ∈ {k², …, (k+m−1)²}, then #W(k,s) ≥ 2 for every s < m. So d(k) ≥ m.
+- Proof route, as the review suggested: track the orbits of k²−1 and k²−2 (opposite parity, both non-squares) through W, then apply `no_merge`.
+- Supporting lemmas, all Formalized:
+  - `card_divisors_lt_two_mul`: τ(y) < 2c when y < c². This is the "no annulus is skipped" bound.
+  - `exitVal_trans`: two-stage exits compose.
+  - `track`: the tracked orbit's overshoot stays in W(k,s).
+- The definitions mirror ann.c line by line. That correspondence was checked by reading the code, not by an executable cross-check.
+- **Status: B2 ⇒ D is now Formalized at the level of each k.** (D: limsup d = ∞.)
+
+**Divisor-record certificate: Proved (routine) + computed** (`code/taumax_cert.py`).
+- Moving the exponents of n, in non-increasing order, onto the smallest primes gives n' ≤ n with τ(n') = τ(n). So it is enough to enumerate numbers of that shape.
+- Results: max τ(n) is 2304 for n < 10¹⁰ (at 6983776800), 6720 for n < 10¹² (at 963761198400), and 6912 for n < 1.44·10¹² (at 1124388064800).
+- The enumerator was self-tested against a brute-force sieve at N = 10⁶ (240 at 720720).
+- This replaces the citation-only completeness argument for D in feed2 and feed3.
+
+**Residue classes, honest version: Observed. This corrects §10's "0.46 mod 840".**
+- Method: pick the lowest-mean classes on 10⁵ < j ≤ 5.5·10⁵, then measure them on 5.5·10⁵ < j ≤ 10⁶ (`code/resid_oos.py`).
+- Out-of-sample mean feeders in the chosen classes: M = 12: 0.876; 60: 0.639; 120: 0.633; 420: 0.521; 840: 0.523; 2520: 0.504; 5040: 0.517; 27720: 0.511.
+- The in-sample means keep falling (0.225 at M = 27720), but that is selection noise from taking the minimum of many classes.
+- Real effect: the gain comes from p = 2, 3, 5, 7 and then **plateaus near 0.5** (P(feederless) ≈ 0.56).
+- Consequence for B1: an upper bound must be within about a factor of 2 of the truth, uniformly over every offset d. Plain upper-bound sieves lose about 2× already for the single d = 2 term (j² − 2 prime). So B1 by counting looks borderline, not easy.
+
+**Review-2 items adopted:**
+- The square-hitting heuristic (Conjecture A, Q(X) ~ C log X) assumes {s√2} is equidistributed along the *dynamically selected* exit parameters s. Ordinary equidistribution over all s does not justify that. **Open item: selection bias.** Both the constant and the order of growth stay Heuristic.
+- Independence is not established. P11 tested only nearest neighbours. B2 needs the block probabilities P(N_j = … = N_{j+m−1} = 0). Next step is a model hierarchy: unconditional; conditional on j mod 840; conditional on local offset patterns; block model.
+- D might hold without B2, because same-parity branches can stay distinct while every square has a feeder. The parity argument cannot see this.
+
+| statement | status |
+|---|---|
+| B2 ⇒ D (each k: run of m ⇒ d(k) ≥ m) | Formalized |
+| B1 (infinitely many feederless squares) | Conjectured; counting route needs about 2× sieve precision |
+| B2 (arbitrarily long runs) | Conjectured; block probabilities untested |
+| D (limsup d = ∞) | Conjectured (true trivially if #414 is false) |
+
+**Next falsification test:** measure the block probabilities P(m consecutive feederless) against the product of class-conditional rates (mod 840), for m = 2..6 on 10⁵ < j ≤ 10⁶. A clear excess or deficit in long blocks would refute the class-conditional independence model.
