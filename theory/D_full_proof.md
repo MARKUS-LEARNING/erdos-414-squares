@@ -190,9 +190,12 @@ The step-by-step counting that §8 item 1 asked about is now Lean-checked. The a
 
 §6.2 used Mertens' estimate for ∏_{p≤x}(1 + 2^{33}/p + …). Harmonic sums suffice instead.
 
-**Step 1 (Known, classical).** τ(n)^r ≤ τ_{2^r}(n), where τ_k(n) counts ordered k-tuples with product n.
-- Both sides are multiplicative.
-- At a prime power the claim is (ν+1)^r ≤ C(ν + 2^r − 1, ν). This follows by induction on r from (ν+1)² ≤ … ; see e.g. the standard proof via τ(n)² ≤ τ₄(n) and iteration.
+**Step 1 (Known, classical; proof included).** τ(n)^r ≤ τ_{2^r}(n), where τ_k(n) counts ordered k-tuples with product n.
+- Both sides are multiplicative, so it suffices to check prime powers: (ν+1)^r ≤ C(ν + k − 1, ν) with k = 2^r.
+- Write both sides as products over j = 1..ν:
+  - (ν+1)^r = ∏_j (1 + 1/j)^r;
+  - C(ν+k−1, ν) = ∏_j (1 + (k−1)/j).
+- They compare factor by factor: (1 + 1/j)^r = Σ_i C(r,i) j^{−i} ≤ 1 + (1/j)·Σ_{i≥1} C(r,i) = 1 + (2^r − 1)/j, using j^{−i} ≤ j^{−1} for i ≥ 1.
 
 **Step 2.** Split e = e₁e₂, where e₁ is the (2d)-part.
 - For p ∤ 2d, ρ_d(p^ν) ≤ 2 ≤ ν + 1. So τ(e₂)^{32}ρ_d(e₂) ≤ τ(e₂)^{33} ≤ τ_{2^{33}}(e₂).
