@@ -415,3 +415,14 @@ Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete e
 - **Next falsification test:** pre-register a numeric check of R3_elementary Lemma 4.1's valuation tail on real CRT classes (P23).
 
 - **Consolidated proof:** theory/D_full_proof.md is a self-contained statement and proof of Theorem R / Corollary D. Every step has a status label, and §8 lists what an expert should check. It supersedes reading B2_* and R3_elementary in sequence.
+
+## 22. CRT counting Formalized (2026-12-20)
+
+- `lean/E414/Counting.lean` contains:
+  - `count_interval_le_gen`: the count of t in an interval with E ∣ (x₀+Mt)² − d is ≤ ρ_d(E)(n/(E/gcd(E,M)) + 1);
+  - `rho_mul_le`: CRT submultiplicativity;
+  - `count_prime_pow_le`.
+  All are Formalized with standard axioms.
+- These cover every counting step of D_full_proof §5–6 (addendum §11).
+- **Still informal:** the summations (Mertens, layer cake), the averaging over prime choices (§6.4), and the textbook inputs (Siegel–Walfisz, Rankin).
+- **Next:** a Lean statement of §6.4 as a finite averaging lemma. If some q_π ∈ E_π satisfy q_π | W_π for at most c·|E_π|/R of the choices, the expectation of ∏(1 + B·1[q_π | W_π]) is ≤ ∏(1 + Bc/R). This is pure finite combinatorics.

@@ -141,3 +141,20 @@ We did not find Corollary D (unbounded, or (log k)^{1−ε}, collapse depth) in:
 - the erdosproblemaday report on #414.
 
 Our coverage of the literature is incomplete.
+
+## 11. Addendum (2026-12-20): the counting steps are now Formalized
+
+`lean/E414/Counting.lean`, all with standard axioms only:
+
+| | statement | used in |
+|---|---|---|
+| F9 | `count_interval_le_gen`: for any E > 0 and M, #{t ∈ [a, a+n) : E ∣ (x₀+Mt)² − d} ≤ ρ_d(E)·(n/(E/gcd(E, M)) + 1). `count_interval_le` is the case gcd(E, M) = 1. | §5 (r ∤ M and r = q), §6.2 (e coprime to M), §6.3 (E = ∏ q^{w_q}) |
+| F10 | `rho_mul_le`: ρ_d(ab) ≤ ρ_d(a)·ρ_d(b) for coprime a, b (CRT injection). | the Euler-product step of §6.2, and the multi-prime case of §6.3 |
+| F11 | `count_prime_pow_le`: for an odd prime q and d ≠ 0, the count with E = q^w is ≤ 2q^{⌊v_q(d)/2⌋}·(n/(q^w/gcd(q^w, M)) + 1). | §6.3, single prime |
+
+**What is still informal** in §5–6:
+- the summations: the Euler product with Mertens, the layer-cake algebra, and the sizes of the boundary terms;
+- the probabilistic averaging over prime choices (§6.4);
+- Rankin and Siegel–Walfisz (§2).
+
+The step-by-step counting that §8 item 1 asked about is now Lean-checked. The averaging is the remaining delicate step.
