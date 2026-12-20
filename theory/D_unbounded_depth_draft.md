@@ -68,6 +68,8 @@ Inequalities I1–I10 are in theory/B2_feederless_runs.md §3; corrected constan
 
 ## 5. What we ask an expert to check
 
+**Update 2026-12-20 (later):** the consolidated, self-contained version is theory/D_full_proof.md.
+
 **Update 2026-12-20:** items 1 and 2 are no longer needed. theory/R3_elementary.md replaces Henriot and Shiu with Lay's elementary pointwise divisor inequality plus `sqrt_count_le_val` (Formalized), taking D₁ = (log X)^{2^{28}+3}. The remaining expert item is a check of the whole argument: R2, the content averaging, and R3_elementary §3–5.
 
 1. Henriot erratum, New Theorem 5, applied to Q = f/g with ‖Q‖ = X^{o(1)}, with the r = 1 normalisation. (Our reading of displays (0·1) and (0·2) comes from a partly garbled extraction.)
