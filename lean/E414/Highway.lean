@@ -201,4 +201,71 @@ theorem highway_exit_between (a i j : ℕ) (hij : i ≤ j)
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hij
   exact highway_exit a d i hi hj
 
+/-! ## Exact return criterion to the highway (from `n ≡ 0 (mod 4)`) -/
+
+theorem card_divisors_two_pow (a : ℕ) : (2 ^ a).divisors.card = a + 1 := by
+  rw [Nat.divisors_prime_pow Nat.prime_two, Finset.card_map, Finset.card_range]
+
+/-- `τ(2^a u) = (a+1) τ(u)` for odd `u`. -/
+theorem card_divisors_two_pow_mul {a u : ℕ} (hu : Odd u) :
+    (2 ^ a * u).divisors.card = (a + 1) * u.divisors.card := by
+  have hcop : Nat.Coprime (2 ^ a) u := Nat.Coprime.pow_left a ((Nat.coprime_two_left).2 hu)
+  rw [Nat.Coprime.card_divisors_mul hcop, card_divisors_two_pow]
+
+/-- **Return criterion.** For `n = 2^a u` with `a ≥ 2` and `u` odd,
+`h n ≡ 2 (mod 4)` iff `(a+1) τ(u) ≡ 2 (mod 4)`. -/
+theorem highway_return_iff {a u : ℕ} (ha : 2 ≤ a) (hu : Odd u) :
+    h (2 ^ a * u) % 4 = 2 ↔ ((a + 1) * u.divisors.card) % 4 = 2 := by
+  have h4 : 4 ∣ 2 ^ a * u := by
+    have : (4 : ℕ) = 2 ^ 2 := by norm_num
+    rw [this]; exact Dvd.dvd.mul_right (Nat.pow_dvd_pow 2 ha) u
+  unfold h
+  rw [card_divisors_two_pow_mul hu]
+  omega
+
+/-- `a ≡ 3 (mod 4)`: return to the highway is impossible. -/
+theorem highway_return_a3 {a u : ℕ} (ha : a % 4 = 3) (hu : Odd u) :
+    h (2 ^ a * u) % 4 ≠ 2 := by
+  rw [Ne, highway_return_iff (by omega) hu]
+  obtain ⟨q, hq⟩ : 4 ∣ a + 1 := by omega
+  rw [hq, Nat.mul_assoc]; omega
+
+/-- `a ≡ 1 (mod 4)`, `a ≥ 5`: return happens iff the odd part `u` is a square. -/
+theorem highway_return_a1 {a u : ℕ} (ha : a % 4 = 1) (ha5 : 5 ≤ a) (hu : Odd u) :
+    h (2 ^ a * u) % 4 = 2 ↔ IsSquare u := by
+  rw [highway_return_iff (by omega) hu]
+  obtain ⟨q, hq⟩ : ∃ q, a + 1 = 2 * (2 * q + 1) := ⟨a / 4, by omega⟩
+  rw [hq]
+  constructor
+  · intro hmod
+    by_contra hsq
+    obtain ⟨t, ht⟩ := even_card_divisors_of_not_isSquare hsq
+    rw [ht] at hmod
+    have : 2 * (2 * q + 1) * (t + t) = 4 * ((2 * q + 1) * t) := by ring
+    omega
+  · rintro ⟨s, rfl⟩
+    have hs : 0 < s := by
+      rcases Nat.eq_zero_or_pos s with h0 | h0
+      · subst h0; simp at hu
+      · exact h0
+    obtain ⟨t, ht⟩ := odd_card_divisors_sq hs
+    rw [show s * s = s ^ 2 by ring, ht]
+    have : 2 * (2 * q + 1) * (2 * t + 1) = 4 * (q * (2 * t + 1) + t) + 2 := by ring
+    omega
+
+/-- `a` even, `a ≥ 2`: return happens iff `τ(u) ≡ 2 (mod 4)`. -/
+theorem highway_return_even {a u : ℕ} (ha : Even a) (ha2 : 2 ≤ a) (hu : Odd u) :
+    h (2 ^ a * u) % 4 = 2 ↔ u.divisors.card % 4 = 2 := by
+  rw [highway_return_iff ha2 hu]
+  obtain ⟨b, rfl⟩ := ha
+  have : (b + b + 1) * u.divisors.card = 4 * (b / 2 * u.divisors.card) +
+      (if b % 2 = 0 then 1 else 3) * u.divisors.card := by
+    split_ifs with hb
+    · have : b + b + 1 = 4 * (b / 2) + 1 := by omega
+      rw [this]; ring
+    · have : b + b + 1 = 4 * (b / 2) + 3 := by omega
+      rw [this]; ring
+  rw [this]
+  split_ifs with hb <;> omega
+
 end Erdos414

@@ -21,7 +21,9 @@ Every claim carries one status label:
 | The orbit sits almost entirely on H, with visit density ρ_H ≈ c/ln X, c ≈ 3.6 (10⁷–10¹⁰). | Observed |
 | An even square k² is reachable only on a short excursion that starts at 2s², so k² − 2s² must be small (≥ 6 and ≡ 2 mod 4), which forces k/s ≈ √2. Of 1,887 excursions below 1.1·10⁹, 63 had an even square in range and 8 hit it. | Observed. We found no earlier source (see "Novelty") |
 | **Conjecture A.** If Q(X) is the number of squares on the orbit of 1 below X, then Q(X) = Θ(log X), with heuristic constant 12/(π²√2) ≈ 0.86 (uniform 2-adic weights). | Conjectured |
-| A 2-adic trap: excursions entering at 0 (mod 8) (τ(s²) ≡ 3 mod 4) run longer, because steps at odd v₂(n) cannot return to H. A 3-adic bias: 38.9% of highway halves are ≡ 0 (mod 3). | Observed; heuristic model by Jordan |
+| Exact return criterion. For n = 2ᵃu (a ≥ 2, u odd), h(n) ≡ 2 (mod 4) iff (a+1)τ(u) ≡ 2 (mod 4). So: a ≡ 3 (mod 4) means return is impossible; a ≡ 1 (mod 4) (a ≥ 5) means return iff u is a square (e.g. 32 → 38); a even means return iff τ(u) ≡ 2 (mod 4). | **Formalized** (`highway_return_iff`, `_a3`, `_a1`, `_even`) |
+| A 2-adic trap: excursions entering at 0 (mod 8) (τ(s²) ≡ 3 mod 4) run longer, because they spend many steps at odd v₂(n), where return to H is impossible (a ≡ 3 mod 4) or needs a square odd part (a ≡ 1 mod 4). A 3-adic bias: 38.9% of highway halves are ≡ 0 (mod 3). | Observed; heuristic model by Jordan |
+| *Correction (20 Dec 2026):* an earlier version said steps at odd v₂ "cannot return to H". That is false: 18 → 24 → 32 → 38 returns from a = 5. Thanks to Jordan for the counterexample. | — |
 
 Pre-registered test (20 Dec 2026, before the run passed 1.5·10¹⁰): **Q(10¹²) ≈ 23.**
 
