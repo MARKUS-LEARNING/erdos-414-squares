@@ -148,3 +148,5 @@ Li's §8 is not reachable from our environment: the HTML is truncated, and arxiv
 an absolute constant, uniform in a = v_p(d). The factor (1 − ρ(p)/p) is ≤ 1. So the product over p | 2d is ≤ 229^{ω(2d)} = d^{o(1)}.
 
 The Regime 3 non-square sum is then Σ_{d>D₁} (log X)^{6+o(1)}·d^{o(1)}/d² = (log X)^{6−12+o(1)} → 0, which is I6 unchanged. **L2 is no longer needed.** Li's sharper 𝔇_C(d) would only improve constants.
+
+**Update (same day).** The bound has been sharpened to ρ(p^ν) ≤ **2**·p^{⌊ν/2⌋}, uniformly for all p including 2. The proof is one step: if x₀ and y are both roots, p^ν | (y − x₀)(y + x₀), so p^{⌈ν/2⌉} divides one factor; each of the two residue classes mod p^{⌈ν/2⌉} holds p^{⌊ν/2⌋} values below p^ν. This is **Formalized** as `sqrt_count_le` (lean/E414/LocalFactor.lean). The local constant becomes C₀ = 1 + Σ 2(ν+1)²2^{⌊ν/2⌋−ν} = 115.

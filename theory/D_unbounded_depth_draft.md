@@ -48,7 +48,7 @@ The candidates are J = J₀ + Mt, t ∈ (T, 2T], where J₀ mod M is the CRT cla
 2. **Henriot uniformity (R3, non-square d).** We use Henriot's erratum (Proc. Camb. Phil. Soc. 2014), New Theorem 5:
    - The constants depend only on g, α, δ, A, B, valid for x ≥ c₀‖Q‖^δ.
    - For irreducible Q (r = 1), the corrected normalisation satisfies ρ̆(a) = κ(a)ρ(a) exactly.
-   - The local factors at p | 2d are bounded by 229 each, using ρ(p^ν) ≤ 4p^{⌊ν/2⌋} (ledger §5).
+   - The local factors at p | 2d are bounded by 115 each, using ρ(p^ν) ≤ 2p^{⌊ν/2⌋} (ledger §5; **Formalized**, `sqrt_count_le`).
    - Result: E τ(f/g)² ≤ (log X)^{6+o(1)}·d^{o(1)}.
 3. **Shiu uniformity (R3, square d = u²).** f = L₁L₂, and τ(f)² ≤ (τ(L₁)⁴ + τ(L₂)⁴)/2.
    - Shiu's bound is uniform in the modulus k < y^{1−α} and the residue.
