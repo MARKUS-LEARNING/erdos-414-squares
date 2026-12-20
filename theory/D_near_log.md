@@ -56,6 +56,41 @@ log M ≤ 𝒦·(2K₀+1)L·log(Q⁴) ≤ m·exp(c₁L/log L)·O_{K₀}(L³).
 
 With m = ⌊log X·exp(−A L/log L)⌋ and A = 2c₁ + 1, this is ≤ log X·exp(−L/log L)·O(L³) = o(log X). So T ≥ X^{2/3} for X large.
 
+
+## 4a. The smooth-number bound needed in §4 (Proved (informal), elementary)
+
+Rankin's trick with σ = 1/log log x gives only Ψ(x, c log x) ≤ exp(O(log x·log log log x/log log x)). That is enough for v2, but it would put an extra log log L into the exponent of the near-log bound. Lattice-point counting gives the sharp order.
+
+**Lemma S.** For y ≥ 2 and n = π(y):
+
+Ψ(x, y) ≤ (log x + θ(y))^n / (n!·∏_{p≤y} log p).
+
+*Proof.*
+- Send each y-smooth k = ∏ p^{a_p} ≤ x to the unit cube ∏_p [a_p, a_p + 1).
+- Different k give disjoint cubes.
+- Every point u of these cubes satisfies Σ u_p log p ≤ log x + θ(y).
+- So the cubes lie in a simplex of volume (log x + θ(y))^n/(n!·∏ log p). ∎
+
+**With y = c·log x** (c fixed; here c = 2/ln 2 relative to log D₁):
+- θ(y) ≤ 2y.
+- n ≍ y/log y, by Chebyshev.
+- log n! ≥ n log n − n.
+- Σ_{p≤y} log log p ≥ (n − √y)·(log log y − log 2).
+
+So log Ψ ≤ n·[log((1 + 4c) log x) − log n + 1 − log log y + log 2] + √y·log log y = O_c(n) = O_c(log x/log log x).
+
+In §4, log x = log D₁ = K₀L. This gives |S_ns|, |U| ≤ exp(c₁ L/log L), as used.
+
+**Check (Observed), y = 2 ln x:**
+
+| x | y | n | exact Ψ(x, y) | Lemma S bound |
+|---|---|---|---|---|
+| 10⁶ | 27.6 | 9 | 11,654 | 3.4·10⁵ |
+| 10⁹ | 41.4 | 13 | 467,495 | 9.1·10⁷ |
+| 10¹² | 55.3 | 16 | 12,036,382 | 8.3·10⁹ |
+
+The bound holds in every case. The true count is consistent with exp(O(log x/log log x)).
+
 ## 5. Regime sums with the larger m (corrected K₀ = 2^{33})
 
 - **R1:** 0.
