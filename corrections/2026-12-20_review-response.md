@@ -3,7 +3,7 @@
 Each item says who caught it and what changed. NOTES.md §9 was a working note, not a frozen file. It has been edited, and this file records each change.
 
 1. **Run histogram off by one** (Jordan caught it). §9 gave 15,107 runs of length 1; the correct number is 15,108.
-   Cause: my run-counting loop did not close the run still open at j = 10⁵ (j = 100000 is feederless). Fixed in code/score_b.py.
+   Cause: my run-counting loop did not close the run still open at j = 10⁵ (j = 100000 is feederless). Fixed in code/feeders/score_b.py.
 2. **Completeness of feeder search, and documentation** (Jordan caught the documentation gap). The data were complete, but nothing in the repo showed it.
    - feed2 was run as `./feed2 100000 3000 x x`, so D = 3000.
    - For n < 10¹⁰, the maximum of τ(n) is 2304, reached at 6983776800. This is Known from the highly composite number tables, OEIS A002182 and A002183. So D = 3000 is complete.

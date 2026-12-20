@@ -1,0 +1,49 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  lean:
+    name: Lean build (no sorry)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build
+        run: lake build
+      - name: No sorry / admit
+        run: "! grep -rnE '\\b(sorry|admit)\\b' E414"
+      - name: Axioms
+        run: |
+          cat > /tmp/Axioms.lean <<'EOF'
+          import E414
+          #print axioms Erdos414.highway_exit
+          #print axioms Erdos414.frontier_two_le
+          #print axioms Erdos414.feeder_offset_even
+          #print axioms Erdos414.card_divisors_ne_of_valuation
+          EOF
+          lake env lean /tmp/Axioms.lean | tee /tmp/axioms.txt
+          ! grep -q sorryAx /tmp/axioms.txt
+
+  checks:
+    name: Pre-registration hashes and C compile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Frozen pre-registrations unchanged
+        run: sha256sum -c predictions/SHA256SUMS
+      - name: C programs compile
+        run: |
+          for f in $(find code -name '*.c'); do
+            gcc -O2 -fopenmp -o /tmp/bin "$f" -lm -lpthread || exit 1
+          done

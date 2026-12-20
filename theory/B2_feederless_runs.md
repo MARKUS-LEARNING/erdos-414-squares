@@ -82,7 +82,7 @@ Where it comes from: Henriot, "Nair–Tenenbaum bounds uniform with respect to t
 
 ## 7. Evidence that the mechanism is real (Observed)
 
-- 38,964 feeders with j ∈ [5·10⁵, 5.4·10⁵] (code/feed3d.c): P⁺(d) ≤ 5 for 99.77% of them, P⁺(d) ≤ 3 for 87.2%, and only 3 have P⁺(d) ≥ 11.
+- 38,964 feeders with j ∈ [5·10⁵, 5.4·10⁵] (code/feeders/feed3d.c): P⁺(d) ≤ 5 for 99.77% of them, P⁺(d) ≤ 3 for 87.2%, and only 3 have P⁺(d) ≥ 11.
 - 93.0% have d ≤ 100, and the maximum is 2304. This matches F2: a prime p dividing τ needs an exponent p − 1.
 
 ## 8. What would refute this
