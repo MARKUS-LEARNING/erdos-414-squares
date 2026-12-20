@@ -70,7 +70,7 @@ Inequalities I1–I10 are in theory/B2_feederless_runs.md §3; corrected constan
 
 1. Henriot erratum, New Theorem 5, applied to Q = f/g with ‖Q‖ = X^{o(1)}, with the r = 1 normalisation. (Our reading of displays (0·1) and (0·2) comes from a partly garbled extraction.)
 2. Shiu's Theorem 1 with modulus M/g_± = X^{o(1)}, applied to τ⁴. (Checked only against a 2025 restatement.)
-3. The R2 counting (B2 §5) and the content argument (B2 §6(a)–(b)).
+3. The R2 counting and the content argument, as audited in ledger §6 (B2 §5, §6(a)–(b)).
 
 ## 6. Evidence and falsification record
 

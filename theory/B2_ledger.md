@@ -152,3 +152,27 @@ The Regime 3 non-square sum is then Σ_{d>D₁} (log X)^{6+o(1)}·d^{o(1)}/d² =
 **Update (same day).** The bound has been sharpened to ρ(p^ν) ≤ **2**·p^{⌊ν/2⌋}, uniformly for all p including 2. The proof is one step: if x₀ and y are both roots, p^ν | (y − x₀)(y + x₀), so p^{⌈ν/2⌉} divides one factor; each of the two residue classes mod p^{⌈ν/2⌉} holds p^{⌊ν/2⌋} values below p^ν. This is **Formalized** as `sqrt_count_le` (lean/E414/LocalFactor.lean). The local constant becomes C₀ = 1 + Σ 2(ν+1)²2^{⌊ν/2⌋−ν} = 115.
 
 **Regime 2 root count is also Formalized.** `sqrt_count_le_of_root`: given any root x₀ ≠ 0 with e = v_p(2x₀) ≤ ν, there are at most 2p^e roots mod p^ν. When v_p(d) = a < ν, this gives e = a/2 + [p = 2], hence ≤ 4p^{a/2}, the bound B2 §5 uses. Python check: 0 violations across all roots for p ≤ 7, p^ν ≤ 5000, −50 ≤ d < 300.
+
+## 6. Line-by-line audit of the elementary counting (2026-12-20)
+
+**Regime 2** (B2 §5). For fixed (i, d), take the largest prime p | d with p > y, so b = p − 1 ≥ y.
+- **r ∤ M.** #{t ∈ (T, 2T] : r^b | f(t)} ≤ ρ(r^b)(T/r^b + 1).
+  - Here a = v_r(d) ≤ log₂ D₁ < y ≤ b. So `sqrt_count_le_of_root` (Formalized) gives ρ(r^b) ≤ 4r^{a/2} ≤ 4D₁^{1/2}.
+  - Since Σ_{r≥2} r^{−b} ≤ 2·2^{−b}, the main term over all (i, d) is ≤ T·m·D₁·8D₁^{1/2}·2^{−y} = T·8m(log X)^{12+6−48}. This is I4. ✓
+  - The +1 terms come only from r ≤ (25X²)^{1/y} = X^{o(1)}. Their total is m·D₁^{3/2}·4·X^{o(1)} = o(T). This is I5. ✓
+  - *Correction:* B2 §5 wrote the density as 8·2^{a/2−b} per d. Because a = v_r(d) depends on r, the clean uniform bound is r^{a/2} ≤ D₁^{1/2}. The resulting inequality is the same I4.
+- **r = q, a CRT prime with exponent ℓ_q in M.** As t varies, n = J₀ + i + Mt covers the residues ≡ J₀ + i (mod q^ℓ) uniformly mod q^b. Since q ∤ d, x² ≡ d has ≤ 2 roots mod q^b. So the count is ≤ 2(T·q^{ℓ−b} + 1). This needs b > ℓ, which holds by I3 for B2.
+  - **B2q:** square-offset exponents can exceed y. If q^b were forced on the whole class, then q | (J₀+i)² − d. With d ≤ D₁ < Q^{1/3}, `coincidence_classification` (Formalized) makes (i, d) an exceptional square pair, so d would be a square. A rough d has a prime factor p > y; such a d can still be a square, but every exceptional pair is killed outright by `kill_shifted_square` (Formalized). So that pair contributes 0. ✓
+
+**Content step** (B2 §6(a)), d ∈ (D₁, Q^{1/3}).
+- Every prime dividing g = gcd(M², 2M(J₀+i), (J₀+i)² − d) divides M, so it is a CRT prime q_{i',d'}.
+- `coincidence_classification` forces d' = u'², d = (u'+k)², k = i − i'. Since d > D₁ ≥ d', it is not the same pair.
+- For fixed (i, d), u' = √d − k is determined by i', so **at most m** CRT primes divide g, not m² as B2 §6 wrote.
+- On the class, v_q(f(t)) = ℓ − 1 exactly (the computation in `kill_shifted_square`). Hence τ(g)² ≤ (25L)^{2m} = (log X)^{o(1)} for fixed m. ✓ (This sharpens B2 §6(a).)
+
+**Regime 3 sums.**
+- Non-square: Σ_{d>D₁} (log X)^{6+o(1)}·115^{ω(2d)}·τ(g)²/d². Here 115^{ω(2d)} = d^{O(1/log log d)}, so the sum is (log X)^{6−12+o(1)} → 0. ✓
+- Square: Σ_{u>D₁^{1/2}} (log X)^{15+o(1)}/u⁴ = (log X)^{−3+o(1)} → 0. ✓
+- Shiu's range: k = M/g_± ≤ X^{o(1)} < y^{1−α}, with y = MT ≈ X. ✓
+
+**Conclusion of the audit.** We found no error that affects the argument. There are two presentation corrections (the a-dependence in Regime 2, and m versus m² in the content step), and both are improvements. The proof of B2 now rests on Henriot (erratum, New Thm 5) and Shiu (Thm 1). Every other step is either Formalized or elementary, and has been audited here.
