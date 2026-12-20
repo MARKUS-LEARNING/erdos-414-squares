@@ -81,3 +81,12 @@ File: `lean/Highway.lean`. Toolchain leanprover/lean4:v4.38.0-rc2, Mathlib maste
   2. N_even/ln X for s in [10⁵, 7·10⁵]: 0.405–0.420 when τ ≡ 3, and 0.385–0.400 when τ ≡ 1.
   3. N_odd-v₂ for s in [10⁵, 7·10⁵], τ ≡ 3: 43–48, keeping N_odd-v₂/(ln X·(ln ln X)²) ≈ 0.15–0.16.
   4. Q(10¹²) ≈ 23 (1 to 3 new pairs).
+
+## 8. Annular synchronization track (Li's framework; 20 Dec 2026)
+
+Setup (Known: Li, arXiv 2606.17926). Square annuli I_k = [k², (k+1)²). Exit sets E_k = {τ(k²−j) − j : 1 ≤ j ≤ 2k−1, τ(k²−j) ≥ j}. Transfer maps A_k carry offsets in I_k to entry offsets in I_{k+1}. W_{k,0} = E_k, W_{k,s+1} = A_{k+s}(W_{k,s}), and the collapse depth is d(k) = min{s : |W_{k,s}| = 1}. Every n < k² joins one orbit iff d(k) < ∞. Code: `code/ann.c`. Data: `data/annular_depths_1e5.txt` (columns k, |E_k|, |A_k(E_k)|, d(k)).
+
+- **Reproduction (Observed, matches Mian–Siddique arXiv 2609.22298):** for k ≤ 5000, one-step collapse happens only at k = 2, 3, 5, 315; mean d = 10.735, median 8, max 55 (at k = 947).
+- **Extension to k ≤ 10⁵ (Observed, new range):** mean d ≈ 1.47·ln k, stable across [10³, 10⁵]; median 12 and max 141 (k = 98,095) on [5·10⁴, 10⁵]. So d(k) appears to grow like ln k. A uniform bound on d looks false, and a proof cannot rely on one.
+- **Monotonicity (Proved, informal):** the collapse annulus c(k) = k + d(k) is non-decreasing. If all n < (k+1)² have merged by annulus c(k+1), so have all n < k². Confirmed for all k ≤ 10⁵.
+- **Parity law (Observed):** d(k) ≡ k (mod 2), i.e. the collapse annulus c(k) is even, for 99.9% of k ≤ 10⁵ (109 exceptions). Blocks of constant c begin at odd k and have even length in 6,793 of 6,816 cases. Interpretation (heuristic): the frontier holds an odd branch and an even branch. Parity changes only at squares, so the odd branch must hit an odd square (k odd) before merging. The final merge therefore happens inside an odd annulus, and collapse is registered on entering the next, even, one. This links the synchronization problem to square hitting. **Novelty unknown:** Li's "transfer parity law" and "square-gated two-branch criterion" may already cover it, so check before claiming.
