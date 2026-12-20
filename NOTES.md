@@ -263,3 +263,21 @@ Full write-up: theory/B2_feederless_runs.md.
 - code/chainver.c re-walks a segment with τ computed by factoring each term: trial division, deterministic Miller–Rabin, Pollard rho. This is a different algorithm from orb3's sieve.
 - Result: 241 of 241 segments landed exactly on the next checkpoint, 276.7M steps in total. The sample was 240 random segments (seed 414) plus the segment containing the exit 2·478205² and both new squares.
 - Status: Observed for those segments (about 1.7% of the chain). The full chain would take about 12 h on 4 cores and is not yet done.
+
+## 14. B2 proof audit v1 (2026-12-20)
+
+On branch `b2-audit`, PR #1 (draft): theory/B2_feederless_runs.md v2.
+
+**Adopted from the reviews:**
+- Erratum-corrected Henriot, via Li Prop 8.4.
+- Square offsets handled with Shiu; A = 12.
+- L(1, χ) dropped in favour of the trivial ρ ≤ 2, which gives (log)^6.
+- φ(4d) added to the Siegel–Walfisz count.
+- Parameter table I1–I10.
+
+**Rejected, with reasons in the change log:**
+- The content blow-up and the r | M failure in Regime 2 both assume a polylogarithmic Q. With Q = e^{(log X)^{1/2}}, decoupling plus I8 and I3 exclude them.
+
+**Lean:** Kill.lean, card_divisors_ne_of_valuation, Formalized.
+
+**Open for an expert:** Li's normalisation ρ̆/(aκ) ≤ ρ/a; Prop 8.4's hypotheses for f/g; Shiu with modulus T^{o(1)}.
