@@ -10,3 +10,4 @@ import E414.Diagonal
 import E414.RootCount
 import E414.Landreau
 import E414.Counting
+import E414.Averaging

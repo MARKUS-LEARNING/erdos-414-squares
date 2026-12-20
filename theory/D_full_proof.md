@@ -158,3 +158,30 @@ Our coverage of the literature is incomplete.
 - Rankin and Siegel–Walfisz (§2).
 
 The step-by-step counting that §8 item 1 asked about is now Lean-checked. The averaging is the remaining delicate step.
+
+## 12. Addendum (2026-12-20): the averaging step is Formalized, in a simpler form
+
+**Simplification (Proved (informal)).** Instead of drawing primes and then conditioning on distinctness, give the kills **pairwise disjoint** eligible sets up front.
+- Process the kills one at a time. Give kill π a set E_π of R := Q/(16D₁·log Q·𝒦) of its eligible primes not yet used.
+- The kills before π use at most 𝒦R = Q/(16D₁ log Q) primes. That is at most half of any eligible set (§2, Siegel–Walfisz), so this always succeeds.
+- Every choice now uses distinct primes, so no conditioning is needed.
+- Cost: R is smaller by the factor 16𝒦 = (log X)^{1−ε+o(1)}, which is negligible next to Q.
+
+**Lean** (`lean/E414/Averaging.lean`, standard axioms only):
+
+| | statement |
+|---|---|
+| F12 | `pow_card_le_of_primes_dvd`: if P is a set of primes ≥ Q dividing W ≠ 0, then Q^{\|P\|} ≤ W. So at most k eligible primes divide any W < Q^k. |
+| F13 | `sum_choices_prod`: over all choices σ ∈ ∏ E_π, Σ_σ ∏_π(1 + B·[σ_π ∣ W_π]) = ∏_π(\|E_π\| + B·#{q ∈ E_π : q ∣ W_π}). This is the exact independence identity. |
+| F14 | `exists_good_choice_sum`: for any finite family of targets with weights w ≥ 0, multipliers B ≥ 0 and nonzero W_{τ,π} < Q^k, some single choice σ has Σ_τ w_τ ∏_π(1 + B_τ[σ_π ∣ W_{τ,π}]) ≤ Σ_τ w_τ ∏_π(1 + B_τ·k/\|E_π\|). |
+
+**How §6.4 uses F14.**
+- Targets are pairs (i, d) with d > D₁ that are not exceptional, with w_τ = (log X)^{2^{32}}·d^{−2+o(1)}.
+- Γ_{i,d}^{1/2} ≤ Γ_{i,d} ≤ ∏_π (1 + B·[q_π ∣ W_π]).
+- k = ⌈log(max|W|)/log Q⌉ ≤ (log X)^{1−ε/2}.
+- Then ∏_π(1 + Bk/R) ≤ exp(𝒦Bk/R) = 1 + o(1).
+
+**Still informal:**
+- the analytic summations (Mertens Euler product, layer cake, boundary sizes);
+- Rankin and Siegel–Walfisz;
+- the bookkeeping that ties F1–F14 into the final count. In particular, the truncation of the sum over d needs a finite target set: d ≤ X^{o(1)} by I10, so it is finite.

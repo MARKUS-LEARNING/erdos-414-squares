@@ -425,4 +425,7 @@ Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete e
   All are Formalized with standard axioms.
 - These cover every counting step of D_full_proof §5–6 (addendum §11).
 - **Still informal:** the summations (Mertens, layer cake), the averaging over prime choices (§6.4), and the textbook inputs (Siegel–Walfisz, Rankin).
-- **Next:** a Lean statement of §6.4 as a finite averaging lemma. If some q_π ∈ E_π satisfy q_π | W_π for at most c·|E_π|/R of the choices, the expectation of ∏(1 + B·1[q_π | W_π]) is ≤ ∏(1 + Bc/R). This is pure finite combinatorics.
+- **Averaging Formalized (same day):** Averaging.lean proves `exists_good_choice_sum`, so some single prime choice achieves the averaged bound for all targets at once. It also contains `sum_choices_prod` (the exact independence identity) and `pow_card_le_of_primes_dvd`.
+- **Simplification:** disjoint eligible sets replace the distinctness conditioning (D_full_proof §12).
+- **What remains informal:** the analytic summations (Mertens, layer cake), Rankin, Siegel–Walfisz, and the final assembly.
+- **Next falsification test:** P23, pre-registered. For explicit small parameters, build disjoint E_π, compute the left side of F14 exactly over all choices, and compare it with the right side and with the realised minimum. The prediction: the minimum is ≤ the average (a theorem), and the average equals F13's product exactly (an identity). It is a check of our code, not of mathematics.
