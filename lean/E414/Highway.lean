@@ -15,27 +15,31 @@ open Finset
 /-- Spiro's map `h(n) = n + τ(n)`. -/
 def h (n : ℕ) : ℕ := n + n.divisors.card
 
-/-- A non-square has an even number of divisors. -/
-theorem even_card_divisors_of_not_isSquare {m : ℕ} (hm : 0 < m) (hsq : ¬ IsSquare m) :
-    Even m.divisors.card := by
+/-- Divisors split into those below the square root, those above it, and the root itself;
+the first two sets have the same size (via `d ↦ m / d`). -/
+theorem card_divisors_eq (m : ℕ) (hm : 0 < m) :
+    m.divisors.card = 2 * (m.divisors.filter (fun d => d * d < m)).card
+      + (m.divisors.filter (fun d => d * d = m)).card := by
   classical
   set A := m.divisors.filter (fun d => d * d < m)
   set B := m.divisors.filter (fun d => m < d * d)
-  have hsplit : m.divisors = A ∪ B := by
+  set C := m.divisors.filter (fun d => d * d = m)
+  have hsplit : m.divisors = (A ∪ B) ∪ C := by
     ext d
-    simp only [A, B, mem_union, mem_filter]
+    simp only [A, B, C, mem_union, mem_filter]
     constructor
     · intro hd
       rcases lt_trichotomy (d * d) m with h1 | h1 | h1
-      · exact Or.inl ⟨hd, h1⟩
-      · exact absurd ⟨d, h1.symm⟩ hsq
+      · exact Or.inl (Or.inl ⟨hd, h1⟩)
       · exact Or.inr ⟨hd, h1⟩
-    · rintro (⟨hd, _⟩ | ⟨hd, _⟩) <;> exact hd
-  have hdisj : Disjoint A B := by
-    rw [Finset.disjoint_left]
-    intro d hA hB
-    simp only [A, B, mem_filter] at hA hB
-    omega
+      · exact Or.inl (Or.inr ⟨hd, h1⟩)
+    · rintro ((⟨hd, _⟩ | ⟨hd, _⟩) | ⟨hd, _⟩) <;> exact hd
+  have hAB : Disjoint A B := by
+    rw [Finset.disjoint_left]; intro d hA hB
+    simp only [A, B, mem_filter] at hA hB; omega
+  have hABC : Disjoint (A ∪ B) C := by
+    rw [Finset.disjoint_left]; intro d hAB' hC
+    simp only [A, B, C, mem_union, mem_filter] at hAB' hC; omega
   have hcard : B.card = A.card := by
     apply Finset.card_bij (fun d _ => m / d)
     · intro d hd
@@ -64,8 +68,33 @@ theorem even_card_divisors_of_not_isSquare {m : ℕ} (hm : 0 < m) (hsq : ¬ IsSq
         nlinarith
       · have hd0 : 0 < d := Nat.pos_of_mul_pos_left hm
         exact Nat.mul_div_cancel e hd0
-  rw [hsplit, card_union_of_disjoint hdisj, hcard]
-  exact ⟨A.card, rfl⟩
+  rw [hsplit, card_union_of_disjoint hABC, card_union_of_disjoint hAB, hcard]
+  ring
+
+/-- A non-square has an even number of divisors (true for every `m`; `0` is a square). -/
+theorem even_card_divisors_of_not_isSquare {m : ℕ} (hsq : ¬ IsSquare m) :
+    Even m.divisors.card := by
+  have hm : 0 < m := Nat.pos_of_ne_zero (fun h0 => hsq (h0 ▸ ⟨0, rfl⟩))
+  have hC : (m.divisors.filter (fun d => d * d = m)) = ∅ := by
+    ext d; simp only [mem_filter, Finset.notMem_empty, iff_false, not_and]
+    intro _ hd; exact hsq ⟨d, hd.symm⟩
+  rw [card_divisors_eq m hm, hC, Finset.card_empty, add_zero]
+  exact even_two_mul _
+
+/-- A positive square has an odd number of divisors. -/
+theorem odd_card_divisors_sq {s : ℕ} (hs : 0 < s) : Odd (s ^ 2).divisors.card := by
+  have hm : 0 < s ^ 2 := by positivity
+  have hC : ((s ^ 2).divisors.filter (fun d => d * d = s ^ 2)) = {s} := by
+    ext d
+    simp only [mem_filter, Nat.mem_divisors, Finset.mem_singleton]
+    constructor
+    · rintro ⟨-, hd⟩
+      have : d * d = s * s := by rw [hd, sq]
+      exact Nat.mul_self_inj.1 this
+    · rintro rfl
+      exact ⟨⟨dvd_pow_self _ two_ne_zero, hm.ne'⟩, (sq _).symm⟩
+  rw [card_divisors_eq _ hm, hC, Finset.card_singleton]
+  exact odd_two_mul_add_one _
 
 /-- `τ(2m) = 2 τ(m)` for odd `m`. -/
 theorem card_divisors_two_mul {m : ℕ} (hm : Odd m) :
@@ -89,9 +118,8 @@ theorem not_isSquare_of_mod_four {n : ℕ} (hn : n % 4 = 2) : ¬ IsSquare n := b
 theorem h_mod_four {n : ℕ} (hn : n % 4 = 2) (hsq : ¬ IsSquare (n / 2)) : h n % 4 = 2 := by
   obtain ⟨m, hm, rfl⟩ : ∃ m, Odd m ∧ n = 2 * m := ⟨n / 2, ⟨n / 4, by omega⟩, by omega⟩
   rw [h_two_mul hm]
-  have hm0 : 0 < m := hm.pos
   have hsq' : ¬ IsSquare m := by simpa [Nat.mul_div_cancel_left m (by norm_num : 0 < 2)] using hsq
-  obtain ⟨t, ht⟩ := even_card_divisors_of_not_isSquare hm0 hsq'
+  obtain ⟨t, ht⟩ := even_card_divisors_of_not_isSquare hsq'
   obtain ⟨k, rfl⟩ := hm
   unfold h
   rw [ht]
@@ -129,5 +157,48 @@ theorem highway_exit (a : ℕ) :
         rwa [show i + 1 + d = i + (d + 1) by omega]
       obtain ⟨l, hl1, hl2, s, hs, he⟩ := ih (i + 1) hnext hsq'
       exact ⟨l, by omega, by omega, s, hs, he⟩
+
+/-- `h` preserves parity away from squares. -/
+theorem h_mod_two {n : ℕ} (hsq : ¬ IsSquare n) : h n % 2 = n % 2 := by
+  obtain ⟨t, ht⟩ := even_card_divisors_of_not_isSquare hsq
+  unfold h; rw [ht]; omega
+
+/-- The exit point `2 s²` (`s` odd) really leaves the highway: `h (2 s²) ≡ 0 (mod 4)`. -/
+theorem h_two_mul_sq_mod_four {s : ℕ} (hs : Odd s) : h (2 * s ^ 2) % 4 = 0 := by
+  have hs2 : Odd (s ^ 2) := hs.pow
+  rw [h_two_mul hs2]
+  obtain ⟨t, ht⟩ := odd_card_divisors_sq hs.pos
+  obtain ⟨k, hk⟩ := hs2
+  unfold h; rw [ht, hk]; omega
+
+/-- The first step out of `2 s²` jumps by at least `6` when `s > 1`, so the negative Pell
+values `k² = 2 s² + 2` are never hit from `2 s²`. -/
+theorem h_two_mul_sq_ge {s : ℕ} (hs : Odd s) (h1 : 1 < s) : 2 * s ^ 2 + 6 ≤ h (2 * s ^ 2) := by
+  have hs2 : Odd (s ^ 2) := hs.pow
+  rw [h_two_mul hs2]
+  have hsub : ({1, s, s ^ 2} : Finset ℕ) ⊆ (s ^ 2).divisors := by
+    intro d hd
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hd
+    rw [Nat.mem_divisors]
+    refine ⟨?_, by positivity⟩
+    rcases hd with rfl | rfl | rfl
+    · exact one_dvd _
+    · exact dvd_pow_self _ two_ne_zero
+    · exact dvd_rfl
+  have h3 : ({1, s, s ^ 2} : Finset ℕ).card = 3 := by
+    have hs1 : s ≠ 1 := by omega
+    have hss : s ≠ s ^ 2 := by nlinarith
+    have h1s : (1 : ℕ) ≠ s ^ 2 := by nlinarith
+    rw [Finset.card_insert_of_notMem (by simp [hs1.symm, h1s]),
+      Finset.card_pair hss]
+  have := Finset.card_le_card hsub
+  unfold h; omega
+
+/-- `highway_exit` with explicit indices `i ≤ j`. -/
+theorem highway_exit_between (a i j : ℕ) (hij : i ≤ j)
+    (hi : (h^[i] a) % 4 = 2) (hj : IsSquare (h^[j] a)) :
+    ∃ l, i ≤ l ∧ l < j ∧ ∃ s, Odd s ∧ h^[l] a = 2 * s ^ 2 := by
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hij
+  exact highway_exit a d i hi hj
 
 end Erdos414

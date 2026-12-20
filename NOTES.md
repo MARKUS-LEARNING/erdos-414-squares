@@ -9,7 +9,7 @@ Open sub-question (posed in OEIS A064491, and called the missing "square-hitting
 |---|---|---|
 | F1 | τ(n) is odd ⇔ n is a square, so h(n) ≡ n (mod 2) unless n is a square. | Known (in Lean, Mian–Siddique arXiv 2609.22298) |
 | F2 | For odd m: τ(2m) = 2τ(m), so h(2m) = 2h(m). | Known (Hyp6666/erdos-414-spiro, `Dilations.lean`) |
-| F3 | Highway H = {n ≡ 2 mod 4}. For n ∈ H, h(n) ∈ H unless n = 2s² with s odd. No element of H is a square. | Proved (informal, two lines from F1 and F2); the repo's `eventually_two_mod_four` covers the same idea |
+| F3 | Highway H = {n ≡ 2 mod 4}. For n ∈ H, h(n) ∈ H unless n = 2s² with s odd. No element of H is a square. | **Formalized** (`lean/Highway.lean`: `h_mod_four`, `exit_form`, `h_two_mul_sq_mod_four`); the idea is Known (Hyp6666 `eventually_two_mod_four`) |
 | F4 | All n ≤ 10⁹ join the orbit of 1 by 1.1·10⁹. | Observed (our C checker, 48 s); Known to 2⁶⁴ (Hyp6666) |
 | F5 | The orbit of 1 hits exactly 17 squares below 1.1·10⁹. Their roots are 1, 2, 3, 8, 9, 28, 39, 172, 185, 364, 369, 2236, 2253, 3936, 3943, 17320, 17323. After 1, they come in pairs: an even square, then an odd one. | Observed, bound 1.1·10⁹ |
 | F6 | The orbit visits about 17.5% of the numbers ≡ 2 mod 4 and almost none of the rest. | Observed, numbers 10⁸ to 1.1·10⁹ |
@@ -68,4 +68,16 @@ File: `lean/Highway.lean`. Toolchain leanprover/lean4:v4.38.0-rc2, Mathlib maste
 - `even_card_divisors_of_not_isSquare`: a non-square has an even number of divisors (this direction does not seem to be in Mathlib).
 - `card_divisors_two_mul`, `h_two_mul`: τ(2m) = 2τ(m) and h(2m) = 2h(m) for odd m.
 - `not_isSquare_of_mod_four`, `h_mod_four`, `exit_form`: the highway H is closed under h except at 2s² with s odd.
-- `highway_exit` (main): if h^[i](a) ≡ 2 (mod 4) and h^[i+d](a) is a square, then some h^[l](a) with i ≤ l < i+d equals 2s² with s odd.
+- `highway_exit` / `highway_exit_between` (main): if h^[i](a) ≡ 2 (mod 4), j ≥ i and h^[j](a) is a square, then some h^[l](a) with i ≤ l < j equals 2s² with s odd.
+- Added after Jordan's review: `card_divisors_eq` (the three-way split), `odd_card_divisors_sq`, `h_mod_two` (parity is preserved away from squares), `h_two_mul_sq_mod_four` (2s² really exits: h(2s²) ≡ 0 mod 4), and `h_two_mul_sq_ge` (h(2s²) ≥ 2s² + 6 for s > 1, so the negative Pell values k² = 2s² + 2 are never hit). All Formalized with the standard axioms only.
+
+## 7. Third round (07:10 UTC)
+
+- **Counting bug ruled out.** The minimum N_even is 1 for both τ(s²) classes (5,714 and 5,720 square-free excursions, s > 1000). The entry step is counted, so this is not an off-by-one.
+- **3-adic shield confirmed (Observed).** For τ(s²) ≡ 1 entries, m₀ = (s² + τ(s²))/2 has 3 ∥ m₀ in only 3.0% of cases (uniform would be 22%). In the rare 3 ∥ m₀ cases, mean N_even is 11.3, against 8.4 otherwise. That fits p₁ = 0 when 3 ∥ m, which explains Jordan's roughly 1-step deficit for τ ≡ 1. The sum-of-two-squares boost is not yet tested.
+- **Statistics note (Jordan).** 52 vs 37 in-span is only z ≈ 1.6 from 50/50. The 4 | k bias lives in the conditional hit rate, which needs the 10¹² sample.
+- **Pre-registered for the [1.5·10¹⁰, 10¹²] run (Jordan's predictions, recorded before the data):**
+  1. ρ_H·ln X: 3.64–3.67 on 10¹⁰–10¹¹ and on 10¹¹–10¹².
+  2. N_even/ln X for s in [10⁵, 7·10⁵]: 0.405–0.420 when τ ≡ 3, and 0.385–0.400 when τ ≡ 1.
+  3. N_odd-v₂ for s in [10⁵, 7·10⁵], τ ≡ 3: 43–48, keeping N_odd-v₂/(ln X·(ln ln X)²) ≈ 0.15–0.16.
+  4. Q(10¹²) ≈ 23 (1 to 3 new pairs).
