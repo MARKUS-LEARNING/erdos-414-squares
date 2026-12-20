@@ -224,3 +224,36 @@ Caution: mean d / mean ln k is 1.434, 1.479, 1.427 over the decades 10³–10⁴
 - P3 (k ≡ 0 mod 4, probability 0.75): yes.
 - P4 (g < 10⁴, and at least half of new hits have g ≤ 1500): g = 4606. That is < 10⁴, but it is not in candidates_1e11_1e13.csv. 0 of 1 so far.
 - P7 (hit rate falls with gap): this hit is in the ≥ 2000 bin.
+
+## 13. Theorem candidate: arbitrarily long feederless runs ⇒ limsup d(k) = ∞ (2026-12-20)
+
+Full write-up: theory/B2_feederless_runs.md.
+**Status: Proved (informal).** One analytic input is a specialisation of Henriot 2012, Theorem 5 (arXiv 1102.1643), sketched in §5 of that file. It still needs an audit and outside expert review. No public claim until then.
+
+- **Theorem B2:** for every m there are infinitely many J such that J², …, (J+m−1)² are all feederless.
+- **Corollary D:** limsup d(k) = ∞, via `frontier_two_le` (Formalized).
+- **Corollary B1:** infinitely many squares are feederless.
+- **Method** (three regimes; proposed in Jordan's relayed review, audited and repaired here):
+  - CRT kills every smooth even offset d ≤ (log X)^A: a prime q forces v_q = ℓ − 1 with ℓ ∤ d.
+  - Rough offsets need a huge prime power, because p | τ(n) forces r^{p−1} | n.
+  - Large offsets fall to a uniform second-moment bound plus Markov.
+- **Repairs:**
+  - root count 4r^{a/2} when r | d;
+  - split off the content before applying Henriot;
+  - d ≤ X^{o(1)}, so U is only needed in that range;
+  - C₀ = 7 via L(1, χ_d) ≪ log d.
+- **Evidence (Observed):** 99.77% of 38,964 feeder offsets (j ∈ [5·10⁵, 5.4·10⁵]) are 5-smooth.
+- **Literature (Known, nearby):** arXiv 2306.16035 shows the non-values of k + τ(k) have positive density, via a mod-3 bias. That matches our j ≡ 0 (mod 3) effect. It does not treat squares. We did not find B2 or D stated anywhere.
+
+**Lean:** `feeder_offset_even` (lean/E414/Feeders.lean) is Formalized: a feeder of any square is a non-square, so its offset is even. It uses τ(u²) ≤ 2u − 1.
+
+**Programme A, review points adopted:**
+- The right rotation variable is {s/√2} near 1, because only even k are reachable before the parity changes.
+- Global discrepancy cannot detect windows of width ≈ L(s)/s. The real targets are shrinking-target hit counts, or Weyl sums up to frequency h ≈ S/L.
+- L(s) ≍ (log S)² is Heuristic (from the review), not yet measured.
+
+**Review points not adopted:**
+- "The best class mean is 0.46": this was in-sample. The holdout value is 0.5 (§11).
+- "Independence via the second moment" (review 3): not needed. B1 now follows from B2.
+
+**Next falsification test:** the doc's §8 lists what would break the proof. The highest-value check is an expert reading of the Henriot specialisation (§5).
