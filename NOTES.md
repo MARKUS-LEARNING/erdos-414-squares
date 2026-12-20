@@ -340,3 +340,14 @@ On branch `b2-audit`, PR #1 (draft): theory/B2_feederless_runs.md v2.
 - **L2 removed** (ledger §5). An elementary bound ρ(p^ν) ≤ 4p^{⌊ν/2⌋} makes the local factor at p | 2d at most 229, uniformly. Brute-force check: 0 violations.
 - **Open:** the original Shiu paper; Li Prop 8.4 vs Henriot (we now cite Henriot's erratum directly); outside expert review.
 - **Next falsification test:** check B2's conclusion directly. Pre-register that, in the GoodClass for S = small smooth offsets, the fraction of fully feederless blocks of length m is higher than in a random class, by the factor the Regime 1 kills predict. Then measure it with feed3.
+
+**Novelty check for D, limsup d(k) = ∞ (2026-12-20).**
+- **Li 2606.17926.** The abstract and early sections are reachable. §8 is not reachable from here: the HTML is truncated and arxiv.org PDFs are blocked.
+- **Mian–Siddique 2609.22298.** Measures the least s with |W_{k,s}| = 1 for k ≤ 5000 (mean 10.7, median 8) and says "These are measurements, not theorems". It poses no question about growth.
+- **erdosproblemaday.com/report/414.** States the open step as "force single-component square frontiers for arbitrarily large k".
+
+**We did not find** unbounded collapse depth stated or proved in these. Not read: github 1337isnot1337/solved-conjectures issue 1206, because the fetch service hit its rate limit and the repository is outside this session's GitHub scope.
+
+**Relevance, if D holds.** No uniform bound on synchronization time exists. Any route to #414 needs frontiers to become single-component for *some* arbitrarily large k, and D shows this cannot happen for *all* large k with bounded delay.
+
+Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete error terms. We now cite Henriot's erratum directly (ledger §4), not Li Prop 8.4.
