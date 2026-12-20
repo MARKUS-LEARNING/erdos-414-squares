@@ -176,3 +176,20 @@ The Regime 3 non-square sum is then Σ_{d>D₁} (log X)^{6+o(1)}·d^{o(1)}/d² =
 - Shiu's range: k = M/g_± ≤ X^{o(1)} < y^{1−α}, with y = MT ≈ X. ✓
 
 **Conclusion of the audit.** We found no error that affects the argument. There are two presentation corrections (the a-dependence in Regime 2, and m versus m² in the content step), and both are improvements. The proof of B2 now rests on Henriot (erratum, New Thm 5) and Shiu (Thm 1). Every other step is either Formalized or elementary, and has been audited here.
+
+## 7. Audit of B2q: what changes when m grows (2026-12-20)
+
+Setting: m = (log X)^{1/3−ε}, 0 < ε < 1/3, and Q = exp((log X)^{1/3}).
+- **Content for D₁ < d < Q^{1/3}.**
+  - In B2 we bounded τ(g)² ≤ (25L)^{2m}. With growing m that bound is exp((log X)^{1/3−ε+o(1)}), which is **not** polylogarithmic, so B2's route would fail.
+  - B2q avoids it: every exceptional pair is killed outright (`kill_shifted_square`, Formalized, with ℓ_u ∤ u+k for all |k| < m), and every other pair has g = 1 (`coincidence_classification`). ✓
+- **Content for d ≥ Q^{1/3}.**
+  - τ(g)² ≤ τ(M²)² = exp(O(K·log(25mL))), with K = m(log X)^{o(1)}. That is exp((log X)^{1/3−ε+o(1)}) = d^{o(1)}, because log d ≥ (log X)^{1/3}/3.
+  - **This is exactly where ε > 0 enters.** ✓
+- **Regime sums** pick up a factor m: m·(log X)^{−30}, m·(log X)^{−6+o(1)}, m·(log X)^{−3+o(1)}. All tend to 0 for m ≤ (log X)^{1/3}. ✓
+- **Henriot range:** ‖Q‖ ≈ M² = exp(O(m²(log X)^{1/3+o(1)})) = X^{o(1)}. ✓
+- **Shiu range:** k ≤ M = X^{o(1)}. ✓
+- **Decoupling (I2):** 4m²D₁ < Q and (Q^{1/3} + D₁ + m²)² < Q. ✓
+- **Regime 2 at CRT primes with ℓ_u > y:** handled in §6 (classification, then the pair is killed). ✓
+
+**Conclusion.** B2q passes the same audit and rests on the same two analytic inputs. If both hold, **d(k) ≥ (log k)^{1/3−ε} for infinitely many k**. Status: candidate, Proved (informal). Not expert-checked.

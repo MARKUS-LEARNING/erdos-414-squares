@@ -351,3 +351,18 @@ On branch `b2-audit`, PR #1 (draft): theory/B2_feederless_runs.md v2.
 **Relevance, if D holds.** No uniform bound on synchronization time exists. Any route to #414 needs frontiers to become single-component for *some* arbitrarily large k, and D shows this cannot happen for *all* large k with bounded delay.
 
 Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete error terms. We now cite Henriot's erratum directly (ledger §4), not Li Prop 8.4.
+
+## 18. Session end (2026-12-20, evening)
+
+**What changed:**
+- P18 failed and P19 was inconclusive (Regime 3 local-factor test; the damping is in the safe direction).
+- Henriot erratum and Shiu checked against sources. The ρ̆ normalisation is resolved for irreducible Q.
+- Li Lemma 8.5 is no longer needed: `sqrt_count_le` (Formalized). The Regime 2 root count is also Formalized: `sqrt_count_le_of_root`.
+- Line-by-line audit of Regimes 2 and 3 and of B2q (ledger §6–7). There were no errors, only two presentation fixes.
+- Internal expert-review draft: theory/D_unbounded_depth_draft.md.
+
+**What is open:**
+- An outside expert reading of Henriot's New Thm 5 and Shiu's Thm 1 as applied here. These are the only unformalized, non-elementary inputs.
+- The original Shiu paper, and Li §8, could not be read from this environment.
+
+**Next falsification test:** P20, to be pre-registered. Build actual small GoodClasses for S = {2, 4, 6, 8, 12}, with m = 3 and q ≈ 10³. Count fully feederless blocks among J in the class, up to the reachable bound. Compare with the rate from an independence model, ∏ over offsets ∉ S of (1 − p_d), using p_d measured outside the class. A rate far below the model would contradict TailHyp's mechanism at small scale.
