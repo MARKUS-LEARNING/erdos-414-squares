@@ -128,4 +128,23 @@ Status: consistent with the uniformity we need. The original paper has not been 
 - point 2 is checked;
 - point 3 is checked against a secondary source.
 
-What remains: L2 (Li's Lemma 8.5 at p | 2d), the original Shiu paper, and an outside expert.
+What remains: the original Shiu paper and an outside expert. (L2 is removed by §5.)
+
+## 5. Removing L2 (Li Lemma 8.5): an elementary local bound (2026-12-20)
+
+Li's §8 is not reachable from our environment: the HTML is truncated, and arxiv.org PDFs are blocked. So we replace L2 with a crude bound that we prove ourselves. It is enough for Regime 3 as it stands, with A = 12.
+
+**Lemma (local factor at p | 2d). Proved (informal, elementary).** Let p be a prime with p ∤ M (true for p | 2d, since every CRT prime q exceeds Q > 2d). Then p ∤ g, and ρ_{f/g}(p^ν) = #{x mod p^ν : x² ≡ d (mod p^ν)} ≤ 4·p^{⌊ν/2⌋}.
+
+*Proof.* t ↦ c + Mt is a bijection mod p^ν. Write a = v_p(d).
+- **ν ≤ a.** Then x² ≡ 0 forces p^{⌈ν/2⌉} | x, which gives p^{⌊ν/2⌋} solutions.
+- **ν > a, a odd.** There are no solutions.
+- **ν > a, a even.** Write x = p^{a/2}y with p ∤ y. Then y² ≡ d/p^a (mod p^{ν−a}) has ≤ 2 solutions (≤ 4 if p = 2) mod p^{ν−a}. Each lifts to p^{a/2} values of y mod p^{ν−a/2}. So the count is ≤ 4p^{a/2} ≤ 4p^{⌊ν/2⌋}. ∎
+
+*Check.* A brute-force count for p ≤ 7, p^ν ≤ 2·10⁴, d < 400 found the maximum of ρ/(4p^{⌊ν/2⌋}) to be 0.5, with 0 violations.
+
+**Consequence.** The p-factor of Σ_{a≤x} τ(a)²ρ(a)/a is at most
+Σ_ν (ν+1)²·4p^{⌊ν/2⌋−ν} ≤ C₀ = 1 + Σ_{ν≥1} 4(ν+1)²·2^{⌊ν/2⌋−ν} = 229,
+an absolute constant, uniform in a = v_p(d). The factor (1 − ρ(p)/p) is ≤ 1. So the product over p | 2d is ≤ 229^{ω(2d)} = d^{o(1)}.
+
+The Regime 3 non-square sum is then Σ_{d>D₁} (log X)^{6+o(1)}·d^{o(1)}/d² = (log X)^{6−12+o(1)} → 0, which is I6 unchanged. **L2 is no longer needed.** Li's sharper 𝔇_C(d) would only improve constants.

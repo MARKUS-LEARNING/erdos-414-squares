@@ -337,5 +337,6 @@ On branch `b2-audit`, PR #1 (draft): theory/B2_feederless_runs.md v2.
   - Henriot's erratum makes the constants depend only on g, α, δ, A, B, so M enters only through ‖Q‖^δ.
   - Audit point 1, the ρ̆ normalisation, is resolved for irreducible Q: ρ̆(a) = κ(a)ρ(a) by counting.
   - Shiu's uniformity was checked against a 2025 restatement.
-- **Open:** L2 (Li's Lemma 8.5 at p | 2d); the original Shiu paper; outside expert review.
+- **L2 removed** (ledger §5). An elementary bound ρ(p^ν) ≤ 4p^{⌊ν/2⌋} makes the local factor at p | 2d at most 229, uniformly. Brute-force check: 0 violations.
+- **Open:** the original Shiu paper; Li Prop 8.4 vs Henriot (we now cite Henriot's erratum directly); outside expert review.
 - **Next falsification test:** check B2's conclusion directly. Pre-register that, in the GoodClass for S = small smooth offsets, the fraction of fully feederless blocks of length m is higher than in a random class, by the factor the Regime 1 kills predict. Then measure it with feed3.
