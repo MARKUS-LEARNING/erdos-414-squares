@@ -84,7 +84,7 @@ File: `lean/Highway.lean`. Toolchain leanprover/lean4:v4.38.0-rc2, Mathlib maste
 
 ## 8. Annular synchronization track (Li's framework; 20 Dec 2026)
 
-Setup (Known: Li, arXiv 2606.17926). Square annuli I_k = [k², (k+1)²). Exit sets E_k = {τ(k²−j) − j : 1 ≤ j ≤ 2k−1, τ(k²−j) ≥ j}. Transfer maps A_k carry offsets in I_k to entry offsets in I_{k+1}. W_{k,0} = E_k, W_{k,s+1} = A_{k+s}(W_{k,s}), and the collapse depth is d(k) = min{s : |W_{k,s}| = 1}. Every n < k² joins one orbit iff d(k) < ∞. Code: `code/ann.c`. Data: `data/annular_depths_1e5.txt` (columns k, |E_k|, |A_k(E_k)|, d(k)).
+Setup (Known: Li, arXiv 2606.17926). Square annuli I_k = [k², (k+1)²). Exit sets E_k = {τ(k²−j) − j : 1 ≤ j ≤ 2k−1, τ(k²−j) ≥ j}. Transfer maps A_k carry offsets in I_k to entry offsets in I_{k+1}. W_{k,0} = E_k, W_{k,s+1} = A_{k+s}(W_{k,s}), and the collapse depth is d(k) = min{s : |W_{k,s}| = 1}. Every n < k² joins one orbit iff d(k) < ∞. Code: `code/annular/ann.c`. Data: `data/annular/annular_depths_1e5.txt` (columns k, |E_k|, |A_k(E_k)|, d(k)).
 
 - **Reproduction (Observed, matches Mian–Siddique arXiv 2609.22298):** for k ≤ 5000, one-step collapse happens only at k = 2, 3, 5, 315; mean d = 10.735, median 8, max 55 (at k = 947).
 - **Extension to k ≤ 10⁵ (Observed, new range):** mean d ≈ 1.47·ln k, stable across [10³, 10⁵]; median 12 and max 141 (k = 98,095) on [5·10⁴, 10⁵]. So d(k) appears to grow like ln k. A uniform bound on d looks false, and a proof cannot rely on one.
@@ -103,7 +103,7 @@ Reason: τ(n) is odd only for squares, and an orbit can only reach a square by s
 E_k always holds both parities: τ(k²−1)−1 is odd and τ(k²−2)−2 is even (k ≥ 2). So collapse needs a parity change inside the window.
 Hence: **arbitrarily long runs of feederless squares ⇒ limsup d(k) = ∞.**
 
-**Data. Observed (k ≤ 10⁵, `data/feeder_counts_1e5.txt`).**
+**Data. Observed (k ≤ 10⁵, `data/feeders/feeder_counts_1e5.txt`).**
 - P(feederless) ≈ 0.340, flat from k = 10³ to 10⁵. A Poisson model with the measured mean of 0.97 feeders would give 0.38.
 - Run lengths of feederless squares: 1: 15108, 2: 5057, 3: 1651, 4: 576, 5: 183, 6: 64, 7: 18, 8: 6, 9: 2, 10: 1. Each count is about ⅓ of the one before. **Heuristic:** that is what independent squares would give (an independence model, not a consequence of the data).
 - The longest run is 10. The independence model (Heuristic) predicts about log₃(10⁵) ≈ 10.5.
@@ -148,7 +148,7 @@ Computed twice: feed3 (C, incremental sieve) and sympy factorization on 40 rando
 - j mod 12: class 6 has mean 1.64 feeders (P(feederless) = 0.15). Classes 3 and 9 have about 1.01, the rest 0.86–0.96.
 - j mod 120: lowest means are 0.63 (classes 10, 50, 70, 110; P(feederless) ≈ 0.49); highest is 1.94 (classes 6, 54, 66, 114; P(feederless) ≈ 0.10).
 - j mod 840: lowest mean 0.46 (P(feederless) 0.60); highest 2.1.
-- Mechanism (Heuristic, from 150-sample factorizations, code/dshape.py): τ(j² − d) = d is a fixed-point equation, and it is p-adically consistent more often in some classes.
+- Mechanism (Heuristic, from 150-sample factorizations, code/feeders/dshape.py): τ(j² − d) = d is a fixed-point equation, and it is p-adically consistent more often in some classes.
   - For j ≡ 6 (mod 12), feeders n = j² − d have v₂(n) = 2 and 3 | n, with d ∈ {24, 20, 48, 72, …}.
   - For odd j, feeders are mostly odd near-squarefree n with d a power of 2: 8, 64, 2, 16, 32.
   - j ≡ ±3 (mod 7) makes 7 | j² − 2, which kills the d = 2 feeders (j² − 2 prime).
@@ -185,14 +185,14 @@ Caution: mean d / mean ln k is 1.434, 1.479, 1.427 over the decades 10³–10⁴
 - The definitions mirror ann.c line by line. That correspondence was checked by reading the code, not by an executable cross-check.
 - **Status: B2 ⇒ D is now Formalized at the level of each k.** (D: limsup d = ∞.)
 
-**Divisor-record certificate: Proved (routine) + computed** (`code/taumax_cert.py`).
+**Divisor-record certificate: Proved (routine) + computed** (`code/feeders/taumax_cert.py`).
 - Moving the exponents of n, in non-increasing order, onto the smallest primes gives n' ≤ n with τ(n') = τ(n). So it is enough to enumerate numbers of that shape.
 - Results: max τ(n) is 2304 for n < 10¹⁰ (at 6983776800), 6720 for n < 10¹² (at 963761198400), and 6912 for n < 1.44·10¹² (at 1124388064800).
 - The enumerator was self-tested against a brute-force sieve at N = 10⁶ (240 at 720720).
 - This replaces the citation-only completeness argument for D in feed2 and feed3.
 
 **Residue classes, honest version: Observed. This corrects §10's "0.46 mod 840".**
-- Method: pick the lowest-mean classes on 10⁵ < j ≤ 5.5·10⁵, then measure them on 5.5·10⁵ < j ≤ 10⁶ (`code/resid_oos.py`).
+- Method: pick the lowest-mean classes on 10⁵ < j ≤ 5.5·10⁵, then measure them on 5.5·10⁵ < j ≤ 10⁶ (`code/feeders/resid_oos.py`).
 - Out-of-sample mean feeders in the chosen classes: M = 12: 0.876; 60: 0.639; 120: 0.633; 420: 0.521; 840: 0.523; 2520: 0.504; 5040: 0.517; 27720: 0.511.
 - The in-sample means keep falling (0.225 at M = 27720), but that is selection noise from taking the minimum of many classes.
 - Real effect: the gain comes from p = 2, 3, 5, 7 and then **plateaus near 0.5** (P(feederless) ≈ 0.56).
@@ -216,7 +216,7 @@ Caution: mean d / mean ln k is 1.434, 1.479, 1.427 over the decades 10³–10⁴
 
 **Observed:** the orbit of 1 hits 676284² = 457360048656 and 676289² = 457366811521, its 20th and 21st squares. There are no other squares between 1.85·10⁹ and 4.6·10¹¹.
 - Mechanism, as Conjecture A describes: a highway exit at 2s² with s = 478205 = 5·7·13·1051 (odd, τ(s²) = 81), then 67 steps up to k², gap g = k² − 2s² = 4606. Then 435,757 steps from k² to the odd square 676289².
-- Two methods: orb3 (C sieve) found it. A sympy re-walk of 2s² → k² → 676289² reproduces both hits and the same step count (code/walk_check.py).
+- Two methods: orb3 (C sieve) found it. A sympy re-walk of 2s² → k² → 676289² reproduces both hits and the same step count (code/orbit/walk_check.py).
 - What only one program checks: that 2s² lies on the orbit of 1. orb3 itself is cross-checked against orb2 to 10¹⁰ and verify.py to 10⁸.
 
 **Pre-registration A (PREREG_2026-12-20.md, frozen) partial check, run at 4.6·10¹¹ of 10¹².** Not final; the file is unedited.
@@ -259,7 +259,25 @@ Full write-up: theory/B2_feederless_runs.md.
 **Next falsification test:** the doc's §8 lists what would break the proof. The highest-value check is an expert reading of the Henriot specialisation (§5).
 
 **Orbit-prefix spot check (review priority 1).**
-- orb3 logs 14,491 orbit checkpoints from 1 to 4.86·10¹¹ (data/orb3_states.txt).
-- code/chainver.c re-walks a segment with τ computed by factoring each term: trial division, deterministic Miller–Rabin, Pollard rho. This is a different algorithm from orb3's sieve.
+- orb3 logs 14,491 orbit checkpoints from 1 to 4.86·10¹¹ (data/orbit/orb3_states.txt).
+- code/verification/chainver.c re-walks a segment with τ computed by factoring each term: trial division, deterministic Miller–Rabin, Pollard rho. This is a different algorithm from orb3's sieve.
 - Result: 241 of 241 segments landed exactly on the next checkpoint, 276.7M steps in total. The sample was 240 random segments (seed 414) plus the segment containing the exit 2·478205² and both new squares.
 - Status: Observed for those segments (about 1.7% of the chain). The full chain would take about 12 h on 4 cores and is not yet done.
+
+## 14. B2 proof audit v1 (2026-12-20)
+
+On branch `b2-audit`, PR #1 (draft): theory/B2_feederless_runs.md v2.
+
+**Adopted from the reviews:**
+- Erratum-corrected Henriot, via Li Prop 8.4.
+- Square offsets handled with Shiu; A = 12.
+- L(1, χ) dropped in favour of the trivial ρ ≤ 2, which gives (log)^6.
+- φ(4d) added to the Siegel–Walfisz count.
+- Parameter table I1–I10.
+
+**Rejected, with reasons in the change log:**
+- The content blow-up and the r | M failure in Regime 2 both assume a polylogarithmic Q. With Q = e^{(log X)^{1/2}}, decoupling plus I8 and I3 exclude them.
+
+**Lean:** Kill.lean, card_divisors_ne_of_valuation, Formalized.
+
+**Open for an expert:** Li's normalisation ρ̆/(aκ) ≤ ρ/a; Prop 8.4's hypotheses for f/g; Shiu with modulus T^{o(1)}.

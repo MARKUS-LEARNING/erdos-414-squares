@@ -47,11 +47,31 @@ Full notes, tables and caveats: [NOTES.md](NOTES.md).
 
 We searched Li ([arXiv:2606.17926](https://arxiv.org/abs/2606.17926)), Mian–Siddique ([arXiv:2609.22298](https://arxiv.org/abs/2609.22298)), [Hyp6666/erdos-414-spiro](https://github.com/Hyp6666/erdos-414-spiro) (papers and Lean files), the erdosproblems.com page and forum, and general web search. None of them contains the √2 / 2s² excursion mechanism, the count of squares on the orbit of 1, Conjecture A, or the 2-adic and 3-adic statistics. That only means we did not find it. No expert has reviewed this work. Corrections are welcome.
 
-## Reproduce
+## Repository map
 
-- `code/`: C programs, compiled with `gcc -O3 -fopenmp file.c -lm`. Use `orb3.c` for the orbit and excursion statistics (it can resume from a checkpoint) and `e414.c` for the all-starts merge check.
-- `data/excursions_1.1e9.txt`: one excursion per line, with columns `s, τ(s²) mod 4, entry mod 8, steps, N_even, N_odd-v2, N_odd-number, span, in-span, k mod 4, square hits`.
-- `lean/`: Lean toolchain `leanprover/lean4:v4.38.0-rc2`, Mathlib pinned in `lake-manifest.json`. Run `lake exe cache get && lake build`.
+| Path | What it holds |
+|---|---|
+| `README.md` | This overview and the status of every claim |
+| `NOTES.md` | The full research log, with tables, caveats and every correction |
+| `MANIFEST.md` | How each data file was produced: exact command, bound, runtime, cross-check |
+| `theory/` | Manuscripts. `B2_feederless_runs.md` (theorem candidate, under audit in PR #1) |
+| `lean/` | Lean 4 project (`lake build`). See `lean/README.md` for the theorem list |
+| `predictions/` | **Frozen** pre-registrations plus `SHA256SUMS`. Never edited; they keep the file paths in use at freezing time (see `docs/PATHS.md`) |
+| `corrections/` | Dated correction notes. Each points to what it corrects |
+| `code/orbit/` | Orbit of 1: `orb3.c` (resumable sieve runner), `orb2.c`, `e414.c` (all-starts merge check), excursion tools, `verify.py`, `walk_check.py` |
+| `code/feeders/` | Feeder counts: `feed2.c`, `feed3.c` (two independent sieves), `pycheck.py` (sympy cross-check), scoring and residue scripts, `taumax_cert.py` (divisor-record certificate) |
+| `code/annular/` | `ann.c`: Li's frontier W_{k,s} and collapse depth d(k) |
+| `code/verification/` | `chainver.c`: re-walks orb3 checkpoints using factorization |
+| `analysis/` | Scoring and near-miss scripts for the orbit pre-registration |
+| `data/{orbit,feeders,annular,verification}/` | Outputs, one folder per track |
+| `docs/` | `PATHS.md` (old to new paths), `archive/` (superseded bundles) |
+
+## Reproduce and verify
+
+- **C:** `gcc -O3 -fopenmp file.c -lm -lpthread`. Exact commands for every data file are in `MANIFEST.md`.
+- **Lean:** toolchain `leanprover/lean4:v4.38.0-rc2`, Mathlib pinned to commit `cea72d4f`. Run `cd lean && lake exe cache get && lake build`. CI runs this on every push and checks that there is no `sorry`.
+- **Pre-registrations:** `sha256sum -c predictions/SHA256SUMS`, run from the repository root. CI checks this too.
+- **Excursion file format** (`data/orbit/excursions_*.txt`): one excursion per line, with columns `s, τ(s²) mod 4, entry mod 8, steps, N_even, N_odd-v2, N_odd-number, span, in-span, k mod 4, square hits`.
 
 ## Credits
 

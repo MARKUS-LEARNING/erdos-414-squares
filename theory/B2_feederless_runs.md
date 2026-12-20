@@ -104,7 +104,7 @@ So E_t[number of feeders in the block] → 0, and some t in (T, 2T] has none. �
 
 ## 8. Evidence (Observed)
 
-99.77% of 38,964 feeder offsets (j ∈ [5·10⁵, 5.4·10⁵]) are 5-smooth (data/feeder_offsets_5e5_5.4e5.txt).
+99.77% of 38,964 feeder offsets (j ∈ [5·10⁵, 5.4·10⁵]) are 5-smooth (data/feeders/feeder_offsets_5e5_5.4e5.txt).
 
 ## 9. Change log from v1 (reviews of 2026-12-20, relayed by Jordan)
 
