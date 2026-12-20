@@ -410,4 +410,5 @@ Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete e
   - formalize Lay's Thm 1.1 in Lean;
   - write R3_elementary §4's CRT layer-cake as a Lean statement;
   - have an expert check the whole chain.
-- **Next falsification test:** none numeric is informative for the (log X)^{2^{28}} bound. Instead, the falsifiable claims are Lemma L (search for a counterexample past 10⁸, e.g. on highly composite and primorial-like n up to 10^{18}) and §3.2 (done).
+- **Falsification attempt on Lemma L (done):** 37,145 structured n ≤ 10^{18} (Hardy–Ramanujan numbers, optionally times one or two large primes), 0 failures, worst ratio 0.75 (data/regime3/lay_checks.txt (c)).
+- **Next falsification test:** formalize Lemma L (a Lean proof is the strongest check). Then pre-register a numeric check of R3_elementary Lemma 4.1's valuation tail on real CRT classes (P23).
