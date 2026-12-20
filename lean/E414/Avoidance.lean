@@ -138,13 +138,31 @@ def killMod (T : Finset (ℕ × ℕ)) (q : ℕ × ℕ → ℕ) (e : ℕ × ℕ �
 def Kills (T : Finset (ℕ × ℕ)) (M J0 : ℕ) : Prop :=
   ∀ J, J ≡ J0 [MOD M] → ∀ p ∈ T, ((J + p.1) ^ 2 - p.2).divisors.card ≠ p.2
 
-/-- **Generic avoidance** (Formalized): any admissible data yields a residue class
-modulo `killMod T q e` with the kill property. -/
+/-- The paper's residue classes: for each pair `(i, d)`,
+`(J0 + i)^2 ≡ d + q^e (mod q^(e+1))`, so `q^e ∥ (J + i)^2 - d` on the whole class. -/
+def GoodClass (T : Finset (ℕ × ℕ)) (q : ℕ × ℕ → ℕ) (e : ℕ × ℕ → ℕ) (J0 : ℕ) : Prop :=
+  ∀ p ∈ T, (q p : ℤ) ^ (e p + 1) ∣ (((J0 + p.1 : ℕ) : ℤ)) ^ 2 - (p.2 + (q p : ℤ) ^ e p)
+
+/-- Every class of the paper's shape has the kill property. -/
+theorem kills_of_goodClass {T : Finset (ℕ × ℕ)} {q : ℕ × ℕ → ℕ} {r : ℕ × ℕ → ℤ}
+    {e : ℕ × ℕ → ℕ} (hA : Admissible T q r e) {J0 : ℕ} (hG : GoodClass T q e J0) :
+    Kills T (killMod T q e) J0 := by
+  intro J hJ p hp
+  obtain ⟨hq, -, -, hed⟩ := hA.1 p hp
+  have hdv : q p ^ (e p + 1) ∣ killMod T q e := Finset.dvd_prod_of_mem _ hp
+  have h1 : J ≡ J0 [MOD q p ^ (e p + 1)] := Nat.ModEq.of_dvd hdv hJ
+  have h2 : ((J + p.1 : ℕ) : ℤ) ≡ ((J0 + p.1 : ℕ) : ℤ) [ZMOD (q p : ℤ) ^ (e p + 1)] := by
+    have := (Int.natCast_modEq_iff).mpr (Nat.ModEq.add_right p.1 h1)
+    exact_mod_cast this
+  exact kill_one hq hed (hG p hp) h2
+
+/-- **Generic avoidance** (Formalized): any admissible data yields a class of the
+paper's shape modulo `killMod T q e`. -/
 theorem avoid_data (T : Finset (ℕ × ℕ)) (q : ℕ × ℕ → ℕ) (r : ℕ × ℕ → ℤ) (e : ℕ × ℕ → ℕ)
-    (hA : Admissible T q r e) : 0 < killMod T q e ∧ ∃ J0, Kills T (killMod T q e) J0 := by
+    (hA : Admissible T q r e) : 0 < killMod T q e ∧ ∃ J0, GoodClass T q e J0 := by
   classical
   induction T using Finset.induction_on with
-  | empty => exact ⟨by simp [killMod], 0, fun _ _ p hp => absurd hp (Finset.notMem_empty p)⟩
+  | empty => exact ⟨by simp [killMod], 0, fun p hp => absurd hp (Finset.notMem_empty p)⟩
   | insert p T hpT ih =>
     have hA' : Admissible T q r e :=
       ⟨fun p' hp' => hA.1 p' (Finset.mem_insert_of_mem hp'),
@@ -177,19 +195,26 @@ theorem avoid_data (T : Finset (ℕ × ℕ)) (q : ℕ × ℕ → ℕ) (r : ℕ �
       simp only [killMod, M]; rw [Finset.prod_insert hpT]
     obtain ⟨K, hK1, hK2⟩ := Nat.chineseRemainder hco y J0
     refine ⟨by rw [hM']; exact Nat.mul_pos (pow_pos hq.pos _) hMpos, K, ?_⟩
-    rw [hM']
-    intro J hJK p' hp'
+    intro p' hp'
     rcases Finset.mem_insert.mp hp' with rfl | hp'
-    · have h2 : J ≡ y [MOD q (i,d) ^ (e (i,d) + 1)] := (hJK.of_mul_right _).trans hK1
-      have h3 : (J : ℤ) ≡ y [ZMOD Q] := by
-        rw [hQ]; exact_mod_cast (Int.natCast_modEq_iff).mpr h2
-      have h4 : ((J + i : ℕ) : ℤ) ≡ x [ZMOD Q] := by
+    · have h3 : (K : ℤ) ≡ y [ZMOD Q] := by
+        rw [hQ]; exact_mod_cast (Int.natCast_modEq_iff).mpr hK1
+      have h4 : ((K + i : ℕ) : ℤ) ≡ x [ZMOD Q] := by
         push_cast
-        have h5 : (J : ℤ) ≡ x - i [ZMOD Q] := h3.trans (by rw [hyz]; exact Int.mod_modEq _ _)
+        have h5 : (K : ℤ) ≡ x - i [ZMOD Q] := h3.trans (by rw [hyz]; exact Int.mod_modEq _ _)
         have := Int.ModEq.add_right (i : ℤ) h5
         simpa using this
-      exact kill_one hq hed hx h4
-    · exact hJ J ((hJK.of_mul_left _).trans hK2) p' hp'
+      have h6 := (Int.ModEq.sub_right ((d : ℤ) + (q (i,d) : ℤ) ^ e (i,d)) (h4.pow 2)).symm.dvd
+      have := dvd_add h6 hx
+      simpa using this
+    · have hdv : q p' ^ (e p' + 1) ∣ M := Finset.dvd_prod_of_mem _ hp'
+      have h1 : K ≡ J0 [MOD q p' ^ (e p' + 1)] := Nat.ModEq.of_dvd hdv hK2
+      have h2 : ((K + p'.1 : ℕ) : ℤ) ≡ ((J0 + p'.1 : ℕ) : ℤ) [ZMOD (q p' : ℤ) ^ (e p' + 1)] := by
+        have := (Int.natCast_modEq_iff).mpr (Nat.ModEq.add_right p'.1 h1)
+        exact_mod_cast this
+      have h7 := (Int.ModEq.sub_right ((p'.2 : ℤ) + (q p' : ℤ) ^ e p') (h2.pow 2)).symm.dvd
+      have := dvd_add h7 (hJ p' hp')
+      simpa using this
 
 /-- Admissible data always exists (Euclid-witness primes, exponent `e = d`). -/
 theorem admissible_exists (T : Finset (ℕ × ℕ)) (hT : ∀ p ∈ T, 0 < p.2) :
@@ -231,8 +256,8 @@ by a single residue class. -/
 theorem avoid_pairs (T : Finset (ℕ × ℕ)) (hT : ∀ p ∈ T, 0 < p.2) :
     ∃ M > 0, ∃ J0 : ℕ, Kills T M J0 := by
   obtain ⟨q, r, e, hA⟩ := admissible_exists T hT
-  obtain ⟨hM, J0, hK⟩ := avoid_data T q r e hA
-  exact ⟨_, hM, J0, hK⟩
+  obtain ⟨hM, J0, hG⟩ := avoid_data T q r e hA
+  exact ⟨_, hM, J0, kills_of_goodClass hA hG⟩
 
 /-- **Finite-offset avoidance** (Formalized).  For any block length `m` and finite set
 `S` of positive offsets there is a residue class `J ≡ J0 (mod M)` on which
@@ -264,14 +289,14 @@ theorem feederless_of_kills {m M J0 J : ℕ} {S : Finset ℕ}
 
 /-- The analytic input of B2, stated as a hypothesis.  For every block length `m`
 and bound `N` there are a finite set `S` of positive offsets and admissible killing
-data on `range m ×ˢ S` such that every residue class with the kill property
-contains some `J ≥ N` whose block feeders all have offsets in `S`.
+data on `range m ×ˢ S` such that every residue class of the paper's shape
+(`GoodClass`: `q^e ∥ (J+i)^2 - d` for each pair) contains some `J ≥ N` whose block feeders all have offsets in `S`.
 The informal proof (`theory/B2_feederless_runs.md`) supplies exactly this with
 `S` = smooth even offsets `≤ (log X)^12`, primes `q ∈ [Q, 2Q]`, `e + 1` = least prime
 `∤ d`, and the Henriot/Shiu moment bounds, which are uniform in the residue class. -/
 def TailHyp : Prop :=
   ∀ m N : ℕ, ∃ S : Finset ℕ, 0 ∉ S ∧ ∃ q r e, Admissible (Finset.range m ×ˢ S) q r e ∧
-    ∀ J0, Kills (Finset.range m ×ˢ S) (killMod (Finset.range m ×ˢ S) q e) J0 →
+    ∀ J0, GoodClass (Finset.range m ×ˢ S) q e J0 →
       ∃ J ≥ N, J ≡ J0 [MOD killMod (Finset.range m ×ˢ S) q e] ∧
         ∀ i < m, ∀ n, h n = (J + i) ^ 2 → (J + i) ^ 2 - n ∈ S
 
@@ -281,8 +306,9 @@ theorem limsup_depth_of_tail (H : TailHyp) :
     ∀ m N : ℕ, ∃ k ≥ N, ∀ s < m, 2 ≤ (W k s).card := by
   intro m N
   obtain ⟨S, -, q, r, e, hA, hT⟩ := H m (max N 2)
-  obtain ⟨-, J0, hK⟩ := avoid_data _ q r e hA
-  obtain ⟨J, hJN, hJ, hoff⟩ := hT J0 hK
+  obtain ⟨-, J0, hG⟩ := avoid_data _ q r e hA
+  obtain ⟨J, hJN, hJ, hoff⟩ := hT J0 hG
+  have hK := kills_of_goodClass hA hG
   exact ⟨J, le_of_max_le_left hJN,
     frontier_two_le (le_of_max_le_right hJN) (feederless_of_kills hK hJ hoff)⟩
 

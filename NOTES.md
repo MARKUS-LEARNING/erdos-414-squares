@@ -288,14 +288,14 @@ On branch `b2-audit`, PR #1 (draft): theory/B2_feederless_runs.md v2.
 - `hensel_sq`: if q is prime, q | r² − a and q ∤ 2r, then for every k there is x ≡ r (mod q) with q^(k+1) | x² − a.
 - `witness_prime`: for d, M ≥ 1, take q = minFac(d·(2dM)² − 1). Then q is prime, coprime to M, does not divide d, and r = d·2dM is a square root of d mod q with q ∤ 2r.
 - `kill_one`: if t ≡ x (mod q^(e+1)), x² ≡ d + q^e (mod q^(e+1)) and e+1 ∤ d, then v_q(t²−d) = e exactly, so τ(t²−d) ≠ d.
-- `avoid_data`: for **any** admissible data on a finite set of pairs (i, d), the CRT class modulo ∏ q^(e+1) kills every pair. Admissible means distinct primes q, roots r with q ∤ 2r, and exponents with e+1 ∤ d. This covers the paper's choice (q ∈ [Q, 2Q], e+1 = least prime ∤ d).
+- `avoid_data`: for **any** admissible data on a finite set of pairs (i, d), there is a CRT class modulo ∏ q^(e+1) of the paper's shape, `GoodClass`: (J+i)² ≡ d + q^e (mod q^(e+1)), so q^e ∥ (J+i)² − d. `kills_of_goodClass` then shows that every such class kills every pair. Admissible means distinct primes q, roots r with q ∤ 2r, and exponents with e+1 ∤ d. This covers the paper's choice (q ∈ [Q, 2Q], e+1 = least prime ∤ d).
 - `finite_offset_avoidance` (unconditional): for any m and finite S ∌ 0, some residue class has τ((J+i)² − d) ≠ d for all i < m and d ∈ S.
 - `feederless_of_kills`: on such a class, a block whose feeders all have offsets in S has no feeders at all.
 - `limsup_depth_of_tail : TailHyp → ∀ m N, ∃ k ≥ N, ∀ s < m, 2 ≤ |W k s|`, which is B2 ⇒ D.
 
 **What remains informal:** only `TailHyp`, the Henriot/Shiu moment input of Regimes 2 and 3. It says that for admissible data of the paper's shape, every killing residue class contains a large J whose block feeders all have small offsets in S.
-- It is stated uniformly over residue classes, which is how the moment bounds are proved.
-- The size condition M ≤ X^{o(1)} is not visible in the Lean statement. TailHyp asks for J ≥ N with no upper bound, so it is implied by the informal argument; no strengthening is hidden in it.
+- It ranges only over `GoodClass` residue classes, the exact-valuation classes that the Regime 3 decoupling uses, and is uniform over them, as the moment bounds are. A first draft ranged over every class that merely kills the offsets. That was stronger than what the informal proof gives, and I corrected it before pushing the PR.
+- The size condition M ≤ X^{o(1)} is not visible in the Lean statement. TailHyp asks for J ≥ N with no upper bound, so the informal argument gives it: the bad-J count is o(X/M), which leaves a J in (X/2, X].
 - Status of TailHyp: Proved (informal). The expert-audit points of §14 still apply.
 
 **Second-way check:** a Python/sympy test used independent Hensel roots (sympy `sqrt_mod`) with the paper's exponent choice, for 29 even d ≤ 58 and 20 random lifts each. Result: v_q = e and τ ≠ d in 580 of 580 cases.
