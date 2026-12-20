@@ -383,3 +383,12 @@ Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete e
 - **Second way:** full factorization of 40 pairs in a real diagonal class (24-digit modulus): 40 of 40 have exact valuations and τ ≠ d.
 - **New barrier:** 1/2. Going further needs better content bounds for d ≥ Q^{1/3}, or cheaper kills for non-square offsets.
 - **Next falsification test:** P21, to be pre-registered. In small diagonal classes, the fraction of blocks of length m with no square-offset feeders should be exactly 1, and the non-square feeder rate should match the local-factor model as in P20.
+
+## 20. Exponent 1/2 → 1 − ε via averaging over prime choices (2026-12-20)
+
+- **The 1/2 barrier was a pointwise content bound,** τ(g_d) ≤ τ(M²) for all d ≥ Q^{1/3} (I8).
+- **The fix is to average.** Choose each CRT prime at random from its eligible set (at least Q/(8D₁ log Q) primes, by Siegel–Walfisz). A prime divides a fixed nonzero W_π(i, d) with probability ≤ 24D₁ log d/Q. So E[τ(g_{i,d})²] ≤ d^{η} with η → 0, and some choice achieves the expectation.
+- **What remains.** The pairs where W_π = 0 are exactly the killed pairs or the diagonal P | i+s case, which is handled deterministically. I8 and decoupling are no longer needed, so Q = exp((log X)^{ε/2}) and the only constraint left is the modulus: m ≤ (log X)^{1−ε}.
+- **Candidate B2₁:** d(k) ≥ (log k)^{1−ε} infinitely often. That is within (log X)^{ε} of the heuristic order log k/log 3. Status: Proved (informal); same Henriot/Shiu inputs; not expert-checked. Details in theory/B2_one.md §5 (self-audit).
+- **Sanity (exploratory, not pre-registered):** in 30 random-prime classes, content inflates the weighted sum by 1.07× on average (max 1.11).
+- **Next falsification test:** P22, pre-registered at larger scale. The prediction: the mean content ratio stays ≤ 1.25, and its maximum over 30 classes stays ≤ 2.

@@ -93,7 +93,7 @@ Coverage is incomplete: Li §8 was unreachable, and one GitHub issue was unread.
 
 ## 8. Remark: quantitative version (candidate)
 
-**Update 2026-12-20:** superseded by theory/B2_half.md. Diagonal kills give runs of (log X)^{1/2−ε}, hence d(k) ≥ (log k)^{1/2−ε} infinitely often, under the same analytic inputs. The 1/3 version below is kept for the record.
+**Update 2026-12-20:** superseded by theory/B2_one.md: runs of (log X)^{1−ε}, so d(k) ≥ (log k)^{1−ε} infinitely often, using diagonal kills plus averaging over the CRT-prime choice. Before that, it was superseded by theory/B2_half.md. Diagonal kills give runs of (log X)^{1/2−ε}, hence d(k) ≥ (log k)^{1/2−ε} infinitely often, under the same analytic inputs. The 1/3 version below is kept for the record.
 
 
 theory/B2_quantitative.md proposes runs of length (log X)^{1/3−ε}, for 0 < ε < 1/3. That would give d(k) ≥ (log k)^{1/3−ε} infinitely often. It depends on the same analytic inputs plus `kill_shifted_square` (Formalized).
