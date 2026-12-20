@@ -193,3 +193,22 @@ Setting: m = (log X)^{1/3−ε}, 0 < ε < 1/3, and Q = exp((log X)^{1/3}).
 - **Regime 2 at CRT primes with ℓ_u > y:** handled in §6 (classification, then the pair is killed). ✓
 
 **Conclusion.** B2q passes the same audit and rests on the same two analytic inputs. If both hold, **d(k) ≥ (log k)^{1/3−ε} for infinitely many k**. Status: candidate, Proved (informal). Not expert-checked.
+
+## 8. Removing L1 and L3 (2026-12-20)
+
+See theory/R3_elementary.md. Regime 3 now needs only:
+- a pointwise Landreau-type inequality: Lay 2018, Thm 1.1, τ(n) ≤ 8τ(e)^7 for some e | n with e ≤ n^{1/4}. It is elementary, and we checked it numerically for n ≤ 10⁸;
+- the local root count `sqrt_count_le_val` (Formalized, lean/E414/RootCount.lean);
+- Mertens.
+
+The price is (log X)^{2^{28}} in place of (log X)^{6} or (log X)^{15}. We absorb it with D₁ = (log X)^{K}, K = 2^{28} + 3, and y = 2K log₂ log X. R3_elementary §5 rechecks every constraint in §2 for the new D₁ and y.
+
+| # | status after §8 |
+|---|---|
+| L1 Henriot | **no longer used** |
+| L2 Li Lemma 8.5 | no longer used (§5) |
+| L3 Shiu | **no longer used** |
+| L4 Siegel–Walfisz | still used (textbook) |
+| L5 smooth numbers | Rankin's trick, elementary; R3_elementary §5 table |
+| L6 Chebyshev | still used (textbook) |
+| L7 (new) Lay 2018 Thm 1.1 | elementary; statement and proof outline read on ar5iv; numerically checked for n ≤ 10⁸. **Superseded the same day** by our own `landreau_weak` (Formalized, τ(n) ≤ 64τ(e)⁸ with e⁴ ≤ n), with K = 2^{32}+3 (R3_elementary §8) |

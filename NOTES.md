@@ -394,3 +394,24 @@ Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete e
 - **Next falsification test:** P22, pre-registered at larger scale. The prediction: the mean content ratio stays ≤ 1.25, and its maximum over 30 classes stays ≤ 2.
 
 **P22 result: PASSED.** Over 30 random-prime classes, mean R = 1.019 and max R = 1.030 (thresholds 1.25 and 2). The direct-gcd cross-check agreed on 1680 of 1680.
+
+## 21. Regime 3 made elementary: Henriot and Shiu removed (2026-12-20)
+
+- **Idea.** Lay 2018, Thm 1.1 (after Landreau 1989): every n has a divisor e ≤ n^{1/4} with τ(n) ≤ 8τ(e)^7. So high moments of τ(x² − d) over x ≡ x₀ (mod M) reduce to counting roots of x² ≡ d (mod e) for small e. This gives E τ² ≤ (log X)^{2^{28}}·d^{o(1)}, uniformly in the class.
+- **The price.** A huge fixed power of log X, paid for by raising D₁ to (log X)^{2^{28}+3}. Every other step of B2₁ tolerates this (R3_elementary §5 table). Square offsets need no separate argument, because Lemma L does not need irreducibility.
+- **CRT primes.** Handled by Cauchy–Schwarz plus a valuation layer cake, then averaged over prime choices exactly as in B2₁.
+- **Lean (Formalized):** `sqrt_count_le_val` and `two_val_eq_of_root` (RootCount.lean). The bound is 2·p^⌊v_p(d)/2⌋ for odd p.
+- **Two-way checks:**
+  - Lay's inequality: n ≤ 10⁸ in C and n ≤ 3·10⁵ in sympy, 0 failures.
+  - Root bound: 4·10⁷ cases in C and 1.9·10⁶ in Python, 0 violations.
+  - Logs: data/regime3/lay_checks.txt.
+- **Status.** Theorem D in the (log k)^{1−ε} form is Proved (informal), and now rests on textbook inputs (Siegel–Walfisz, Mertens, Chebyshev, Rankin) plus Lay's elementary lemma. It is still not expert-reviewed. Do not announce.
+- **Open:**
+  - formalize Lay's Thm 1.1 in Lean;
+  - write R3_elementary §4's CRT layer-cake as a Lean statement;
+  - have an expert check the whole chain.
+- **Falsification attempt on Lemma L (done):** 37,145 structured n ≤ 10^{18} (Hardy–Ramanujan numbers, optionally times one or two large primes), 0 failures, worst ratio 0.75 (data/regime3/lay_checks.txt (c)).
+- **Lemma L Formalized (weak form):** `landreau_weak`, τ(n) ≤ 64τ(e)⁸ with e⁴ ≤ n (lean/E414/Landreau.lean, standard axioms). It removes Lay's paper from the inputs; K becomes 2^{32}+3 (R3_elementary §8). The inputs left are textbook (Siegel–Walfisz, Mertens, Chebyshev, Rankin) plus the informal CRT counting.
+- **Next falsification test:** pre-register a numeric check of R3_elementary Lemma 4.1's valuation tail on real CRT classes (P23).
+
+- **Consolidated proof:** theory/D_full_proof.md is a self-contained statement and proof of Theorem R / Corollary D. Every step has a status label, and §8 lists what an expert should check. It supersedes reading B2_* and R3_elementary in sequence.

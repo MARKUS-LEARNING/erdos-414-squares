@@ -1,0 +1,18 @@
+# Two-way checks for theory/R3_elementary.md (2026-12-20)
+# (a) Lay 2018 Thm 1.1: for every n there is e | n, e^4 <= n, with tau(n) <= 8 tau(e)^7.
+$ gcc -O2 -o lay code/regime3/lay/lay.c && ./lay 100000000
+N=100000000 fails=0 worst_ratio=1.000000 at n=385
+$ python3 code/regime3/lay/lay.py 300000        # sympy, independent
+N=300000 fails=0 worst_ratio=1.000000 at n=385
+$ ./lay 300000
+N=300000 fails=0 worst_ratio=1.000000 at n=385
+# (n = 385 = 5*7*11: tau = 8, only e = 1 qualifies, so equality; Lay says the constant 8 is sharp.)
+# (b) Local root bound: q odd prime, d >= 1: #{x mod q^w : x^2 = d} <= 2 q^{floor(v_q(d)/2)}.
+$ python3 code/regime3/lay/rho.py     # q in {3..13}, q^w <= 3e5, d < min(q^{w+2}, 2e5)
+cases 1852407 violations 0 max ratio 1.0
+$ gcc -O2 -o rho code/regime3/lay/rho.c && ./rho   # q in {3..19}, q^w <= 2e6, d < min(q^{w+2}, 3e6)
+cases 39962840 violations 0 max ratio 1.000
+# (c) Structured large n <= 1e18 (Hardy-Ramanujan numbers over the first 15 primes, alone and times
+#     one or two large primes 1000003, 1000000007): exact tau and best e by divisor enumeration.
+$ python3 code/regime3/lay/lay_hr.py
+structured n<=1e18: 37145 fails 0 worst ratio 0.75
