@@ -185,3 +185,23 @@ The step-by-step counting that §8 item 1 asked about is now Lean-checked. The a
 - the analytic summations (Mertens Euler product, layer cake, boundary sizes);
 - Rankin and Siegel–Walfisz;
 - the bookkeeping that ties F1–F14 into the final count. In particular, the truncation of the sum over d needs a finite target set: d ≤ X^{o(1)} by I10, so it is finite.
+
+## 13. Addendum (2026-12-20): Mertens is not needed
+
+§6.2 used Mertens' estimate for ∏_{p≤x}(1 + 2^{33}/p + …). Harmonic sums suffice instead.
+
+**Step 1 (Known, classical).** τ(n)^r ≤ τ_{2^r}(n), where τ_k(n) counts ordered k-tuples with product n.
+- Both sides are multiplicative.
+- At a prime power the claim is (ν+1)^r ≤ C(ν + 2^r − 1, ν). This follows by induction on r from (ν+1)² ≤ … ; see e.g. the standard proof via τ(n)² ≤ τ₄(n) and iteration.
+
+**Step 2.** Split e = e₁e₂, where e₁ is the (2d)-part.
+- For p ∤ 2d, ρ_d(p^ν) ≤ 2 ≤ ν + 1. So τ(e₂)^{32}ρ_d(e₂) ≤ τ(e₂)^{33} ≤ τ_{2^{33}}(e₂).
+- **Elementary bound.** For any k, Σ_{e≤x} τ_k(e)/e ≤ (Σ_{n≤x} 1/n)^k ≤ (1 + log x)^k. Expanding the product counts every k-tuple of numbers ≤ x, which includes all tuples with product ≤ x.
+- The e₁-part gives ∏_{p|2d} C(v_p(d)+3)^{33} = d^{o(1)}, as before.
+
+**Result.** E τ(N₂)⁴ ≤ C·(1 + log 2√X)^{2^{33}}·d^{o(1)}: the same bound as before, with Mertens and Chebyshev replaced by the harmonic sum.
+
+**Remaining textbook inputs:**
+- Siegel–Walfisz, for the supply of primes with (d/q) = 1;
+- Rankin's trick (elementary);
+- Chebyshev, only for z ≍ L in §2 (θ(z) ≥ z/2 for z ≥ 7, ledger L6).
