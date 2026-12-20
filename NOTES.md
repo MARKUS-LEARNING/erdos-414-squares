@@ -90,3 +90,30 @@ Setup (Known: Li, arXiv 2606.17926). Square annuli I_k = [k², (k+1)²). Exit se
 - **Extension to k ≤ 10⁵ (Observed, new range):** mean d ≈ 1.47·ln k, stable across [10³, 10⁵]; median 12 and max 141 (k = 98,095) on [5·10⁴, 10⁵]. So d(k) appears to grow like ln k. A uniform bound on d looks false, and a proof cannot rely on one.
 - **Monotonicity (Proved, informal):** the collapse annulus c(k) = k + d(k) is non-decreasing. If all n < (k+1)² have merged by annulus c(k+1), so have all n < k². Confirmed for all k ≤ 10⁵.
 - **Parity law (Observed):** d(k) ≡ k (mod 2), i.e. the collapse annulus c(k) is even, for 99.9% of k ≤ 10⁵ (109 exceptions). Blocks of constant c begin at odd k and have even length in 6,793 of 6,816 cases. Interpretation (heuristic): the frontier holds an odd branch and an even branch. Parity changes only at squares, so the odd branch must hit an odd square (k odd) before merging. The final merge therefore happens inside an odd annulus, and collapse is registered on entering the next, even, one. This links the synchronization problem to square hitting. **Novelty unknown:** Li's "transfer parity law" and "square-gated two-branch criterion" may already cover it, so check before claiming.
+
+## 9. Target: collapse depth is unbounded (limsup d(k) = ∞)
+
+Definitions. A *feeder* of a square j² is any n with h(n) = n + τ(n) = j². A square with no feeder is *feederless*.
+
+**Lemma (parity freeze). Formalized** (`lean/E414/Collapse.lean`: `parity_freeze`, `no_merge`; no sorry, standard axioms).
+If no h-value in [A, B) is a square, an orbit started at a non-square x ≥ A keeps the parity of x while it stays below B; so two such orbits of opposite parity never meet below B.
+Reason: τ(n) is odd only for squares, and an orbit can only reach a square by stepping onto it from a feeder.
+
+**Corollary. Proved (informal; routine given the lemma).** If the squares k², (k+1)², …, (k+m−1)² are all feederless, then d(k) ≥ m.
+E_k always holds both parities: τ(k²−1)−1 is odd and τ(k²−2)−2 is even (k ≥ 2). So collapse needs a parity change inside the window.
+Hence: **arbitrarily long runs of feederless squares ⇒ limsup d(k) = ∞.**
+
+**Data. Observed (k ≤ 10⁵, `data/feeder_counts_1e5.txt`).**
+- P(feederless) ≈ 0.340, flat from k = 10³ to 10⁵. A Poisson model with the measured mean of 0.97 feeders would give 0.38.
+- Run lengths of feederless squares: 1: 15107, 2: 5057, 3: 1651, 4: 576, 5: 183, 6: 64, 7: 18, 8: 6, 9: 2, 10: 1. Each count is about ⅓ of the one before (geometric), as if squares were independent.
+- The longest run is 10, close to the independence prediction log₃(10⁵) ≈ 10.5.
+- d(k) ≥ (length of the feederless run starting at (k+1)²) held for every k (0 failures). Mean d rises with run length: 15.0, 16.0, 16.9, 17.8, 18.9, 20.3 for runs 0–5.
+
+**Conjecture B (feederless runs). Conjectured.** For every m, some m consecutive squares are feederless. A sharper form: the longest run up to K is about log K / log 3.
+B implies limsup d = ∞, with d(k) ≳ 0.91 ln k infinitely often. The observed mean is 1.47 ln k, so the reduction loses only a constant factor.
+
+**Why B is not proved here.** Making j² feederless means ruling out τ(j² − d) = d for every even d up to about exp(c·log j / log log j).
+A CRT (Chinese Remainder Theorem) construction needs one modulus per d, and the product of those moduli grows faster than j². So B is a correlation statement about τ along the shifts j² − d, in the same family as Chowla-type problems.
+Even "infinitely many feederless squares" is open here, but it looks much easier: if the average number of feeders per square were proved < 1, counting alone would give a positive proportion of feederless squares. That average is Observed ≈ 0.97, uncomfortably close to 1.
+
+Status: **limsup d(k) = ∞ is reduced to Conjecture B; it is not proved.**
