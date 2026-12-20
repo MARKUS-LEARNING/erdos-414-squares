@@ -16,3 +16,7 @@ cases 39962840 violations 0 max ratio 1.000
 #     one or two large primes 1000003, 1000000007): exact tau and best e by divisor enumeration.
 $ python3 code/regime3/lay/lay_hr.py
 structured n<=1e18: 37145 fails 0 worst ratio 0.75
+# (d) Lemma P sanity (D_full_proof §14): primes p in (Q, Q^4] dividing some n^2 - a, n <= Q^2
+$ python3 code/regime3/lay/splitprimes.py
+(Q=50: counts 1680-1852; Q=100: 6839-7366; Q=200: 27322-29211; bound Q/9 = 5.6/11.1/22.2;
+ every prime found has Jacobi (a/p) = 1, as forced)

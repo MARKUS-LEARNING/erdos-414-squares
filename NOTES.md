@@ -439,3 +439,12 @@ Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete e
   - Σ τ_k(e)/e ≤ H^k;
   - the prime-supply step. Siegel–Walfisz could be avoided if we only need many primes q ≡ 1 (mod 4d′) in a long range. Even then this is not elementary; keep it as the one deep textbook input.
 - PR 9 merged (CRT counting and averaging Formalized).
+
+## 24. Siegel–Walfisz removed: the depth proof is now fully elementary (2026-12-20)
+
+- **Lemma P** (D_full_proof §14): at least Q/9 primes in (Q, Q⁴] split for a non-square a ≤ (log Q)^C. The proof counts log(n² − a) over n ≤ Q² and subtracts the small-prime contributions, using Mertens' first theorem (elementary).
+- **The sanity check** passed (data/regime3/lay_checks.txt (d)).
+- **Theorem R / Corollary D now rest on elementary facts only:** Chebyshev, Mertens' first theorem, Stirling, Rankin, plus Lean-checked lemmas. Still Proved (informal) and unreviewed.
+- **Next:**
+  - clean v2 written: theory/D_proof_v2.md (one document, no addenda; §8 says where an expert should look hardest);
+  - optionally formalize Lemma P's combinatorial core.

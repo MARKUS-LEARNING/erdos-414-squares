@@ -208,3 +208,40 @@ The step-by-step counting that §8 item 1 asked about is now Lean-checked. The a
 - Siegel–Walfisz, for the supply of primes with (d/q) = 1;
 - Rankin's trick (elementary);
 - Chebyshev, only for z ≍ L in §2 (θ(z) ≥ z/2 for z ≥ 7, ledger L6).
+
+## 14. Addendum (2026-12-20): Siegel–Walfisz is not needed
+
+§2 used Siegel–Walfisz only to supply many primes q ≥ Q with (d′/q) = 1, plus plain primes for the diagonal kills. A Chebyshev-style counting argument gives enough of them, in the wider range (Q, Q⁴].
+
+**Lemma P (Proved (informal), elementary).** Let a ≥ 2 be a non-square with a ≤ (log Q)^{C}. For Q large (depending on C), at least Q/9 primes p ∈ (Q, Q⁴] satisfy (a/p) = 1.
+
+*Proof.*
+- **Setup.** Let N = Q² and S = Σ_{√(2a) < n ≤ N} log(n² − a). Since n² − a ≥ n²/2 in this range, S ≥ 2N log N − O(N) = 4N log Q − O(N) by Stirling.
+- **Expand by prime powers.** log m = Σ_{p^ν | m} log p, so S = Σ_{p^ν} log p · #{n ≤ N : p^ν | n² − a}, where p^ν ≤ N².
+- **Primes p ≤ Q, p ∤ 2a.** The count is ≤ 2(N/p^ν + 1). The total is ≤ 2N Σ_{p≤Q} log p/(p−1) + O(π(Q)·log N) ≤ 2N log Q + O(N). This uses Mertens' *first* theorem, Σ_{p≤x} log p/p = log x + O(1), which is elementary: it comes from log ⌊x⌋! = Σ Λ(d)⌊x/d⌋.
+- **Primes p | 2a.** By F7 (and the p = 2 variant), Σ_ν ρ(p^ν)/p^ν ≤ C_0(v_p(a) + 1)·p^{−1/2}, and ρ(p^ν) ≤ 4√a. So the total is ≤ N·O(Σ_{p|2a} log p·(v_p(a) + 1)/√p) + O(√a·(log N)²·ω(2a)) = o(N log Q), because a ≤ (log Q)^C.
+- **Primes p > Q with ν ≥ 2.** Here p ∤ 2a, so ρ ≤ 2. The total is ≤ 4N Σ_{p>Q} log p/p² + 2Σ_{ν≥2} θ(N^{2/ν}) = O(N), by Chebyshev's θ(x) ≤ x log 4.
+- **What is left.** Σ_{Q<p≤N²} log p·#{n ≤ N : p | n² − a} ≥ 2N log Q − o(N log Q).
+- **Each such p is split, and each contributes little.** Every such p satisfies p ∤ 2a and p | n² − a, so (a/p) = 1. Each contributes ≤ log(N²)·2(N/p + 1) ≤ 16N log Q/Q. Hence there are ≥ Q/9 of them, for Q large. ∎
+
+**Plugging it in (Proved (informal)).**
+- **Prime supply.** Use primes in (Q, Q⁴] instead of [Q, 2Q]:
+  - for a non-square kill with offset d′, use the split primes of a = d′, which is ≤ D₁ = (log Q)^{2K₀/ε};
+  - for diagonal kills, use the split primes of a = 2 (any prime would do).
+- **Disjoint sets (§12).** Each kill gets R = Q/(18𝒦) primes, so 𝒦R ≤ Q/18 is at most half of each supply.
+- **Averaging.** The bound becomes ∏(1 + B·k/R) ≤ exp(18𝒦²Bk/Q) = 1 + o(1).
+- **Every other use of the prime range is unchanged.** Each needs only q ≥ Q and log q ≤ 4 log Q:
+  - log M ≤ 𝒦·(2K₀L + 1 + z)·4 log Q = o(log X);
+  - R2 at r = q: q > D₁ and ℓ < y;
+  - kill hypotheses: q > 2(√D₁ + m);
+  - F12/F14: q ≥ Q.
+
+**Sanity check (Observed).** Q ∈ {50, 100, 200} and a ∈ {2, 3, 6, 10, 30}. The counts of such primes were 1680–29211, against bounds 5.6–22.2, and every prime found has Jacobi symbol 1. Log: data/regime3/lay_checks.txt (d).
+
+**Consequence.** The proof of Theorem R / Corollary D now uses only elementary inputs:
+- Chebyshev's bounds and Mertens' first theorem (both from log n!);
+- Rankin's trick;
+- Stirling for log N!;
+- Lean-checked lemmas F1–F14 and `pow_succ_le_choose`.
+
+No L-functions and no sieve theorems are used. The status is still Proved (informal), and the proof is not expert-reviewed.
