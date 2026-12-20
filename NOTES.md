@@ -392,3 +392,5 @@ Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete e
 - **Candidate B2₁:** d(k) ≥ (log k)^{1−ε} infinitely often. That is within (log X)^{ε} of the heuristic order log k/log 3. Status: Proved (informal); same Henriot/Shiu inputs; not expert-checked. Details in theory/B2_one.md §5 (self-audit).
 - **Sanity (exploratory, not pre-registered):** in 30 random-prime classes, content inflates the weighted sum by 1.07× on average (max 1.11).
 - **Next falsification test:** P22, pre-registered at larger scale. The prediction: the mean content ratio stays ≤ 1.25, and its maximum over 30 classes stays ≤ 2.
+
+**P22 result: PASSED.** Over 30 random-prime classes, mean R = 1.019 and max R = 1.030 (thresholds 1.25 and 2). The direct-gcd cross-check agreed on 1680 of 1680.
