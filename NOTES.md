@@ -448,3 +448,13 @@ Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete e
 - **Next:**
   - clean v2 written: theory/D_proof_v2.md (one document, no addenda; §8 says where an expert should look hardest);
   - optionally formalize Lemma P's combinatorial core.
+
+## 25. Near-log depth: d(k) ≥ log k·exp(−A log log k/log log log k) infinitely often (2026-12-20)
+
+- **Idea.** With Siegel–Walfisz gone, the CRT primes can be polylogarithmic: Q = (log X)^{K₀+10}. The modulus then costs m·exp(O(L/log L)) instead of m·(log X)^{ε/2}.
+- **Result.** Runs of length log X·exp(−A L/log L), giving Corollary D′. Status: Proved (informal), candidate. See theory/D_near_log.md.
+- **The new step:** the layer-cake boundary terms are averaged with F13 instead of bounded pointwise.
+- **Self-audit correction:** v2 §6.3's min(1, ·) bound is not what F9 proves. Using F9's bound costs d^{1/4}, so K₀ becomes 2^{33} (corrections/2026-12-20_v2-layer-cake.md).
+- **Next:**
+  - check Rankin's constant for y = c log x explicitly;
+  - consider whether the remaining exp(L/log L) loss, the smooth-offset count, can be cut by killing smooth offsets in families, as the diagonal kills do for squares.

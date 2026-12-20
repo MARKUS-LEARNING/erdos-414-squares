@@ -1,6 +1,9 @@
 # Long runs of feederless squares and unbounded collapse depth for Erdős #414: an elementary proof (v2)
 
 **Status: Proved (informal), candidate.** Date 2026-12-20.
+
+> **Pointers (added later the same day):** §6.3 has a correction (corrections/2026-12-20_v2-layer-cake.md): K₀ = 2^{33}. A stronger result, (log k)^{1−o(1)}, is in theory/D_near_log.md.
+
 - This is one self-contained document. It supersedes D_full_proof.md §0–14 by folding the addenda into the main text.
 - Inputs are elementary only. Lean-checked lemmas are marked **[L]** and named.
 - **Not expert-reviewed. Do not announce.**
