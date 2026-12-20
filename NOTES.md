@@ -1,0 +1,71 @@
+# Erdős #414: squares on the orbit of 1 (working notes, 20 Dec 2026)
+
+Map: h(n) = n + τ(n), where τ(n) is the number of divisors of n. Orbit of 1: 1, 2, 4, 7, 9, 12, 18, … (OEIS A064491).
+Open sub-question (posed in OEIS A064491, and called the missing "square-hitting lemma" in the literature): does the orbit of 1 hit infinitely many perfect squares, so that its parity changes infinitely often?
+
+## 1. Facts (status labels)
+
+| # | Statement | Status |
+|---|---|---|
+| F1 | τ(n) is odd ⇔ n is a square, so h(n) ≡ n (mod 2) unless n is a square. | Known (in Lean, Mian–Siddique arXiv 2609.22298) |
+| F2 | For odd m: τ(2m) = 2τ(m), so h(2m) = 2h(m). | Known (Hyp6666/erdos-414-spiro, `Dilations.lean`) |
+| F3 | Highway H = {n ≡ 2 mod 4}. For n ∈ H, h(n) ∈ H unless n = 2s² with s odd. No element of H is a square. | Proved (informal, two lines from F1 and F2); the repo's `eventually_two_mod_four` covers the same idea |
+| F4 | All n ≤ 10⁹ join the orbit of 1 by 1.1·10⁹. | Observed (our C checker, 48 s); Known to 2⁶⁴ (Hyp6666) |
+| F5 | The orbit of 1 hits exactly 17 squares below 1.1·10⁹. Their roots are 1, 2, 3, 8, 9, 28, 39, 172, 185, 364, 369, 2236, 2253, 3936, 3943, 17320, 17323. After 1, they come in pairs: an even square, then an odd one. | Observed, bound 1.1·10⁹ |
+| F6 | The orbit visits about 17.5% of the numbers ≡ 2 mod 4 and almost none of the rest. | Observed, numbers 10⁸ to 1.1·10⁹ |
+| F7 | The orbit leaves H 1,887 times (always at a number 2s², s odd). That matches the predicted 17.4% × (number of available exit points). | Observed, bound 1.1·10⁹ |
+| F8 | Only 8 of the 1,887 excursions reach a square. In every case k² − 2s² is small, so k/s is a very good approximation of √2. Errors k/s − √2 for these cases: 0.186, 0.059, 0.0073, 0.0021, 8.1e-5, 8.8e-5, 1.0e-5. | Observed. Not found in Li (arXiv 2606.17926) or in the Hyp6666 papers (searched for Pell, √2, 2s²). Possibly new |
+| F9 | In 63 of the 1,887 excursions, an even square lay within the excursion's span. The orbit hit 8 of those 63 (12.7%), about the chance of a random walk landing on a given point. | Observed |
+
+## 2. Mechanism (heuristic)
+
+The orbit lives on H, which it leaves only at 2s². An even square k² can be hit only if it lies within the short excursion that follows, so k² − 2s² must be small compared with the excursion length L. Equivalently, |k − s√2| ≲ L/(2√2·s). By equidistribution of s√2 mod 1, this happens for about a fraction L/s of s, so the expected number of hits up to s ≤ S grows like log S.
+
+**Conjecture A (Conjectured).** Let Q(X) be the number of perfect squares on the orbit of 1 below X. Then Q(X) = Θ(log X). Heuristic constant (Jordan): 12/(π²√2) ≈ 0.86 under uniform 2-adic weights, rising toward ≈ 1.2 asymptotically under the 2-adic chain's quasi-stationary distribution. Data: Q(1.1·10⁹) = 17, Q(1.1·10¹⁰) = 19. Growth of the excursion span is carried by the odd-v₂ traps. N_even ~ (4/π²) ln X cancels ρ_H ~ c/ln X, so no log log factor is expected in Q.
+
+## 3. Next steps
+1. Extend to X = 10¹¹ to 10¹² (parallel sieve) and test Conjecture A. The heuristic predicts the next even-square hit near the next good √2 approximation.
+2. Make the excursion-length distribution precise and derive the constant.
+3. Lean: formalize F3 plus "between any visit to H and any later square on the same orbit, there is a term 2s² with s odd". Caveat: after an odd square m², h(m²) lands in 0 (mod 4) when τ(m²) ≡ 3 (mod 4), so a second even square could in principle come before a return to H.
+4. Before claiming anything is new, ask an expert (for example via the erdosproblems.com forum thread for #414).
+
+Code: `code/` (C, gcc -O2). Excursion data: `excursions_1.1e9.txt` (columns: s, gap to next even square, excursion span, squares hit).
+
+## 4. Update after Jordan's analysis (20 Dec 2026, 05:40 UTC)
+
+Jordan derived E[Q(X)] ~ 12/(π²√2)·ln X ≈ 0.86 ln X (visit density on H ≈ 4/ln X, N_even ≈ (4/π²) ln X steps at even v₂ per excursion, even-square density 3/(2√2 s)). He also corrected two things: parity alternation of squares is a theorem (F1), and since k² − 2s² ≡ 2 (mod 4) and the first step adds 2τ(s²) ≥ 6, the relevant gap window is 6 ≤ k² − 2s² ≲ L. Pell convergents themselves are never hit.
+
+Checks against data (Observed, bound 1.1·10⁹ unless stated):
+- ρ_H·ln X per decade: 3.56 for 10⁷–10⁸ and 3.59 for 10⁸–10⁹. So ρ_H decays like c/ln X with c ≈ 3.6 (model: 4 before bias). ✓
+- Split by τ(s²) mod 4. When it is ≡ 3, the entry is ≡ 0 (mod 8), and excursions run 45.6 steps (span 1578), against 28.2 steps (span 939) when it is ≡ 1. Steps at odd v₂: 23.1 vs 11.7. This confirms the odd-a "2-adic trap". ✓
+- Mean N_even for s > 1000 is 7.08, against the prediction (4/π²)·ln X = 7.89. Roughly 10% low.
+- 4 | k signature: of the 63 in-span even squares, 34 have k ≡ 0 and 29 have k ≡ 2 (mod 4). Hits: 7 vs 1 (the single k ≡ 2 hit is the trivial k = 2). There is a strong bias, but it is **not absolute**: the 10¹² run hit k = 43002 ≡ 2 (mod 4) (s = 30407, gap 706, with the odd partner 43005).
+- New square pair found at ≈1.85·10⁹: roots 43002 and 43005. Q(1.1·10¹⁰) = 19.
+
+## 5. Second round of checks (06:15 UTC)
+
+Run to about 1.5·10¹⁰ (13,100 excursions). Counts use only steps at v₂(n) ≥ 2, leaving out the odd stretches after square hits and the excursions that hit a square:
+
+| s range | ln X | τ(s²) mod 4 | N_even | N_even / ln X | N_odd-v₂ | span |
+|---|---|---|---|---|---|---|
+| 10³–10⁴ | 17.9 | 1 | 5.76 | 0.323 | 10.0 | 681 |
+| 10³–10⁴ | 17.9 | 3 | 6.90 | 0.386 | 19.4 | 1145 |
+| 10⁴–3·10⁴ | 20.5 | 1 | 7.11 | 0.346 | 14.7 | 1080 |
+| 10⁴–3·10⁴ | 20.5 | 3 | 8.52 | 0.416 | 28.1 | 1812 |
+| 3·10⁴–10⁵ | 22.9 | 1 | 8.61 | 0.377 | 20.2 | 1573 |
+| 3·10⁴–10⁵ | 22.9 | 3 | 9.45 | 0.413 | 34.4 | 2403 |
+
+- N_even / ln X climbs toward 4/π² ≈ 0.405 (Observed). N_odd-v₂ grows faster than ln X, as the trap picture predicts (Observed).
+- ρ_H·ln X for 10⁹–10¹⁰ is 3.616, still drifting up slowly (Observed).
+- 3-adic bias on the highway: m ≡ 0 (mod 3) for 38.9% of terms (uniform: 33.3%), and 3 ∥ m for 27.1% (uniform: 22.2%; Jordan predicted 38.1% and 27.8%). Stable across 10⁵–10⁹ (Observed).
+- In-span even squares for s > 1000: 52 with k ≡ 0 and 37 with k ≡ 2 (mod 4); hits 3 vs 1.
+- Caution: the finite-X correction factors (0.90 × 0.90 × 1.29) were fitted after seeing the data. So the "2.07 predicted vs 2 observed" match is consistency, not an independent test. A clean test is to fix the constant now and predict Q(10¹²) before the run gets there.
+- **Pre-registered prediction (20 Dec 2026, before the run passes 1.5·10¹⁰):** with slope 0.88 per unit ln X from Q(1.1·10¹⁰) = 19, Q(10¹²) ≈ 23. Squares come in pairs, so expect 2 more pairs; 1 to 3 pairs is consistent.
+
+## 6. Lean formalization (20 Dec 2026)
+
+File: `lean/Highway.lean`. Toolchain leanprover/lean4:v4.38.0-rc2, Mathlib master commit cea72d4f9fda605f24268c666ccbb0f17c4f981d. No `sorry`. `#print axioms` lists only propext, Classical.choice and Quot.sound. **Status: Formalized.**
+- `even_card_divisors_of_not_isSquare`: a non-square has an even number of divisors (this direction does not seem to be in Mathlib).
+- `card_divisors_two_mul`, `h_two_mul`: τ(2m) = 2τ(m) and h(2m) = 2h(m) for odd m.
+- `not_isSquare_of_mod_four`, `h_mod_four`, `exit_form`: the highway H is closed under h except at 2s² with s odd.
+- `highway_exit` (main): if h^[i](a) ≡ 2 (mod 4) and h^[i+d](a) is a square, then some h^[l](a) with i ≤ l < i+d equals 2s² with s odd.
