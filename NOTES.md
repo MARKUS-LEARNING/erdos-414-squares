@@ -601,3 +601,19 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
   - Run twice: C sieve, then sympy (3 full a_k, 20 000 τ values), 0 mismatches.
 - **Open.** The non-square model over-predicts by a gap that grows with k (−0.02, +0.10, +0.20).
 - **Next falsification test.** Freeze a version with Y = 2000. Check whether the k ~ 10⁶ gap shrinks, without looking at any new window. If it does, pre-register a prediction at k ~ 3·10⁷.
+
+## 39. P30: Kubilius cutoff fixes most of the non-square drift (2026-12-21)
+
+- **What changed.**
+  - `p30_model.c` keeps the exact local law at all p ≤ √k; P29 used p ≤ 200. The motivation is the Kubilius model in Tenenbaum's survey.
+  - It was frozen before data at k ∈ (3·10⁷, 3·10⁷+5000].
+  - All four predictions passed: total −0.059, squares +0.029, non-squares −0.087, and the √k-versus-200 comparison.
+  - Measured twice, with the C sieve and with sympy, with 0 mismatches.
+- **Open.** A slowly growing residual in the non-square part (+0.09 at 3·10⁷). The leading constant c is still open.
+- **Track C (Jordan, 07:01 UTC).** The lower-runner race / gap recurrence is **Known**:
+  - Li 2606.17926 §9, eq. (9.1), and Lemma 9.1 (the race terminates iff the orbits coalesce);
+  - Theorem 10.6 (unbounded gap in any non-coalescing race);
+  - parity: Prop 6.1–6.2, with the one-step form formalized by Mian–Siddique;
+  - the square-gate / Bunyakovsky obstruction: Prop 12.3.
+  See `theory/orbit_gap_dynamics.md`.
+- **Next falsification test.** Freeze the model's prediction for the leading constant: mean a_k at k ~ 10⁸, and the excess slope per unit ln k.

@@ -60,6 +60,8 @@ jobs:
           #print axioms Erdos414.count_simple_all_window
           #print axioms Erdos414.count_simpleAll_eq
           #print axioms Erdos414.count_simpleAll_le
+          #print axioms Erdos414.race_terminates_iff
+          #print axioms Erdos414.race_gap_parity
           #print axioms Erdos414.rhoClass_mul_le
           #print axioms Erdos414.rhoClass_le_rho
           EOF

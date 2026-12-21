@@ -29,5 +29,6 @@ Every theorem below compiles with no `sorry`, and `#print axioms` lists only `pr
 | `E414/CRTEq.lean` | **`count_pair_eq`**: CRT product equality for joint counts over one period (closes audit hotspot 2 of exit_sets_large_deviation.md) |
 | `E414/Window.lean` | **`count_window_le`** (incomplete periods: window of length n has ≤ (n/P+1)·R hits), **`simple_all_periodic`**, **`count_simple_all_window`** (corrected T2 endpoint, corrections/2026-12-21_T2-endpoint.md) |
 | `E414/PeriodCount.lean` | **`count_simpleAll_eq`** (CRT product over any set T of primes: residues mod ∏p² where every p ∥ x²−j = product of single counts), **`count_simpleAll_le`** (R_T ≤ 2^{\|T\|}·∏p, i.e. 2^{ω(e)}e). Closes the last finite step of the T2 endpoint |
+| `E414/Race.lean` | **`race_terminates_iff`** (Li Lemma 9.1: lower-runner race terminates iff orbits meet, a,b ≥ 1), **`race_gap_step`** (Li (9.1)), **`race_gap_parity`** (d′ ≡ d + τ(x) mod 2). Track C |
 | `E414/Averaging.lean` | **`exists_good_choice_sum`**: averaging over independent prime choices from disjoint sets yields a single good choice for all targets (D_full_proof §12); **`sum_choices_prod`**, **`pow_card_le_of_primes_dvd`** |
 | `E414/DivisorPower.lean` | **`pow_succ_le_choose`**: (ν+1)^r ≤ C(ν+2^r−1, ν), i.e. τ(p^ν)^r ≤ τ_{2^r}(p^ν) (D_full_proof §13) |
