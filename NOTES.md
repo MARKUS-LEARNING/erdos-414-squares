@@ -539,3 +539,10 @@ Jordan paused research for a cleanup and a review. Changes:
 The merged branch `near-log` could not be deleted from here (the proxy refuses ref deletes). A drafted size-constrained ω* model (P26) was **not** frozen, because research is paused.
 
 **Next falsification test:** P26, frozen before testing it on k ∈ [9·10⁶, 10⁷].
+
+## 33. Jordan's review of 84c6ff2: T2 endpoint (2026-12-21)
+
+- Jordan found that Lemma T2 (off G) wrote the endpoint as 2^{ω(e)}/K. The condition p ∥ k² − j has period e², so the endpoint is 2^{ω(e)}e/K. **Jordan is right.**
+- The repair: restricting to e ≤ K^{1/4} makes the endpoint sum ≤ K^{−1/2}(log K + 1) = o(1). Theorem 3 survives. The fix is in `corrections/2026-12-21_T2-endpoint.md`.
+- The incomplete-period lemma is now **Formalized** in `lean/E414/Window.lean` (`count_window_le`, `count_simple_all_window`).
+- Research otherwise remains paused. **Next falsification test** (when it resumes): measure the tilted distribution E[y^{ω*}] at several increasing K, following Jordan's suggestion, instead of threshold counts at one scale.

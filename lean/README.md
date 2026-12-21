@@ -27,5 +27,6 @@ Every theorem below compiles with no `sorry`, and `#print axioms` lists only `pr
 | `E414/ExitSets.lean` | **`card_le_exitSet`**: 2-adic distinctness, |S| ≤ |E_k| for deficits below 2^V with 2^V ∣ τ(k²−j); **`two_pow_dvd_card_divisors`**: 2^{#p∥n} ∣ τ(n); `exitSet` = Li 2606.17926 verbatim (theory/exit_sets_grow.md) |
 | `E414/SimpleDiv.lean` | Lemma C counting core: **`count_periodic`** (periodic predicate counts on n·P), **`count_simple_div`** (#{x mod p² : p ∥ x²−j} = pρ(p) − ρ(p²)), **`count_pair_le`** (CRT: joint count ≤ product of counts). Used by theory/exit_sets_large_deviation.md |
 | `E414/CRTEq.lean` | **`count_pair_eq`**: CRT product equality for joint counts over one period (closes audit hotspot 2 of exit_sets_large_deviation.md) |
+| `E414/Window.lean` | **`count_window_le`** (incomplete periods: window of length n has ≤ (n/P+1)·R hits), **`simple_all_periodic`**, **`count_simple_all_window`** (corrected T2 endpoint, corrections/2026-12-21_T2-endpoint.md) |
 | `E414/Averaging.lean` | **`exists_good_choice_sum`**: averaging over independent prime choices from disjoint sets yields a single good choice for all targets (D_full_proof §12); **`sum_choices_prod`**, **`pow_card_le_of_primes_dvd`** |
 | `E414/DivisorPower.lean` | **`pow_succ_le_choose`**: (ν+1)^r ≤ C(ν+2^r−1, ν), i.e. τ(p^ν)^r ≤ τ_{2^r}(p^ν) (D_full_proof §13) |
