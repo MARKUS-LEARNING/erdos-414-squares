@@ -474,6 +474,11 @@ Full scores: `predictions/RESULT_2026-12-21_orbit1e12.md`.
 - **Open.** P2 (Q(10¹³)) needs about 9 times this compute.
 - **Next falsification test.** Explain the P6a overshoot. Predict N_even/ln X for τ ≡ 3 on s in [7·10⁵, 2·10⁶] from a model with a lower-order term fixed on s ≤ 7·10⁵. Freeze it, then run with orb4.
 
+## 27. P24: N_even slope is about 0.50, not 4/π² (2026-12-21)
+
+The excursion from 2s² depends only on s, so `code/orbit/exsamp.c` can sample s directly, far beyond the orbit run. Pre-registered (aca7ba4): fitted-slope model M1 against the heuristic slope 4/π² (M2), on s up to 3·10⁷. **M1 survives; M2 fails** (z up to +6.6). Details: `predictions/RESULT_2026-12-21_p24.md`. The sympy re-walk agrees on 600 of 600 excursions.
+
+Open: why the slope is about 1/2. Next falsification test: derive the slope from a finite-state 2-adic transition model (Jordan's Track B3), then test it at s ~ 10⁸ with a frozen prediction.
 ## 28. Jordan's review of PR 13/14: endpoint chain, Lemma P′, restart contract (2026-12-21)
 
 - **Point B (endpoint).** Jordan is right: the Lean count gives the endpoint term ρ_cl/T, not 1/T.
