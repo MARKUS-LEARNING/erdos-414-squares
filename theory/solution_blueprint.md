@@ -47,6 +47,7 @@ No. Li's j = 2 is only the simplest offset. Averaging over all offsets j removes
 
 ## 3. An intermediate theorem: "almost all n merge with the orbit of 1"
 - **Novelty.** We did not find this, or any density statement about merging, in Li, Mian–Siddique, the erdosproblems.com page or a web search. Tao's almost-all Collatz theorem (arXiv 1909.03562) is the model.
+- **Evidence for the key hypothesis (T).** P32 (pre-registered, 400 independent odd orbits at 10¹¹): landing rate on squares = 0.949 ± 0.048 of the renewal prediction 2F(s)/μ_orb (Observed).
 - **It does not avoid the gates.** Half of all n are odd, and the orbit of 1 is almost never odd. So almost every odd n must hit a square: an *averaged* gate theorem.
 - **What averaging buys (Proved (informal), elementary).** The odd numbers whose odd orbits first reach the odd square s² form disjoint sets B(s), the odd backward trees. So
   "almost all odd n hit a square" ⇔ Σ_s |B(s) ∩ [X, 2X]| ~ X/2.

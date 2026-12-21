@@ -641,3 +641,14 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
   - A design flaw: the 3000 walks coalesced into 7 trunks.
 - **Observed.** Odd-orbit trunks at 10¹⁰ have a mean τ 5.5% above generic odd numbers.
 - **Next falsification test.** Use independent walks in separated blocks, with 2F/μ_orbit frozen beforehand. Separately, measure the τ-bias of orbit points against their in-degree.
+
+## 42. P32: independent landing test passes (2026-12-21)
+
+- **What changed.**
+  - P32 used 400 independent blocks near 10¹¹ with the corrected model 2F(s)/μ_orb, frozen first.
+  - Results: landing ratio 0.949 ± 0.048 (PASS); the generic-μ ratio is smaller (PASS); 400 of 400 orbits have τ +5.5% above generic (PASS).
+  - The sympy re-walk matches 3 of 4 planned blocks; the 4th timed out.
+- **Open.**
+  - Why orbit points over-sample multiples of 3. Mod-q Markov chains give 3.9–6.6% depending on q.
+  - Turning (T) into a theorem, via the averaged-gate route in the blueprint.
+- **Next falsification test.** Freeze a residue-chain prediction for the multiple-of-3 frequency and the τ-excess at a new scale (10¹²). Choose q by a rule fixed in advance.
