@@ -27,6 +27,7 @@ Superseded, kept as the record:
 
 **Start here:** `exit_sets_note.md`, then `active_deficits_loglog.md` (Theorem 4′ sharpens Theorem 4 to K log K·log log K). `exit_sets_note.md` is a self-contained note with Theorems 1, 3 and 4, the corrected T2, the Lean map and an expert checklist. The files below are the record it was assembled from.
 - `orbit_gap_dynamics.md`: Track C. The lower-runner race (Li §9) with Known and Formalized pieces, exploratory race statistics, and open targets.
+- `solution_blueprint.md`: **what a full proof of #414 must contain**, with each part marked Known, ours or open; the hardest obstruction (exact landing, the parity barrier); and the almost-all assessment. Read this first if you are new.
 
 **Current claim (Proved (informal), candidate, not expert-reviewed).** Σ_{k≤K} |E_k| ≥ K(log K)^{1−o(1)}.
 
