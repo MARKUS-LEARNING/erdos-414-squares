@@ -72,21 +72,28 @@ Throughout, $\rho_d(E)=\#\{y\bmod E: y^2\equiv d\}$.
 \item $\rho_d(ab)\le\rho_d(a)\rho_d(b)$ for coprime $a,b$. \hfill(\texttt{rho\_mul\_le})
 \item $(\nu+1)^r\le\binom{\nu+2^r-1}{\nu}$; hence $\tau^r\le\tau_{2^r}$. \hfill(\texttt{pow\_succ\_le\_choose})
 \item If $P$ is a set of primes $\ge Q$ dividing $W\ne0$ then $Q^{|P|}\le W$. \hfill(\texttt{pow\_card\_le\_of\_primes\_dvd})
+\item $\#\{t\in[a,a+n): E\mid (x_0+Mt)^2-d\}\le \rho^{\rm cl}(E)\,(n/(E/\gcd(E,M))+1)$, where $\rho^{\rm cl}(E)$ counts roots $y\bmod E$ with $y\equiv x_0\pmod{\gcd(E,M)}$; moreover $\rho^{\rm cl}(E)\le E/\gcd(E,M)$, $\rho^{\rm cl}\le\rho_d$, and $\rho^{\rm cl}(ab)\le\rho^{\rm cl}(a)\rho^{\rm cl}(b)$ for coprime $a,b$. \hfill(\texttt{count\_interval\_le\_class}, \texttt{rhoClass\_le}, \texttt{rhoClass\_le\_rho}, \texttt{rhoClass\_mul\_le})
+\item For every prime $p$ (including $p=2$) and every $d$: $\rho_d(p^\nu)\le 2p^{\lfloor\nu/2\rfloor}$. \hfill(\texttt{sqrt\_count\_le})
 \item (Averaging) For independent choices $q_\pi\in E_\pi$ and nonzero $W_{\tau,\pi}<Q^k$, some choice satisfies
 $\sum_\tau w_\tau\prod_\pi(1+B_\tau[q_\pi\mid W_{\tau,\pi}])\le\sum_\tau w_\tau\prod_\pi(1+B_\tau k/|E_\pi|)$. \hfill(\texttt{exists\_good\_choice\_sum})
 \end{enumerate}
 \end{lemma}
 
-\begin{lemma}[split primes]\label{lem:P}
-Let $a\ge2$ be a non-square and $N=Q^2$ with $\sqrt a(\log Q)^3=o(Q^2)$. For $Q$ large, at least $Q/9$ primes
+\begin{lemma}[split primes, uniform]\label{lem:P}
+There is an absolute $Q_0$ such that for $Q\ge Q_0$ and every non-square $a$ with $2\le a\le Q$, at least $Q/9$ primes
 $p\in(Q,Q^4]$ satisfy $(a/p)=1$.
 \end{lemma}
 \begin{proof}
-$S=\sum_{\sqrt{2a}<n\le N}\log(n^2-a)\ge 4N\log Q-O(N)$. Expanding $\log$ over prime powers and counting
-with Lemma~\ref{lem:facts}(8),(6): primes $p\le Q$, $p\nmid 2a$ contribute $\le 2N\log Q+O(N)$ (Mertens);
-$p\mid 2a$ contribute $o(N\log Q)$; $p>Q$ with exponent $\ge2$ contribute $O(N)$ (Chebyshev).
-Hence primes $p\in(Q,N^2]$ dividing some $n^2-a$ carry weight $\ge 2N\log Q(1-o(1))$; each has $(a/p)=1$ and
-weight $\le 16N\log Q/Q$.
+Let $N=Q^2$ and $S=\sum_{\sqrt{2a}<n\le N}\log(n^2-a)\ge 4N\log Q-3N$. Expand $\log$ over prime powers and count with
+Lemma~\ref{lem:facts}(8):
+odd $p\le Q$, $p\nmid a$ have $\rho\le2$ by (6) and contribute $\le 2N\log Q+O(N)$ (Mertens);
+odd $p\mid a$ have $\rho(p^\nu)\le 2p^{\lfloor\min(\nu,v_p(a))/2\rfloor}$ by (6),(13), so $\sum_\nu\rho(p^\nu)/p^\nu\le10/p$ and the total is
+$O(N\log\log Q)+O(Q^{1/2}(\log Q)^2)=o(N\log Q)$;
+$p=2$ contributes $O(N)$ by (13) and the elementary bound $\rho(2^\nu)\le 4\cdot2^{\lfloor v_2(a)/2\rfloor}$
+(write $y=2^{v/2}y'$ with $y'$ odd; at most $4$ square roots of an odd number modulo $2^j$);
+$p>Q$ with exponent $\ge2$ contribute $O(N)$ (Chebyshev). The remaining weight $\ge(2-o(1))N\log Q$ sits on primes
+$p\in(Q,Q^4]$, each odd with $p\nmid a$ (as $a\le Q<p$), hence $(a/p)=1$, each of weight $\le 9N\log Q/Q$.
+All error terms depend only on $Q$.
 \end{proof}
 
 \begin{lemma}[smooth numbers]\label{lem:S}
@@ -116,11 +123,17 @@ $\le 8mD_1^{3/2}2^{-y}+o(1)\to0$ (and $\le 2q^{\ell-b}$ when $r=q$ is a CRT prim
 \emph{$d>D_1$}: write $N=N_1N_2$ with $N_1$ the part supported on chosen primes $G$ dividing $x_0^2-d$.
 By Markov and Cauchy--Schwarz, $P(\tau(N)=d)\le (E\tau(N_1)^4)^{1/2}(E\tau(N_2)^4)^{1/2}/d^2$.
 By (7),(8),(9),(10) and $\sum_{e\le x}\tau_k(e)/e\le(1+\log x)^k$, $E\tau(N_2)^4\ll(\log X)^{2^{33}}d^{o(1)}$.
-By (8),(6) and a layer-cake expansion, $E\tau(N_1)^4\le d^{1/2}\Gamma+$ boundary, where $\Gamma$ and the boundary
-are products over $G$ of factors $\le(3\log X)^5$; by (5) each $q\in G$ divides a fixed nonzero $W_\pi$ of size
-$\le d^3$ (exceptional pairs being killed outright), so (11),(12) give a single choice for which all these products
-are $1+o(1)$ on weighted average. Summing,
-$\sum_{i,d}P\ll m(\log X)^{2^{32}}D_1^{-3/4+o(1)}\to0$.
+Let $\lambda_q=\lfloor v_q(d)/2\rfloor$, $q^{\ell_q}\parallel M$, and for a tuple $w=(w_q)_{q\in G}$ put $E_w=\prod q^{w_q}$.
+By (12) (exact class count and submultiplicativity), (6) and (13),
+\[P_t(E_w\mid N)\le \prod_{q\in G}a_q(w_q)+\frac1T\prod_{q\in G}b_q(w_q),\quad a_q(w)\le\min(1,2q^{\lambda_q+\ell_q-w}),\ b_q(w)\le 2q^{\lambda_q},\]
+the endpoint carrying $\rho^{\rm cl}$, not $1$. Expanding $(v+1)^4=\sum_{w\le v}c_w$ with $v_q(N)\le V\le3\log X$ gives
+\[E\tau(N_1)^4\le\Gamma+d^{1/2}\Gamma'/T,\qquad \Gamma=\prod_{q\in G}2(\lambda_q+\ell_q+2)^4,\ \Gamma'=\prod_{q\in G}(3\log X)^5,\]
+using $\prod_{q\in G}q^{\lambda_q}\le d^{1/2}$. Hence $(E\tau(N_1)^4)^{1/2}\le\Gamma+d^{1/4}\Gamma'T^{-1/2}$. Each factor is
+$\le1+B^*$, $B^*=(3\log X)^5$, and each $q\in G$ divides a fixed nonzero $W_\pi$ of size $\le d^3$ by (5)
+(exceptional pairs are killed outright), so (11),(14), applied once to the main targets (weights $d^{-2+o(1)}$) and the
+endpoint targets (weights $d^{-7/4+o(1)}T^{-1/2}$), give a single choice with both weighted sums inflated by at most
+$\exp(18\mathcal K^2B^*k/Q)=1+o(1)$. Summing,
+$\sum_{i,d}P\ll m(\log X)^{2^{32}}\bigl(D_1^{-1+o(1)}+T^{-1/2}\bigr)\to0$.
 Hence the expected number of feeders in the block is $o(1)$, proving Theorem~\ref{thm:main}.
 
 \section*{Appendix: evidence and provenance}

@@ -473,3 +473,21 @@ Full scores: `predictions/RESULT_2026-12-21_orbit1e12.md`.
 - **Two-run check.** Two independent runs agree on all 8,580 overlapping excursions.
 - **Open.** P2 (Q(10¹³)) needs about 9 times this compute.
 - **Next falsification test.** Explain the P6a overshoot. Predict N_even/ln X for τ ≡ 3 on s in [7·10⁵, 2·10⁶] from a model with a lower-order term fixed on s ≤ 7·10⁵. Freeze it, then run with orb4.
+
+## 28. Jordan's review of PR 13/14: endpoint chain, Lemma P′, restart contract (2026-12-21)
+
+- **Point B (endpoint).** Jordan is right: the Lean count gives the endpoint term ρ_cl/T, not 1/T.
+  - `theory/D_endpoint_chain.md` derives exact count → endpoint → product over primes → averaging → sum.
+  - The endpoint costs d^{1/4}T^{−1/2} after Cauchy–Schwarz. The d-sum and T ≥ X^{2/3} absorb it.
+  - New Lean input: `rhoClass_mul_le` and `rhoClass_le_rho` (`lean/E414/ClassMul.lean`, Formalized).
+  - Correction: `corrections/2026-12-21_endpoint-term.md`. It also fixes a false justification in D_near_log §3 ("d ≤ X^{O(1/L)}").
+- **Point C (uniformity).** The old Lemma P hypothesis a ≤ (log Q)^C was *not* met by the near-log parameters.
+  - Lemma P′ covers any non-square 2 ≤ a ≤ Q with an absolute Q₀. p = 2 is written out.
+  - The 2-adic bound ρ(2^ν) ≤ 4·2^{⌊v₂(a)/2⌋} is Proved (informal). Exhaustive check: ν ≤ 18, a < 2²⁰ in C (`code/regime3/lay/rho2adic.c`), and in Python.
+- **Point A.** `paper/depth.tex` now states the class count, `sqrt_count_le` for every prime, and Lemma P′. The Regime 3 paragraph shows the chain.
+- **Restart contract.** `code/orbit/orb5.c` saves every walk variable atomically at each checkpoint (`<exc>.state`) and keeps an FNV hash of all orbit terms.
+  - Tests: one fresh run; one split at 1.2·10⁸; one killed with SIGKILL; one stopped mid-excursion and resumed. All four give the same final hash, the same excursion set and the same squares up to 3·10⁸.
+  - CI repeats the mid-excursion test.
+- **README.** The status table now separates the near-log candidate, its Formalized lemmas and its informal assembly.
+- **Open.** Steps 3–5 of the chain and Lemma P′ are informal and need an expert. The 2-adic root bound could be formalized next.
+- **Next falsification test.** Track B: a finite-state 2-adic model predicting the N_even slope (P24 says about 0.50), frozen before testing at s ~ 10⁸.
