@@ -554,3 +554,8 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
   - `count_simpleAll_eq`: the CRT product over any finite set of primes.
   - `count_simpleAll_le`: R_T ≤ 2^{ω(e)}·e.
 - The finite counting behind Lemmas T1 and T2 is now fully machine-checked: the one-period count, the incomplete period and the product over primes. What is still informal in Theorem 3 is only analytic: the Rankin sums, the fourth moment of τ, and Siegel–Walfisz uniformity.
+- **P27 (pre-registered, scored).** Tilted moments E[y^{ω*_z}] versus the independence product M_j(y, z), for K = 10⁴–10⁷ and z = K^θ.
+  - S27 PASS, H3 PASS, H4 PASS. **H2 FAIL:** I predicted ≥ 5% dependence at z = K; it is 3–5%.
+  - Up to z = n^{1/4}, the ratio is 1 within 0.1%.
+  - So the P25 variance deficit comes from the large cofactor, not from small primes. At θ = 1 the ratio drifts down about 0.008 per decade (open).
+  - C and sympy agree on 300 k.
