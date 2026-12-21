@@ -633,3 +633,33 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Next.**
   - Lean for L1: the Z→H gate shape and the necessary condition.
   - A conditional statement of the correlation input that L4 needs.
+
+## 41. P31: odd-orbit landing on squares (2026-12-21)
+
+- **Result.** P31a FAIL (mean step +5.5%), P31b FAIL (ratio 1.97), P31c PASS. Two causes:
+  - My error: the landing rate on odd numbers is 2/μ, not 1/μ. With that fixed, the ratio is 0.986, but this is post hoc.
+  - A design flaw: the 3000 walks coalesced into 7 trunks.
+- **Observed.** Odd-orbit trunks at 10¹⁰ have a mean τ 5.5% above generic odd numbers.
+- **Next falsification test.** Use independent walks in separated blocks, with 2F/μ_orbit frozen beforehand. Separately, measure the τ-bias of orbit points against their in-degree.
+
+## 42. P32: independent landing test passes (2026-12-21)
+
+- **What changed.**
+  - P32 used 400 independent blocks near 10¹¹ with the corrected model 2F(s)/μ_orb, frozen first.
+  - Results: landing ratio 0.949 ± 0.048 (PASS); the generic-μ ratio is smaller (PASS); 400 of 400 orbits have τ +5.5% above generic (PASS).
+  - The sympy re-walk matches 3 of 4 planned blocks; the 4th timed out.
+- **Open.**
+  - Why orbit points over-sample multiples of 3. Mod-q Markov chains give 3.9–6.6% depending on q.
+  - Turning (T) into a theorem, via the averaged-gate route in the blueprint.
+- **Next falsification test.** Freeze a residue-chain prediction for the multiple-of-3 frequency and the τ-excess at a new scale (10¹²). Choose q by a rule fixed in advance.
+
+## 43. P33: residue chain explains 3 | n visits but not all of the τ-bias (2026-12-21)
+
+- **Result.** At 10¹², over 150 independent walks:
+  - P33a PASS: the frequency of 3 | n on orbits is 0.3877, against 0.387 predicted.
+  - P33b FAIL: the τ excess is +5.40%, against 4.77% predicted.
+  - P33c FAIL.
+- **Stability.** The excess holds steady across scales: 5.47% at 10¹¹ and 5.40% at 10¹².
+- **Checks.** A sympy re-walk of blocks 0 and 1 matches exactly.
+- **Open.** Either the residue model has not converged as more small primes are added, or there is a genuine correlation between consecutive orbit points.
+- **Next.** A model on a larger modulus, chosen by a fixed rule, tested at 10¹³.
