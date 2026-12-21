@@ -1,0 +1,36 @@
+# theory/: what to read, and in what order
+
+Each file is **frozen** once merged. Corrections go in `corrections/` (dated), and newer files supersede older ones. This index says which file is current.
+
+## Track A: collapse depth d(k) (Li's annular framework)
+
+**Current claim (Proved (informal), candidate, not expert-reviewed).** d(k) ≥ (log k)^{1−o(1)} for infinitely many k. More precisely, d(k) ≥ log k · exp(−A log log k / log log log k).
+
+Reading order for an expert:
+1. `D_proof_v2.md`: the elementary proof of unbounded depth via long feederless runs. §8 lists the expert hotspots.
+2. `../corrections/2026-12-20_v2-layer-cake.md` and `..._closed.md`: the K₀ = 2^{33} fix, now closed in Lean.
+3. `D_near_log.md`: polylog CRT primes give the (log k)^{1−o(1)} exponent.
+4. `D_endpoint_chain.md`: Regime 3 written out step by step (endpoint term, uniform Lemma P′). It replaces D_proof_v2 §6.3 and D_near_log §3; see `../corrections/2026-12-21_endpoint-term.md`.
+
+Superseded, kept as the record:
+
+| File | Superseded by | Why |
+|---|---|---|
+| `B2_feederless_runs_v1.md`, `B2_feederless_runs.md` | `D_proof_v2.md` | Used Henriot's erratum and Shiu. These are now replaced by elementary arguments |
+| `B2_quantitative.md` (exponent 1/3) | `B2_half.md` | Diagonal kills |
+| `B2_half.md` (exponent 1/2) | `B2_one.md` | Averaging over CRT primes |
+| `B2_one.md`, `R3_elementary.md` | `D_proof_v2.md` | Consolidated |
+| `D_unbounded_depth_draft.md`, `D_full_proof.md` | `D_proof_v2.md` | Earlier consolidations |
+| `B2_ledger.md` | (audit record) | Dependency ledger for the Henriot/Shiu route, kept for the audit trail |
+
+## Track B: Li's exit sets E_k
+
+**Current claim (Proved (informal), candidate, not expert-reviewed).** Σ_{k≤K} |E_k| ≥ K(log K)^{1−o(1)}.
+
+1. `exit_sets_grow.md`: Lemmas A, B and C. Theorem 1 (|E_k| → ∞ for almost all k; the qualitative version has prior art, trureturing#25602). Theorem 2 (exponent log 2).
+2. `../corrections/2026-12-21_exit-sets.md`: repairs (character-sum chain, small k, μ_j error).
+3. `exit_sets_large_deviation.md`: Theorem 3, exponent 1 − o(1). It supersedes Theorem 2's exponent.
+
+## Orbit of 1 (squares)
+
+There is no theory file. Conjecture A and its heuristic are in `../NOTES.md` §1–§12 and in the pre-registrations under `../predictions/`.

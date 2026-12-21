@@ -527,3 +527,15 @@ On point 1, Jordan was right that the step was missing, but no prime number theo
 - **Next.** Formalize the CRT bijection (closes hotspot 2). **Next falsification test:** pre-register, from the tilted model, the fraction of k ≤ 10⁶ with |E_k| ≥ 2^{V} for V = 3, 4, 5, then measure it.
 - **Update (same day).** Hotspot 2 is closed: `lean/E414/CRTEq.lean` `count_pair_eq` (CRT product equality) is **Formalized**. Hotspots 1 and 3 remain and need expert review.
 - **P25 (pre-registered, scored).** Lemma B mechanism, mean of N_V over k ∈ [9·10⁵, 10⁶]. V = 3 PASS (+8.8%), V = 4 PASS (−0.9%), V = 5 FAIL (−25.9%, the pre-stated direction). C and sympy agree (0 mismatches on 2000 k). Diagnosis: the mean of ω* matches the model within 2%, but the variance is about half. Primes near √n are dependent. The proof (p ≤ K^{1/L³}) is unaffected; the numerical o(1) is slow. **Next falsification test:** a model with a size constraint, frozen before testing on k ∈ [9·10⁶, 10⁷].
+
+## 32. Pause and recursive review (2026-12-21)
+
+Jordan paused research for a cleanup and a review. Changes:
+- added `theory/README.md` (reading order, superseded files), `code/README.md` (current versus historical programs) and `.gitignore`;
+- `MANIFEST.md` now covers every data file;
+- README gained a "where things stand" section, an expanded novelty search, and an updated map;
+- the review itself is `docs/REVIEW_2026-12-21.md`. Verdict: the breakthrough bar is not yet met. The nearest candidate is Track B Theorem 3, which needs outside expert review.
+
+The merged branch `near-log` could not be deleted from here (the proxy refuses ref deletes). A drafted size-constrained ω* model (P26) was **not** frozen, because research is paused.
+
+**Next falsification test:** P26, frozen before testing it on k ∈ [9·10⁶, 10⁷].
