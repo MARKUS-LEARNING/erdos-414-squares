@@ -30,6 +30,7 @@ Superseded, kept as the record:
 1. `exit_sets_grow.md`: Lemmas A, B and C. Theorem 1 (|E_k| → ∞ for almost all k; the qualitative version has prior art, trureturing#25602). Theorem 2 (exponent log 2).
 2. `../corrections/2026-12-21_exit-sets.md`: repairs (character-sum chain, small k, μ_j error).
 3. `exit_sets_large_deviation.md`: Theorem 3, exponent 1 − o(1). It supersedes Theorem 2's exponent.
+4. `../corrections/2026-12-21_T2-endpoint.md`: the Lemma T2 off-G endpoint is 2^{ω(e)}e/K, not 2^{ω(e)}/K (found by Jordan). Corrected, and the theorem survives.
 
 ## Orbit of 1 (squares)
 

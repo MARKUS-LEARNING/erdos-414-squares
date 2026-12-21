@@ -56,6 +56,8 @@ jobs:
           #print axioms Erdos414.count_simple_div
           #print axioms Erdos414.count_pair_le
           #print axioms Erdos414.count_pair_eq
+          #print axioms Erdos414.count_window_le
+          #print axioms Erdos414.count_simple_all_window
           #print axioms Erdos414.rhoClass_mul_le
           #print axioms Erdos414.rhoClass_le_rho
           EOF
