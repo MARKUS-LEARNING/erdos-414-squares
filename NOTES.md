@@ -587,3 +587,17 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
   - Write-up: `theory/active_deficits_loglog.md`. The step to check hardest is the s-character in step 5 of (AV).
 - **Exploratory, not pre-registered.** At k ~ 10⁵, square deficits give +4.40 over the generic τ-tail and non-square deficits give −3.83. The net is the +0.58 P28 gap. Any model for the constant c must include both effects.
 - **Next falsification test:** a two-component model (square shifts as a product of two numbers; non-square shifts with an L(1, χ_j)-scaled mean), frozen before testing at k ~ 10⁶.
+
+## 38. P29: a no-fit two-component model for the mean of a_k (2026-12-21)
+
+- **What changed.**
+  - `p29_model.c` builds the model. At primes ≤ 200, valuations follow their exact local law. Non-square shifts are a reweighted generic block. Square shifts are a reweighted pair of independent numbers of size k.
+  - The model was developed at k ~ 10⁵; the version history is in the prereg. It was frozen before measuring the fresh window (8·10⁶, 8.01·10⁶].
+- **Result** (`predictions/RESULT_2026-12-21_p29.md`).
+  - P29a total: PASS (−0.198).
+  - P29b squares: PASS (+0.006).
+  - P29c non-squares: FAIL (−0.204, rule ±0.20).
+  - P29d: FAIL (closer to the fitted line).
+  - Run twice: C sieve, then sympy (3 full a_k, 20 000 τ values), 0 mismatches.
+- **Open.** The non-square model over-predicts by a gap that grows with k (−0.02, +0.10, +0.20).
+- **Next falsification test.** Freeze a version with Y = 2000. Check whether the k ~ 10⁶ gap shrinks, without looking at any new window. If it does, pre-register a prediction at k ~ 3·10⁷.
