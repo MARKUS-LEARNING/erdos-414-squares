@@ -496,3 +496,13 @@ Open: why the slope is about 1/2. Next falsification test: derive the slope from
 - **README.** The status table now separates the near-log candidate, its Formalized lemmas and its informal assembly.
 - **Open.** Steps 3–5 of the chain and Lemma P′ are informal and need an expert. The 2-adic root bound could be formalized next.
 - **Next falsification test.** Track B: a finite-state 2-adic model predicting the N_even slope (P24 says about 0.50), frozen before testing at s ~ 10⁸.
+
+## 29. Li's exit sets grow (2026-12-21)
+
+- **Context.** Jordan uploaded the source papers. Li 2606.17926 Remark 8.25 leaves "Σ|E_k| = O(K)" open.
+- **2-adic mechanism.** If n has V primes to exponent 1, then 2^V | τ(n). Deficits j < 2^V with 2^V | τ(k² − j) are active and give pairwise distinct overshoots, so |E_k| ≥ |S|. Both lemmas are **Formalized** in `lean/E414/ExitSets.lean`; `exitSet` is Li's definition verbatim.
+- **Theorem 1 (Proved (informal)).** |E_k| ≥ J for almost all k, for each fixed J. So Σ|E_k| ≠ O(K). **Prior art:** trureturing#25602 (2 Nov 2026) pre-registered the same idea with square shifts j = h². Credit there; we found it after deriving ours.
+- **Theorem 2 (Proved (informal)).** Σ|E_k| ≥ K(log K)^{log 2 − o(1)}, and |E_k| ≥ (log k)^{log 2 − o(1)} for almost all k. Inputs: Siegel–Walfisz plus a Turán–Kubilius argument for p ∥ k² − j. We did not find this elsewhere.
+- **Data.** Exit sets to k ≤ 2·10⁴ reproduce Mian–Siddique exactly. Sympy agrees on 548 levels.
+- **Open.** A large-deviation lower bound for ω(k² − j), to reach K log K/√(log log K). Formalize Lemma C.
+- **Next falsification test.** Pre-register the fraction of k with J*(k) ≥ 4 at k ~ 10⁶ from the Lemma C model, then measure it.
