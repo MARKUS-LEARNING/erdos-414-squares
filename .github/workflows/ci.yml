@@ -50,6 +50,8 @@ jobs:
           #print axioms Erdos414.rhoClass_le
           #print axioms Erdos414.exists_good_choice_sum
           #print axioms Erdos414.pow_succ_le_choose
+          #print axioms Erdos414.rhoClass_mul_le
+          #print axioms Erdos414.rhoClass_le_rho
           EOF
           lake env lean /tmp/Axioms.lean | tee /tmp/axioms.txt
           ! grep -q sorryAx /tmp/axioms.txt
@@ -66,3 +68,13 @@ jobs:
           for f in $(find code -name '*.c'); do
             gcc -O2 -fopenmp -o /tmp/bin "$f" -lm -lpthread || exit 1
           done
+      - name: orb5 restart contract (split + resume mid-excursion gives the same orbit hash)
+        run: |
+          gcc -O2 -fopenmp -o /tmp/orb5 code/orbit/orb5.c -lm
+          cd /tmp
+          /tmp/orb5 30000000 A.txt 1 > A.log
+          /tmp/orb5 10333158 B.txt 1 > B.log
+          grep -q "inexc=1" B.txt.state
+          /tmp/orb5 30000000 B.txt resume > B2.log
+          test "$(tail -1 A.log)" = "$(tail -1 B2.log)"
+          test "$(sort -u A.txt | md5sum)" = "$(sort -u B.txt | md5sum)"
