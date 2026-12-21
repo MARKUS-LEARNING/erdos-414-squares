@@ -568,3 +568,8 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
   - Write-up: `theory/active_deficits_upper.md`. We did not find it in Li, Mian–Siddique or trureturing#25602.
 - **Heuristic.** Σa_k ≈ 2K log K + (2γ − 2)K matches the data to 0.1–0.9% for K ≤ 2·10⁴, with a slow positive drift.
 - **Next falsification test.** Pre-register Σa_k at K = 10⁵ (and 2·10⁵ if feasible) from this heuristic, plus a separately stated square-deficit correction, then compute.
+- **P28 (pre-registered, scored).** Mean a_k on (9·10⁴, 10⁵] is 24.651.
+  - Both predictions FAIL: the parameter-free H0 = 24.077, and the fitted H1 = 24.338.
+  - The excess over 2 ln k + 2γ grows roughly linearly in ln k from 5·10³ to 10⁶ (0.18 rising to 0.99). The leading constant of Σa_k may be about 2.16, not 2 (open).
+  - C and sympy agree on 30 k.
+  - The order K(log K)^{1+o(1)} (Theorems 3 and 4) is unaffected.
