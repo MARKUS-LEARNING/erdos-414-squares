@@ -25,6 +25,8 @@ Superseded, kept as the record:
 
 ## Track B: Li's exit sets E_k
 
+**Start here:** `exit_sets_note.md`, a self-contained note with Theorems 1, 3 and 4, the corrected T2, the Lean map and an expert checklist. The files below are the record it was assembled from.
+
 **Current claim (Proved (informal), candidate, not expert-reviewed).** Σ_{k≤K} |E_k| ≥ K(log K)^{1−o(1)}.
 
 1. `exit_sets_grow.md`: Lemmas A, B and C. Theorem 1 (|E_k| → ∞ for almost all k; the qualitative version has prior art, trureturing#25602). Theorem 2 (exponent log 2).

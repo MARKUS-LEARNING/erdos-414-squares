@@ -8,7 +8,7 @@ This repository records computations, heuristics, conjectures, Lean-verified lem
 1. **Track A.** Li's collapse depth satisfies d(k) ≥ (log k)^{1−o(1)} for infinitely many k.
 2. **Track B.** Li's exit sets satisfy Σ_{k≤K}|E_k| ≥ K(log K)^{1−o(1)}. Li's Remark 8.25 left the linear bound O(K) open.
 
-Reading order: [`theory/README.md`](theory/README.md). Program guide: [`code/README.md`](code/README.md).
+Reading order: [`theory/README.md`](theory/README.md). Track B in one file: [`theory/exit_sets_note.md`](theory/exit_sets_note.md). Program guide: [`code/README.md`](code/README.md).
 
 Every claim carries one status label:
 - **Known**: in the literature. The source is cited.
