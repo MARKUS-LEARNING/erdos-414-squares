@@ -1,0 +1,13 @@
+q=3 generic_mean=15.0860 markov_pred_orbit_mean=15.9333 excess=5.62%
+q=9 generic_mean=15.0860 markov_pred_orbit_mean=15.6747 excess=3.90%
+q=27 generic_mean=15.0860 markov_pred_orbit_mean=15.6712 excess=3.88%
+q=81 generic_mean=15.0860 markov_pred_orbit_mean=15.6709 excess=3.88%
+q=243 generic_mean=15.0860 markov_pred_orbit_mean=15.6712 excess=3.88%
+q=15 generic_mean=15.0860 markov_pred_orbit_mean=15.9834 excess=5.95%
+q=45 generic_mean=15.0860 markov_pred_orbit_mean=15.7193 excess=4.20%
+q=135 generic_mean=15.0860 markov_pred_orbit_mean=15.7152 excess=4.17%
+q=105 generic_mean=15.0860 markov_pred_orbit_mean=16.0402 excess=6.33%
+q=315 generic_mean=15.0860 markov_pred_orbit_mean=15.7733 excess=4.56%
+q=945 generic_mean=15.0860 markov_pred_orbit_mean=15.7676 excess=4.52%
+pi(3|n)=0.3873 q=1575 generic_mean=15.0860 markov_pred_orbit_mean=15.7893 excess=4.66%
+pi(3|n)=0.3872 q=3465 generic_mean=15.0860 markov_pred_orbit_mean=15.8060 excess=4.77%
