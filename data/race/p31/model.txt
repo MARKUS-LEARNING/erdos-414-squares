@@ -1,0 +1,1 @@
+MODEL X0=10000000000 L=30000000 mu_odd=12.783944 odd_squares=74 sumF=74 meanF=1.00000 mean_p=0.078223
