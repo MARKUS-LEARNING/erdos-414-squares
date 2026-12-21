@@ -516,3 +516,14 @@ Open: why the slope is about 1/2. Next falsification test: derive the slope from
 - orb5 duplicate records are handled.
 
 On point 1, Jordan was right that the step was missing, but no prime number theorem in arithmetic progressions is needed. Next for Track B: formalize the counting part of Lemma C, then try a large-deviation lower bound to beat exponent log 2.
+
+## 31. Exit sets at the K log K scale (2026-12-21)
+
+- **Theorem 3 (Proved (informal), candidate).** Σ_{k≤K}|E_k| ≥ K(log K)^{1−o(1)}, so also Σa_k ≥ K(log K)^{1−o(1)}. This matches Li's natural scale (Remark 8.15) up to the o(1), and improves Theorem 2's exponent log 2 ≈ 0.69. Write-up: `theory/exit_sets_large_deviation.md`.
+- **Idea.** Take V ≈ 2μ simple primes. 2^V ≈ (log K)^{2 log 2} distinct overshoots, times P(ω* ≥ 2μ) ≈ (log K)^{1−2 log 2}, gives (log K)^1. The lower bound for that large deviation comes from tilting by y^{ω*} (y = 2); the tilted moments come from CRT counting (Lemmas T1, T2, T3).
+- **Formalized.** `lean/E414/SimpleDiv.lean`: count_periodic, count_simple_div, count_pair_le (standard axioms; in CI).
+- **Observed.** E[y^{ω*}] matches M_j(y) to ≤ 7·10⁻⁴ for K = 2·10⁶, z = 60, j ∈ {2,3,5,7,11,13}, y ∈ {1.5,2,3} (`code/annular/exitsets/tilt_check.py`). This is a model check, not a test of the theorem.
+- **Open / audit hotspots.** (1) T2 bad set, which needs the polylog fourth moment of τ(k²−j). (2) The CRT product *equality* over one period, used as "≥" in T1, is only "≤" in Lean. (3) Siegel–Walfisz uniformity for j ≤ (log K)^{3/2}.
+- **Next.** Formalize the CRT bijection (closes hotspot 2). **Next falsification test:** pre-register, from the tilted model, the fraction of k ≤ 10⁶ with |E_k| ≥ 2^{V} for V = 3, 4, 5, then measure it.
+- **Update (same day).** Hotspot 2 is closed: `lean/E414/CRTEq.lean` `count_pair_eq` (CRT product equality) is **Formalized**. Hotspots 1 and 3 remain and need expert review.
+- **P25 (pre-registered, scored).** Lemma B mechanism, mean of N_V over k ∈ [9·10⁵, 10⁶]. V = 3 PASS (+8.8%), V = 4 PASS (−0.9%), V = 5 FAIL (−25.9%, the pre-stated direction). C and sympy agree (0 mismatches on 2000 k). Diagnosis: the mean of ω* matches the model within 2%, but the variance is about half. Primes near √n are dependent. The proof (p ≤ K^{1/L³}) is unaffected; the numerical o(1) is slow. **Next falsification test:** a model with a size constraint, frozen before testing on k ∈ [9·10⁶, 10⁷].

@@ -52,6 +52,10 @@ jobs:
           #print axioms Erdos414.pow_succ_le_choose
           #print axioms Erdos414.card_le_exitSet
           #print axioms Erdos414.two_pow_dvd_card_divisors
+          #print axioms Erdos414.count_periodic
+          #print axioms Erdos414.count_simple_div
+          #print axioms Erdos414.count_pair_le
+          #print axioms Erdos414.count_pair_eq
           #print axioms Erdos414.rhoClass_mul_le
           #print axioms Erdos414.rhoClass_le_rho
           EOF
