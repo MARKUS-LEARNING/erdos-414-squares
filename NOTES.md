@@ -579,3 +579,11 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - `theory/exit_sets_note.md` is a self-contained note: Theorems 1, 3 and 4, the corollary Σ|E_k|, Σa_k = K(log K)^{1+o(1)}, the corrected T2, a Lean map, and an expert checklist (§7). Nothing in it is new mathematics; it is assembled from the existing files.
 - Theorem 4's inputs were re-audited against Li's text (Lemma 8.6, Prop 8.9) and against our §6.2 adaptation. No errors were found.
 - **Next falsification test:** the constant in Σa_k ~ cK log K. Freeze a prediction for k ~ 10⁷ that includes a model for the j–τ correlation, before computing it.
+
+## 37. Theorem 4′ and the anatomy of the P28 excess (2026-12-21)
+
+- **Theorem 4′ (Proved (informal), candidate).** Σa_k ≪ K log K·log log K, so K(log K)^{1−o(1)} ≤ Σ|E_k| ≤ Σa_k ≪ K log K log log K.
+  - The (log K)^δ is removed by averaging L(1, χ_j) over j: (AV), elementary via Pólya–Vinogradov. Siegel–Walfisz is then needed only to remove truncation for conductors ≤ polylog K.
+  - Write-up: `theory/active_deficits_loglog.md`. The step to check hardest is the s-character in step 5 of (AV).
+- **Exploratory, not pre-registered.** At k ~ 10⁵, square deficits give +4.40 over the generic τ-tail and non-square deficits give −3.83. The net is the +0.58 P28 gap. Any model for the constant c must include both effects.
+- **Next falsification test:** a two-component model (square shifts as a product of two numbers; non-square shifts with an L(1, χ_j)-scaled mean), frozen before testing at k ~ 10⁶.
