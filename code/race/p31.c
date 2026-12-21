@@ -28,13 +28,13 @@ int main(int c,char**v){ int walk=!strcmp(v[1],"walk"); u64 X0=strtoull(v[2],0,1
   long hits=0, cens=0; double Hpred=0, steps=0, stau=0; long crossed=0; double Hpred_hitwalks=0;
   for(long w=0;w<NW;w++){ u64 n;
     do{ st^=st<<13; st^=st>>7; st^=st<<17; n=X0+st%(L/3); n|=1; }while(isqrt(n)*isqrt(n)==n);
-    double hp=0; int hit=0;
+    double hp=0; int hit=0; long wsteps=0; double wtau=0;
     while(1){ long i=n-X0; u64 m=n+t[i]; if(m>=hi){ cens++; break; }
-      steps+=1; stau+=t[i];
+      steps+=1; stau+=t[i]; wsteps++; wtau+=t[i];
       /* odd squares strictly between n and m are crossed; m itself may be a square */
       u64 a=isqrt(n)+1, b=isqrt(m); for(u64 s=a;s<=b;s++){ if(!(s&1)) continue; if(s*s<X0+2*s) continue; hp+=F[s-s0]/mu; crossed++; }
       n=m; u64 q=isqrt(n); if(q*q==n){ hit=1; break; } }
     Hpred+=hp; hits+=hit; if(hit) Hpred_hitwalks+=hp;
-    printf("W %ld hit=%d pred=%.5f\n",w,hit,hp); }
+    printf("W %ld hit=%d pred=%.5f steps=%ld stau=%.0f end=%llu\n",w,hit,hp,wsteps,wtau,n); }
   printf("WALK X0=%llu L=%ld NW=%ld hits=%ld censored=%ld Hpred=%.3f crossed=%ld mean_step=%.5f mu_odd=%.5f\n",X0,L,NW,hits,cens,Hpred,crossed,stau/steps,mu);
   return 0; }

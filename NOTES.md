@@ -633,3 +633,11 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Next.**
   - Lean for L1: the Z→H gate shape and the necessary condition.
   - A conditional statement of the correlation input that L4 needs.
+
+## 41. P31: odd-orbit landing on squares (2026-12-21)
+
+- **Result.** P31a FAIL (mean step +5.5%), P31b FAIL (ratio 1.97), P31c PASS. Two causes:
+  - My error: the landing rate on odd numbers is 2/μ, not 1/μ. With that fixed, the ratio is 0.986, but this is post hoc.
+  - A design flaw: the 3000 walks coalesced into 7 trunks.
+- **Observed.** Odd-orbit trunks at 10¹⁰ have a mean τ 5.5% above generic odd numbers.
+- **Next falsification test.** Use independent walks in separated blocks, with 2F/μ_orbit frozen beforehand. Separately, measure the τ-bias of orbit points against their in-degree.
