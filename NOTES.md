@@ -546,3 +546,11 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - The repair: restricting to e ≤ K^{1/4} makes the endpoint sum ≤ K^{−1/2}(log K + 1) = o(1). Theorem 3 survives. The fix is in `corrections/2026-12-21_T2-endpoint.md`.
 - The incomplete-period lemma is now **Formalized** in `lean/E414/Window.lean` (`count_window_le`, `count_simple_all_window`).
 - Research otherwise remains paused. **Next falsification test** (when it resumes): measure the tilted distribution E[y^{ω*}] at several increasing K, following Jordan's suggestion, instead of threshold counts at one scale.
+
+## 34. Research resumed: R_T in Lean (2026-12-21)
+
+- Jordan: "Let's keep forging on." The pause is lifted.
+- `lean/E414/PeriodCount.lean` is **Formalized**:
+  - `count_simpleAll_eq`: the CRT product over any finite set of primes.
+  - `count_simpleAll_le`: R_T ≤ 2^{ω(e)}·e.
+- The finite counting behind Lemmas T1 and T2 is now fully machine-checked: the one-period count, the incomplete period and the product over primes. What is still informal in Theorem 3 is only analytic: the Rankin sums, the fourth moment of τ, and Siegel–Walfisz uniformity.
