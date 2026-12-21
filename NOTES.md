@@ -617,3 +617,19 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
   - the square-gate / Bunyakovsky obstruction: Prop 12.3.
   See `theory/orbit_gap_dynamics.md`.
 - **Next falsification test.** Freeze the model's prediction for the leading constant: mean a_k at k ~ 10⁸, and the excess slope per unit ln k.
+
+## 40. Solution blueprint (2026-12-21)
+
+- **What changed.**
+  - `theory/solution_blueprint.md` sets out what a full proof needs, and the status of each part.
+  - Exploratory `code/race/gates.c` on the orbit of 1 up to 3·10⁸ found three 2-adic worlds: O, H = 2·O, and Z.
+    - H → Z happens only at 2s² (1037 times).
+    - Z → H happens at p^e·t² with e ≡ 1 (mod 4) (1032 times, all checked with sympy).
+    - Literal square gates occur only 16 times.
+  - Necessary condition (elementary): #414 implies that every odd orbit hits a square, or every even orbit does.
+- **Open.**
+  - L2: F(K) → ∞, i.e. infinitely many n with n + τ(n) a square. We did not find a proof; every route we tried meets the parity barrier.
+  - An almost-all theorem in log density (L4) is the realistic intermediate goal.
+- **Next.**
+  - Lean for L1: the Z→H gate shape and the necessary condition.
+  - A conditional statement of the correlation input that L4 needs.
