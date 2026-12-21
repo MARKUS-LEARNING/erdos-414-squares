@@ -573,3 +573,9 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
   - The excess over 2 ln k + 2γ grows roughly linearly in ln k from 5·10³ to 10⁶ (0.18 rising to 0.99). The leading constant of Σa_k may be about 2.16, not 2 (open).
   - C and sympy agree on 30 k.
   - The order K(log K)^{1+o(1)} (Theorems 3 and 4) is unaffected.
+
+## 36. Track B consolidated for expert review (2026-12-21)
+
+- `theory/exit_sets_note.md` is a self-contained note: Theorems 1, 3 and 4, the corollary Σ|E_k|, Σa_k = K(log K)^{1+o(1)}, the corrected T2, a Lean map, and an expert checklist (§7). Nothing in it is new mathematics; it is assembled from the existing files.
+- Theorem 4's inputs were re-audited against Li's text (Lemma 8.6, Prop 8.9) and against our §6.2 adaptation. No errors were found.
+- **Next falsification test:** the constant in Σa_k ~ cK log K. Freeze a prediction for k ~ 10⁷ that includes a model for the j–τ correlation, before computing it.
