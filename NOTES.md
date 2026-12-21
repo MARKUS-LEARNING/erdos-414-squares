@@ -506,3 +506,13 @@ Open: why the slope is about 1/2. Next falsification test: derive the slope from
 - **Data.** Exit sets to k ≤ 2·10⁴ reproduce Mian–Siddique exactly. Sympy agrees on 548 levels.
 - **Open.** A large-deviation lower bound for ω(k² − j), to reach K log K/√(log log K). Formalize Lemma C.
 - **Next falsification test.** Pre-register the fraction of k with J*(k) ≥ 4 at k ~ 10⁶ from the Lemma C model, then measure it.
+
+## 30. Review of ee4b754 (Jordan): exit-set proof repairs (2026-12-21)
+
+`corrections/2026-12-21_exit-sets.md` makes these repairs:
+- the character-sum step is written out: L(1, χ) ≠ 0 ⇒ Σ χ(p) log p/p = O(1) ⇒ Σ χ(p)/p converges, by partial summation;
+- small k are discarded in Theorem 2;
+- the μ_j error term is corrected to O(log log log K), coming from the primes dividing 2j;
+- orb5 duplicate records are handled.
+
+On point 1, Jordan was right that the step was missing, but no prime number theorem in arithmetic progressions is needed. Next for Track B: formalize the counting part of Lemma C, then try a large-deviation lower bound to beat exponent log 2.
