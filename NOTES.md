@@ -458,3 +458,18 @@ Also: an automated review (Pith) of Li questions whether Prop 8.4 has complete e
 - **Next:**
   - check Rankin's constant for y = c log x explicitly;
   - consider whether the remaining exp(L/log L) loss, the smooth-offset count, can be cut by killing smooth offsets in families, as the diagonal kills do for squares.
+
+## 26. Orbit of 1 to 10¹²: pre-registered predictions scored (2026-12-21)
+
+Full scores: `predictions/RESULT_2026-12-21_orbit1e12.md`.
+
+- **Q(10¹²) = 21 (Observed).** One new pair since 1.85·10⁹ (roots 676284 and 676289, at 4.57·10¹¹). P1 is consistent by its frozen rule, at the lower edge; the point estimate 23 missed. Q/ln X ≈ 0.76.
+- **Misses, reported plainly.**
+  - P4 part 2: the new hit has gap 4606 > 1500.
+  - P6a: N_even/ln X for τ ≡ 3 is 0.427, above the band 0.405–0.420. It overshoots 4/π² and is still rising, so the (4/π²) ln X heuristic is off at this scale.
+- **Passes.** P3, P6b and P6c. P7 is uninformative: 1 hit in 56 new events.
+- **P5 not scoreable.** Restarts reset the decade counters.
+- **Process fix.** `code/orbit/orb4.c` prints the decade counters at every STATE line and flushes the excursion file there. `orb3` lost about 1.1% of excursion lines at 6 container kills.
+- **Two-run check.** Two independent runs agree on all 8,580 overlapping excursions.
+- **Open.** P2 (Q(10¹³)) needs about 9 times this compute.
+- **Next falsification test.** Explain the P6a overshoot. Predict N_even/ln X for τ ≡ 3 on s in [7·10⁵, 2·10⁶] from a model with a lower-order term fixed on s ≤ 7·10⁵. Freeze it, then run with orb4.
