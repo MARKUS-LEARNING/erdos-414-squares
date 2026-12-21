@@ -11,3 +11,24 @@ Machine: 4-core Linux container. Compiler: gcc with -O2 (version printed by `gcc
 | scoring | `python3 code/feeders/score_b.py data/feeders/feeder_counts_1e5.txt <(zcat data/feeders/feeder_counts_1e5_1e6.txt.gz)` | | seconds | |
 | data/verification/chainver_spotcheck.txt | `./chainver < segK.txt` (segments sampled from data/orbit/orb3_states.txt, seed 414, plus the segment containing 2·478205²) | 241 segments | ~18 min on 3 cores | independent of orb3 (factorization vs sieve) |
 | data/feeders/feeder_offsets_5e5_5.4e5.txt | `PRINTD=1 ./feed3d 500000 540000 6720 3 2> out` | j ∈ [5·10⁵, 5.4·10⁵] | seconds | counts match feed3 |
+
+## Files added after 20 Dec 2026 (exact commands are in the cited document)
+
+| File | Made by | Provenance and cross-check |
+|---|---|---|
+| data/annular/annular_depths_2e5.log | `ann.c` run log for the 2·10⁵ file | runtime log of the row above |
+| data/annular/exitsets_k20000.txt | `code/annular/exitsets/exitset.c` (k ≤ 2·10⁴; columns k, a_k, \|E_k\|, J*) | theory/exit_sets_grow.md "Data"; reproduces Mian–Siddique exactly; `check_sympy.py` agrees on 548 levels |
+| data/annular/p25/omega_star_k900001_1000000.txt.gz | `./p25sieve 900001 1000000 dump` | predictions/RESULT_2026-12-21_p25.md; sympy on 2000 k: 0 mismatches |
+| data/feeders/pycheck_40.txt | `python3 code/feeders/pycheck.py 40` | the sympy cross-check row above |
+| data/orbit/excursions_1.1e9.txt | orb2/orb3 to 1.1·10⁹ | NOTES.md §1–§3 |
+| data/orbit/excursions_run_to_2e11.txt, excursions_run_to_4.6e11.txt | orb3 segments | NOTES.md; superseded by the merged file |
+| data/orbit/excursions_merged_to_1e12.txt | merge of two orb3 runs | predictions/RESULT_2026-12-21_orbit1e12.md (8,580 overlapping lines identical) |
+| data/orbit/orb3_states_4.86e11_to_1e12.txt | orb3 STATE checkpoints, part 7 onward | predictions/RESULT_2026-12-21_orbit1e12.md |
+| data/orbit/squares_orbit1_to_1e12.txt | orb3 SQUARE lines | same RESULT file; newest pair re-walked with sympy |
+| data/orbit/near_miss.csv, near_miss_to_1e12.csv | `python3 analysis/near_miss.py …` | same RESULT file, command listed there |
+| data/orbit/neven/* | `code/orbit/exsamp.c` and the orbit excursions | predictions/PREREG_2026-12-21_neven_slope.md (hashes of the sample files), RESULT_2026-12-21_p24.md |
+| data/regime3/p18_results.txt | `code/regime3/run.sh` | predictions/RESULT_2026-12-20_p18.md |
+| data/regime3/p19_100000000.txt, p19_400000000.txt | `r3moment` | predictions/RESULT_2026-12-20_p19.md |
+| data/regime3/p20_results.txt | `code/regime3/p20_analysis.py` | predictions/RESULT_2026-12-20_p20.md |
+| data/regime3/p22_results.txt | `python3 -I code/regime3/p22_content.py` | predictions/RESULT_2026-12-20_p22.md |
+| data/regime3/lay_checks.txt | `code/regime3/lay/*` | NOTES.md §(Lay/Landreau), parts (a)–(d) |

@@ -1,0 +1,5 @@
+lean/.lake/
+*.o
+*.olean
+__pycache__/
+/a.out

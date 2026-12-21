@@ -2,7 +2,13 @@
 
 Spiro's map is h(n) = n + τ(n), where τ(n) is the number of divisors of n. [Erdős Problem 414](https://www.erdosproblems.com/414) asks whether any two orbits eventually meet. A key open step, the "square-hitting" question, asks whether the orbit of 1 (OEIS A064491) lands on infinitely many perfect squares. τ(n) is odd only when n is a square, so the orbit's parity can change only at squares.
 
-This repository records computations, heuristics, conjectures, several Lean-verified lemmas, and one theorem candidate that is under audit. It does **not** solve Problem 414.
+This repository records computations, heuristics, conjectures, Lean-verified lemmas, and two theorem candidates. It does **not** solve Problem 414.
+
+**Where things stand (21 Dec 2026).** There are two main candidates. Both are Proved (informal), their finite counting cores are Formalized in Lean, and neither has had outside expert review:
+1. **Track A.** Li's collapse depth satisfies d(k) ≥ (log k)^{1−o(1)} for infinitely many k.
+2. **Track B.** Li's exit sets satisfy Σ_{k≤K}|E_k| ≥ K(log K)^{1−o(1)}. Li's Remark 8.25 left the linear bound O(K) open.
+
+Reading order: [`theory/README.md`](theory/README.md). Program guide: [`code/README.md`](code/README.md).
 
 Every claim carries one status label:
 - **Known**: in the literature. The source is cited.
@@ -42,8 +48,8 @@ Every claim carries one status label:
 | — its counting, root, divisor, averaging and kill lemmas (F1–F13, class-refined count, `rhoClass_mul_le`) | **Formalized** (`lean/E414/*.lean`, CI checks no `sorry` and axioms) |
 | — its analytic assembly (layer-cake sums, Mertens/Chebyshev/Stirling, Lemma P′, Lemma S, modulus size, the 2-adic root bound) | **Proved (informal) only**; expert checklist in `theory/D_proof_v2.md` §8 and `theory/D_endpoint_chain.md` |
 | **Theorem B2 (candidate):** for every m, infinitely many runs of m consecutive feederless squares exist; hence limsup d(k) = ∞. | **Proved (informal), under audit.** See `theory/B2_feederless_runs.md` and `theory/B2_quantitative.md` (merged via PR #1, 2026-12-20). It relied on Li Prop 8.4 (erratum-corrected Henriot) and Shiu 1980; superseded by the elementary near-log proof above. **Not expert-reviewed** |
-| **Li's exit sets grow:** \|E_k\| → ∞ for almost all k, so Σ_{k≤K}\|E_k\| ≠ O(K) (Li 2606.17926 Remark 8.25 left the linear bound open); quantitatively Σ\|E_k\| ≥ K(log K)^{log 2−o(1)}. | Core 2-adic lemmas **Formalized** (`lean/E414/ExitSets.lean`); theorems **Proved (informal)** (`theory/exit_sets_grow.md`). Qualitative version was outlined first in [trureturing#25602](https://github.com/the-omega-institute/trureturing/issues/25602) (2 Nov 2026). Not expert-reviewed |
-| **Exit sets at Li's K log K scale (candidate):** Σ_{k≤K}\|E_k\| ≥ K(log K)^{1−o(1)}, via an exponentially tilted large-deviation bound for the number of simple prime factors of k²−j. | Counting core **Formalized** (`lean/E414/SimpleDiv.lean`); theorem **Proved (informal)** (`theory/exit_sets_large_deviation.md`); tilted moments **Observed** to match the model (K=2·10⁶). We did not find it elsewhere. Not expert-reviewed |
+| **Li's exit sets grow:** \|E_k\| → ∞ for almost all k, so Σ_{k≤K}\|E_k\| ≠ O(K) (Li 2606.17926 Remark 8.25 left the linear bound open); quantitatively Σ\|E_k\| ≥ K(log K)^{log 2−o(1)} (exponent superseded by the next row). | Core 2-adic lemmas **Formalized** (`lean/E414/ExitSets.lean`); theorems **Proved (informal)** (`theory/exit_sets_grow.md`). Qualitative version was outlined first in [trureturing#25602](https://github.com/the-omega-institute/trureturing/issues/25602) (2 Nov 2026). Not expert-reviewed |
+| **Exit sets at Li's K log K scale (candidate):** Σ_{k≤K}\|E_k\| ≥ K(log K)^{1−o(1)}, via an exponentially tilted large-deviation bound for the number of simple prime factors of k²−j. | Counting core **Formalized** (`lean/E414/SimpleDiv.lean`); theorem **Proved (informal)** (`theory/exit_sets_large_deviation.md`); tilted moments **Observed** to match the model (K=2·10⁶). Pre-registered P25 (mechanism at k ~ 10⁶): V = 3, 4 passed, V = 5 failed in the predicted direction (independence overstates the variance of ω*; the proof uses only small primes and is unaffected). We did not find it elsewhere. Not expert-reviewed |
 | About 34% of squares have no feeder; runs of feederless squares look geometric (ratio about ⅓), longest run 11 for j ≤ 10⁶; feeder counts depend strongly on j mod 120. | Observed (pre-registered P8–P12 passed; two independent programs) |
 | 99.77% of feeder offsets are 5-smooth. | Observed (j ∈ [5·10⁵, 5.4·10⁵]) |
 | Collapse depth to k ≤ 2·10⁵: mean 16.98 on (10⁵, 2·10⁵]; max 141. | Observed (pre-registered P14–P17 passed) |
@@ -54,7 +60,9 @@ Full notes, tables and caveats: [NOTES.md](NOTES.md).
 
 ## Novelty
 
-We searched Li ([arXiv:2606.17926](https://arxiv.org/abs/2606.17926)), Mian–Siddique ([arXiv:2609.22298](https://arxiv.org/abs/2609.22298)), [Hyp6666/erdos-414-spiro](https://github.com/Hyp6666/erdos-414-spiro) (papers and Lean files), the erdosproblems.com page and forum, and general web search. None of them contains the √2 / 2s² excursion mechanism, the count of squares on the orbit of 1, Conjecture A, or the 2-adic and 3-adic statistics. That only means we did not find it. No expert has reviewed this work. Corrections are welcome.
+We searched Li ([arXiv:2606.17926](https://arxiv.org/abs/2606.17926)), Mian–Siddique ([arXiv:2609.22298](https://arxiv.org/abs/2609.22298)), [Hyp6666/erdos-414-spiro](https://github.com/Hyp6666/erdos-414-spiro) (papers and Lean files), the erdosproblems.com page and forum, and general web search. None of them contains the √2 / 2s² excursion mechanism, the count of squares on the orbit of 1, Conjecture A, or the 2-adic and 3-adic statistics. That only means we did not find it.
+
+For Tracks A and B we also read Li's §7–8 (Remarks 8.15, 8.25), Mian–Siddique's exit-set tables, Erdős–Hall 1980, Erdős–Sárközy–Pomerance 1985, Hildebrand–Tenenbaum, and searched GitHub issues. We found one overlap: the *qualitative* statement |E_k| → ∞ was outlined in [trureturing#25602](https://github.com/the-omega-institute/trureturing/issues/25602) (2 Nov 2026), and it is credited. We did not find the quantitative exponents (log 2, then 1 − o(1)) or the near-log depth bound elsewhere. No expert has reviewed this work. Corrections are welcome.
 
 ## Repository map
 
@@ -63,16 +71,17 @@ We searched Li ([arXiv:2606.17926](https://arxiv.org/abs/2606.17926)), Mian–Si
 | `README.md` | This overview and the status of every claim |
 | `NOTES.md` | The full research log, with tables, caveats and every correction |
 | `MANIFEST.md` | How each data file was produced: exact command, bound, runtime, cross-check |
-| `theory/` | Manuscripts. `B2_feederless_runs.md` (theorem candidate, audit v1) and `B2_quantitative.md` (runs of length (log X)^{1/3−ε}, candidate) |
+| `theory/` | Manuscripts. `theory/README.md` gives the reading order and lists which files are superseded |
 | `lean/` | Lean 4 project (`lake build`). See `lean/README.md` for the theorem list |
 | `predictions/` | **Frozen** pre-registrations plus `SHA256SUMS`. Never edited; they keep the file paths in use at freezing time (see `docs/PATHS.md`) |
 | `corrections/` | Dated correction notes. Each points to what it corrects |
 | `code/orbit/` | Orbit of 1: `orb3.c` (resumable sieve runner), `orb2.c`, `e414.c` (all-starts merge check), excursion tools, `verify.py`, `walk_check.py` |
 | `code/feeders/` | Feeder counts: `feed2.c`, `feed3.c` (two independent sieves), `pycheck.py` (sympy cross-check), scoring and residue scripts, `taumax_cert.py` (divisor-record certificate) |
-| `code/annular/` | `ann.c`: Li's frontier W_{k,s} and collapse depth d(k) |
+| `code/annular/` | `ann.c` (Li's frontier and collapse depth d(k)); `exitsets/` (exit sets, tilted-moment and P25 checks) |
+| `code/regime3/` | Moment tests (P18–P22) and divisor-inequality checks behind Track A |
 | `code/verification/` | `chainver.c`: re-walks orb3 checkpoints using factorization |
 | `analysis/` | Scoring and near-miss scripts for the orbit pre-registration |
-| `data/{orbit,feeders,annular,verification}/` | Outputs, one folder per track |
+| `data/{orbit,feeders,annular,regime3,verification}/` | Outputs, one folder per track. Every file is listed in `MANIFEST.md` |
 | `docs/` | `PATHS.md` (old to new paths), `archive/` (superseded bundles) |
 
 ## Reproduce and verify
@@ -84,4 +93,4 @@ We searched Li ([arXiv:2606.17926](https://arxiv.org/abs/2606.17926)), Mian–Si
 
 ## Credits
 
-Jordan ([MARKUS-LEARNING](https://github.com/MARKUS-LEARNING)) directed the project. Jordan derived the heuristic constant 12/(π²√2) and the 2-adic trap, 3-adic bias and v₂-contamination analyses, and corrected the target window and the Lean statement. Claude (Anthropic) wrote the computations, the novelty search and the Lean proof.
+Jordan ([MARKUS-LEARNING](https://github.com/MARKUS-LEARNING)) directed the project. Jordan derived the heuristic constant 12/(π²√2) and the 2-adic trap, 3-adic bias and v₂-contamination analyses, and corrected the target window and the Lean statement. Claude (Anthropic) wrote the computations, the novelty searches, the informal proofs and the Lean proofs.
