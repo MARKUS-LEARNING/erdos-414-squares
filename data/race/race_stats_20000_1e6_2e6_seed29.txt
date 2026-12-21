@@ -1,0 +1,80 @@
+pairs 20000 merged 20000 lost 0 mean_steps 21480.6
+steps<2^2: 1
+steps<2^3: 2
+steps<2^4: 1
+steps<2^5: 3
+steps<2^6: 7
+steps<2^7: 20
+steps<2^8: 22
+steps<2^9: 74
+steps<2^10: 187
+steps<2^11: 412
+steps<2^12: 968
+steps<2^13: 2259
+steps<2^14: 4590
+steps<2^15: 6956
+steps<2^16: 4498
+d=1 visits=4995002 hit=0.00000 generic=0.00000 ratio=0.000
+d=2 visits=54858 hit=0.00106 generic=0.06136 ratio=0.017
+d=3 visits=4713623 hit=0.00000 generic=0.00002 ratio=0.000
+d=4 visits=42066 hit=0.13976 generic=0.18135 ratio=0.771
+d=5 visits=3470088 hit=0.00000 generic=0.00000 ratio=0.000
+d=6 visits=50376 hit=0.02037 generic=0.03247 ratio=0.627
+d=7 visits=3497447 hit=0.00000 generic=0.00000 ratio=0.000
+d=8 visits=25081 hit=0.29644 generic=0.22114 ratio=1.341
+d=9 visits=2069706 hit=0.00028 generic=0.00004 ratio=6.781
+d=10 visits=38929 hit=0.00326 generic=0.00589 ratio=0.554
+d=11 visits=2021580 hit=0.00000 generic=0.00000 ratio=0.000
+d=12 visits=24259 hit=0.02230 generic=0.07980 ratio=0.279
+d=13 visits=1729086 hit=0.00000 generic=0.00000 ratio=0.000
+d=14 visits=38153 hit=0.00076 generic=0.00144 ratio=0.528
+d=15 visits=1731279 hit=0.00000 generic=0.00001 ratio=0.000
+d=16 visits=8622 hit=0.36418 generic=0.14808 ratio=2.459
+d=17 visits=865191 hit=0.00000 generic=0.00000 ratio=0.000
+d=18 visits=24038 hit=0.00141 generic=0.00632 ratio=0.224
+d=19 visits=836027 hit=0.00000 generic=0.00000 ratio=0.000
+d=20 visits=13519 hit=0.00895 generic=0.01324 ratio=0.676
+d=21 visits=814762 hit=0.00000 generic=0.00001 ratio=0.000
+d=22 visits=24538 hit=0.00012 generic=0.00011 ratio=1.140
+d=23 visits=843256 hit=0.00000 generic=0.00000 ratio=0.000
+d=24 visits=8621 hit=0.08305 generic=0.07495 ratio=1.108
+d=25 visits=558349 hit=0.00000 generic=0.00000 ratio=0.000
+d=26 visits=16755 hit=0.00000 generic=0.00003 ratio=0.000
+d=27 visits=539002 hit=0.00000 generic=0.00003 ratio=0.000
+d=28 visits=7499 hit=0.00040 generic=0.00300 ratio=0.133
+d=29 visits=588707 hit=0.00000 generic=0.00000 ratio=0.000
+d=30 visits=20687 hit=0.00048 generic=0.00184 ratio=0.263
+d=31 visits=499556 hit=0.00000 generic=0.00000 ratio=0.000
+d=32 visits=3773 hit=0.04797 generic=0.05958 ratio=0.805
+d=33 visits=253781 hit=0.00000 generic=0.00000 ratio=0.000
+d=34 visits=11333 hit=0.00000 generic=0.00000 ratio=0.000
+d=35 visits=222323 hit=0.00000 generic=0.00000 ratio=0.000
+d=36 visits=4254 hit=0.00212 generic=0.01181 ratio=0.179
+d=37 visits=230831 hit=0.00000 generic=0.00000 ratio=0.000
+d=38 visits=11939 hit=0.00000 generic=0.00000 ratio=0.000
+d=39 visits=210914 hit=0.00000 generic=0.00000 ratio=0.000
+d=40 visits=5521 hit=0.00181 generic=0.01075 ratio=0.168
+d=41 visits=186198 hit=0.00000 generic=0.00000 ratio=0.000
+d=42 visits=8875 hit=0.00011 generic=0.00043 ratio=0.260
+d=43 visits=202982 hit=0.00000 generic=0.00000 ratio=0.000
+d=44 visits=5006 hit=0.00000 generic=0.00019 ratio=0.000
+d=45 visits=209179 hit=0.00000 generic=0.00002 ratio=0.000
+d=46 visits=11972 hit=0.00000 generic=0.00000 ratio=0.000
+d=47 visits=198854 hit=0.00000 generic=0.00000 ratio=0.000
+d=48 visits=1854 hit=0.02643 generic=0.03507 ratio=0.754
+d=49 visits=99159 hit=0.00000 generic=0.00000 ratio=0.000
+d=50 visits=7319 hit=0.00000 generic=0.00011 ratio=0.000
+d=51 visits=99603 hit=0.00000 generic=0.00000 ratio=0.000
+d=52 visits=3075 hit=0.00000 generic=0.00005 ratio=0.000
+d=53 visits=92399 hit=0.00000 generic=0.00000 ratio=0.000
+d=54 visits=9544 hit=0.00010 generic=0.00064 ratio=0.165
+d=55 visits=101157 hit=0.00000 generic=0.00000 ratio=0.000
+d=56 visits=1944 hit=0.00000 generic=0.00217 ratio=0.000
+d=57 visits=95156 hit=0.00000 generic=0.00000 ratio=0.000
+d=58 visits=6979 hit=0.00000 generic=0.00000 ratio=0.000
+d=59 visits=87145 hit=0.00000 generic=0.00000 ratio=0.000
+d=60 visits=2532 hit=0.00079 generic=0.00296 ratio=0.266
+d=61 visits=101809 hit=0.00000 generic=0.00000 ratio=0.000
+d=62 visits=8209 hit=0.00000 generic=0.00000 ratio=0.000
+d=63 visits=96706 hit=0.00000 generic=0.00001 ratio=0.000
+d=64 visits=1578 hit=0.01521 generic=0.01436 ratio=1.059

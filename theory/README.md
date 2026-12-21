@@ -26,6 +26,7 @@ Superseded, kept as the record:
 ## Track B: Li's exit sets E_k
 
 **Start here:** `exit_sets_note.md`, then `active_deficits_loglog.md` (Theorem 4′ sharpens Theorem 4 to K log K·log log K). `exit_sets_note.md` is a self-contained note with Theorems 1, 3 and 4, the corrected T2, the Lean map and an expert checklist. The files below are the record it was assembled from.
+- `orbit_gap_dynamics.md`: Track C. The lower-runner race (Li §9) with Known and Formalized pieces, exploratory race statistics, and open targets.
 
 **Current claim (Proved (informal), candidate, not expert-reviewed).** Σ_{k≤K} |E_k| ≥ K(log K)^{1−o(1)}.
 
