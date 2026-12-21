@@ -546,3 +546,30 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - The repair: restricting to e ≤ K^{1/4} makes the endpoint sum ≤ K^{−1/2}(log K + 1) = o(1). Theorem 3 survives. The fix is in `corrections/2026-12-21_T2-endpoint.md`.
 - The incomplete-period lemma is now **Formalized** in `lean/E414/Window.lean` (`count_window_le`, `count_simple_all_window`).
 - Research otherwise remains paused. **Next falsification test** (when it resumes): measure the tilted distribution E[y^{ω*}] at several increasing K, following Jordan's suggestion, instead of threshold counts at one scale.
+
+## 34. Research resumed: R_T in Lean (2026-12-21)
+
+- Jordan: "Let's keep forging on." The pause is lifted.
+- `lean/E414/PeriodCount.lean` is **Formalized**:
+  - `count_simpleAll_eq`: the CRT product over any finite set of primes.
+  - `count_simpleAll_le`: R_T ≤ 2^{ω(e)}·e.
+- The finite counting behind Lemmas T1 and T2 is now fully machine-checked: the one-period count, the incomplete period and the product over primes. What is still informal in Theorem 3 is only analytic: the Rankin sums, the fourth moment of τ, and Siegel–Walfisz uniformity.
+- **P27 (pre-registered, scored).** Tilted moments E[y^{ω*_z}] versus the independence product M_j(y, z), for K = 10⁴–10⁷ and z = K^θ.
+  - S27 PASS, H3 PASS, H4 PASS. **H2 FAIL:** I predicted ≥ 5% dependence at z = K; it is 3–5%.
+  - Up to z = n^{1/4}, the ratio is 1 within 0.1%.
+  - So the P25 variance deficit comes from the large cofactor, not from small primes. At θ = 1 the ratio drifts down about 0.008 per decade (open).
+  - C and sympy agree on 300 k.
+
+## 35. True order of A(K) (2026-12-21)
+
+- **Theorem 4 (Proved (informal), candidate).** Σ_{k≤K} a_k ≪_δ K(log K)^{1+δ}. With Theorem 3, both Σ|E_k| and Σa_k equal K(log K)^{1+o(1)}.
+  - This beats Li's unconditional (log K)³ and his conditional (log K)².
+  - Method: the bound τ/j is used only for j ≤ (log K)^{2^{33}}, and a fourth moment (Markov) is used beyond that. Inputs: Li Lemma 8.6 and Prop 8.9 (both elementary), our §6.2 fourth moment, and Siegel–Walfisz for L_M(1, χ_j) ≪ j^ε.
+  - Write-up: `theory/active_deficits_upper.md`. We did not find it in Li, Mian–Siddique or trureturing#25602.
+- **Heuristic.** Σa_k ≈ 2K log K + (2γ − 2)K matches the data to 0.1–0.9% for K ≤ 2·10⁴, with a slow positive drift.
+- **Next falsification test.** Pre-register Σa_k at K = 10⁵ (and 2·10⁵ if feasible) from this heuristic, plus a separately stated square-deficit correction, then compute.
+- **P28 (pre-registered, scored).** Mean a_k on (9·10⁴, 10⁵] is 24.651.
+  - Both predictions FAIL: the parameter-free H0 = 24.077, and the fitted H1 = 24.338.
+  - The excess over 2 ln k + 2γ grows roughly linearly in ln k from 5·10³ to 10⁶ (0.18 rising to 0.99). The leading constant of Σa_k may be about 2.16, not 2 (open).
+  - C and sympy agree on 30 k.
+  - The order K(log K)^{1+o(1)} (Theorems 3 and 4) is unaffected.
