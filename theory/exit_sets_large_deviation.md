@@ -2,7 +2,7 @@
 
 **Status: Proved (informal), candidate.** Not expert-reviewed.
 - Builds on theory/exit_sets_grow.md (Lemmas A, B and C) and corrections/2026-12-21_exit-sets.md.
-- New Lean in `lean/E414/SimpleDiv.lean`: `count_periodic`, `count_simple_div`, `count_pair_le`.
+- New Lean in `lean/E414/SimpleDiv.lean`: `count_periodic`, `count_simple_div`, `count_pair_le`; `lean/E414/CRTEq.lean`: `count_pair_eq`.
 
 **Theorem 3.** As K → ∞, Σ_{k≤K} |E_k| ≥ K (log K)^{1−o(1)}, and therefore Σ_{k≤K} a_k ≥ K (log K)^{1−o(1)}.
 
@@ -25,7 +25,7 @@ To make this rigorous we need a lower bound for P(ω* ≥ 2μ). We get it from a
 - ω*(k) = #{p ∈ P_j : p ∥ k² − j}; μ_j = Σ_{p∈P_j} δ_p; M_j(y) = ∏_{p∈P_j} (1 + (y − 1)δ_p).
 - For T ⊆ P_j, put Π(T) = ∏_{p∈T} p² and δ_T = ∏_{p∈T} δ_p.
   - **`count_periodic`** gives #{k ≤ K : every p ∈ T has p ∥ k² − j} = Kδ_T + θΠ(T), with |θ| ≤ 1.
-  - The CRT product formula for the count of one period is the standard bijection. **`count_pair_le`** formalizes the "≤" direction, which is all the upper bounds use.
+  - The CRT product formula for the count of one period is the standard bijection. **`count_pair_eq`** (Formalized) proves it as an equality, by the CRT bijection.
 - Uniform size: (1 − ε)L ≤ μ_j ≤ (1 + ε)L for all j ≤ J₀ and K ≥ K₀(ε). This is the Siegel–Walfisz argument of exit_sets_grow.md (b), with the error from the correction file. Moduli 4j ≤ (log K)^{2} sit in the Siegel–Walfisz range for log y = (log K)^ε.
 - Since δ_p ≤ 2/p, Σ δ_p² = O(1). Hence log M_j(y) = (y − 1)μ_j + O(1) for 1 ≤ y ≤ 3.
 
@@ -77,7 +77,7 @@ P(ω* ≥ V₋) ≥ y^{−V₊}·E[y^{ω*}1{V₋≤ω*≤V₊}] ≥ (1/3)·y^{�
 ## Self-audit (where to look hardest)
 
 1. **T2 off G** is the most delicate step. It uses a polylog fourth moment of τ(k² − j) that is uniform in j ≤ (log K)^{3/2}. The bound we cite (D_proof_v2 §6.2) carries d^{o(1)} = j^{o(1)} ✓. Its exponent C is huge (about 2^{33}), but exp(−L³/8) beats any fixed power of log K.
-2. **The CRT product count** #{x mod Π(T) : all p ∈ T simple} = ∏ ρ(p)(p − 1). This is an equality by the CRT bijection; Lean has only "≤" (`count_pair_le`). The lower bound T1 needs "≥". Formalizing the bijection is a short next step. Until then this step is Proved (informal), and it is standard.
+2. **The CRT product count** #{x mod Π(T) : all p ∈ T simple} = ∏ ρ(p)(p − 1). **Closed:** `count_pair_eq` (lean/E414/CRTEq.lean) is Formalized. The induction from two moduli to |T| moduli is routine.
 3. **Siegel–Walfisz** has ineffective constants, so K₀(ε) is ineffective. The theorem is asymptotic, so this is fine.
 4. **Not claimed.** We do not claim Σ|E_k| ≍ K log K. The (log K)^{o(1)} loss comes from η, ε and the z = K^{1/L³} truncation. Li's upper bound is K(log K)³.
 
