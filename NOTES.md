@@ -525,3 +525,4 @@ On point 1, Jordan was right that the step was missing, but no prime number theo
 - **Observed.** E[y^{ω*}] matches M_j(y) to ≤ 7·10⁻⁴ for K = 2·10⁶, z = 60, j ∈ {2,3,5,7,11,13}, y ∈ {1.5,2,3} (`code/annular/exitsets/tilt_check.py`). This is a model check, not a test of the theorem.
 - **Open / audit hotspots.** (1) T2 bad set, which needs the polylog fourth moment of τ(k²−j). (2) The CRT product *equality* over one period, used as "≥" in T1, is only "≤" in Lean. (3) Siegel–Walfisz uniformity for j ≤ (log K)^{3/2}.
 - **Next.** Formalize the CRT bijection (closes hotspot 2). **Next falsification test:** pre-register, from the tilted model, the fraction of k ≤ 10⁶ with |E_k| ≥ 2^{V} for V = 3, 4, 5, then measure it.
+- **Update (same day).** Hotspot 2 is closed: `lean/E414/CRTEq.lean` `count_pair_eq` (CRT product equality) is **Formalized**. Hotspots 1 and 3 remain and need expert review.
