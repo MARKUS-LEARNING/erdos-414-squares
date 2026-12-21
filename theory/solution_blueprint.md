@@ -31,13 +31,13 @@ Split ℕ into three worlds:
 ## 2. What a complete proof must contain
 - **(C1) Merging inside a world.** Two orbits that stay in the same world must eventually meet, so a race with even gap must end. This needs exact equations τ(z) = d along the race. **Open.**
 - **(C2) Passing the gates.**
-  - **Proposition (elementary; ours, to formalize).** If #414 is true, then *every odd orbit hits a square* or *every even orbit hits a square*.
+  - **Proposition (elementary; ours, **Formalized**: `Worlds.lean`, `necessary_square_hitting`).** If #414 is true, then *every odd orbit hits a square* or *every even orbit hits a square*.
   - *Proof.* An odd orbit that never hits a square stays odd forever, and an even orbit that never hits a square stays even forever (Li 6.1). Such a pair can never meet. ∎
   - So any proof must contain an unconditional theorem of the form "every orbit in a whole class lands exactly on a square". **Open.** This is the core obstruction.
 - **(C3) Feeders must exist.** (C2) needs infinitely many squares that can be landed on, i.e. infinitely many n with n + τ(n) = □. Precisely: F(K) := #{(k, j) : τ(k² − j) = j, k ≤ K} → ∞. (Squares with a feeder below k² − 2k + 2 are impossible, since τ(n) ≤ 2√n.)
   - **Status: open, as far as we found.** We did not find a proof or a reference.
   - Every construction we tried reduces either to prime values of an irreducible quadratic (Bunyakovsky), such as s² − 2 or 7u² + 2u − 1, or to "exactly two prime factors" of quadratic values.
-  - Sieve theory gives only "at most two": Lemke Oliver, *Almost-primes represented by quadratic polynomials*, Acta Arith. 151 (2012), Thm 1 gives squarefree P₂ values infinitely often, and P₂ cannot tell τ = 2 from τ = 4. That is the **parity barrier**.
+  - Sieve theory gives only "at most two": Lemke Oliver, *Almost-primes represented by quadratic polynomials*, Acta Arith. (2012), Thm 1; PDF at lemkeoliver.github.io/papers/04-Quadratic.pdf gives squarefree P₂ values infinitely often, and P₂ cannot tell τ = 2 from τ = 4. That is the **parity barrier**.
   - Heuristically, F(K) ≍ K. For example, the 74 odd squares in [10¹⁰, 10¹⁰ + 3·10⁷] have exactly 74 even-offset feeders between them, a mean of 1.00. This was an exploratory run of `p31.c`.
 
 ### Answer to "does the square gate really need primes of X² − 2?"
@@ -61,7 +61,7 @@ No. Li's j = 2 is only the simplest offset. Averaging over all offsets j removes
 | # | statement | status | role |
 |---|---|---|---|
 | L0 | race equivalence, gap parity | **Formalized** (Race.lean) | foundation |
-| L1 | world structure: H = 2·O, gate shapes, the necessary condition (C2) | Known/ours; Lean partly done | foundation |
+| L1 | world structure: H = 2·O, gate shapes, the necessary condition (C2) | Known/ours; **Formalized**: H = 2·O, H→Z at 2s², Z→H criterion (`highway_return_*`), necessary condition (C2) | foundation |
 | L2 | F(K) → ∞ (infinitely many n with n + τ(n) = □) | **open**, parity-adjacent | the smallest *necessary* arithmetic statement; publishable on its own |
 | L3 | a positive lower log-density of odd n whose orbit hits a square | open | first averaged gate theorem |
 | L4 | almost all n, in log density, merge with the orbit of 1 | open | the "Tao-style" intermediate |

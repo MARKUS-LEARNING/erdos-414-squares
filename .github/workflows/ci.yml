@@ -62,6 +62,7 @@ jobs:
           #print axioms Erdos414.count_simpleAll_le
           #print axioms Erdos414.race_terminates_iff
           #print axioms Erdos414.race_gap_parity
+          #print axioms Erdos414.necessary_square_hitting
           #print axioms Erdos414.rhoClass_mul_le
           #print axioms Erdos414.rhoClass_le_rho
           EOF
