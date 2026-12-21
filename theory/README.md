@@ -32,6 +32,8 @@ Superseded, kept as the record:
 3. `exit_sets_large_deviation.md`: Theorem 3, exponent 1 − o(1). It supersedes Theorem 2's exponent.
 4. `../corrections/2026-12-21_T2-endpoint.md`: the Lemma T2 off-G endpoint is 2^{ω(e)}e/K, not 2^{ω(e)}/K (found by Jordan). Corrected, and the theorem survives.
 
+5. `active_deficits_upper.md`: Theorem 4, Σa_k ≪_δ K(log K)^{1+δ}. Together with Theorem 3, Σ|E_k| = K(log K)^{1+o(1)}.
+
 ## Orbit of 1 (squares)
 
 There is no theory file. Conjecture A and its heuristic are in `../NOTES.md` §1–§12 and in the pre-registrations under `../predictions/`.

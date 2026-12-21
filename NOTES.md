@@ -559,3 +559,12 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
   - Up to z = n^{1/4}, the ratio is 1 within 0.1%.
   - So the P25 variance deficit comes from the large cofactor, not from small primes. At θ = 1 the ratio drifts down about 0.008 per decade (open).
   - C and sympy agree on 300 k.
+
+## 35. True order of A(K) (2026-12-21)
+
+- **Theorem 4 (Proved (informal), candidate).** Σ_{k≤K} a_k ≪_δ K(log K)^{1+δ}. With Theorem 3, both Σ|E_k| and Σa_k equal K(log K)^{1+o(1)}.
+  - This beats Li's unconditional (log K)³ and his conditional (log K)².
+  - Method: the bound τ/j is used only for j ≤ (log K)^{2^{33}}, and a fourth moment (Markov) is used beyond that. Inputs: Li Lemma 8.6 and Prop 8.9 (both elementary), our §6.2 fourth moment, and Siegel–Walfisz for L_M(1, χ_j) ≪ j^ε.
+  - Write-up: `theory/active_deficits_upper.md`. We did not find it in Li, Mian–Siddique or trureturing#25602.
+- **Heuristic.** Σa_k ≈ 2K log K + (2γ − 2)K matches the data to 0.1–0.9% for K ≤ 2·10⁴, with a slow positive drift.
+- **Next falsification test.** Pre-register Σa_k at K = 10⁵ (and 2·10⁵ if feasible) from this heuristic, plus a separately stated square-deficit correction, then compute.
