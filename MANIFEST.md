@@ -32,3 +32,4 @@ Machine: 4-core Linux container. Compiler: gcc with -O2 (version printed by `gcc
 | data/regime3/p20_results.txt | `code/regime3/p20_analysis.py` | predictions/RESULT_2026-12-20_p20.md |
 | data/regime3/p22_results.txt | `python3 -I code/regime3/p22_content.py` | predictions/RESULT_2026-12-20_p22.md |
 | data/regime3/lay_checks.txt | `code/regime3/lay/*` | NOTES.md §(Lay/Landreau), parts (a)–(d) |
+| data/annular/p34/* | `python3 code/annular/exitsets/p34/p34_model_fast.py` (model); `gcc -O3 p34sieve.c -o p34sieve && ./p34sieve 10000000 200000` (run 1, 2.1 s); `./p34sieve 10000000 300` vs `python3 p34check.py 10000000 300 300` (run 2, exact match) | predictions/RESULT_2026-12-22_p34.md |

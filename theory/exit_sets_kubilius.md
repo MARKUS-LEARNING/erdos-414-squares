@@ -1,0 +1,76 @@
+# Lower bounds at the K log K scale with explicit log log losses (2026-12-22)
+
+**Status: Proved (informal), candidate.** Not expert-reviewed. Sharpens Theorem 3 of `exit_sets_note.md` (frozen) and adds a lower bound for Σa_k. Written in the thread "Review all work, pursue a breakthrough".
+
+| | Statement | Before | Now |
+|---|---|---|---|
+| Thm 3′ | Σ_{k≤K} \|E_k\| ≫ K log K / (log log K)^{3/2} | K(log K)^{1−o(1)} (Thm 3) | explicit loss (log log K)^{3/2} |
+| Thm 5 | Σ_{k≤K} a_k ≫ K log K / log log K | K(log K)^{1−o(1)} (via \|E_k\| ≤ a_k) | explicit loss log log K |
+| Cor | K log K / log log K ≪ Σa_k ≪ K log K · log log K | | with Thm 4′ (`active_deficits_loglog.md`) |
+
+So the true order of Li's active-deficit moment A(K) = Σa_k is now pinned to within a factor (log log K)² (both bounds Proved (informal), candidate). Li (2606.17926) proved K ≪ A(K) ≪ K(log K)³.
+
+## Idea in one paragraph
+Theorem 3 lost (log K)^{o(1)} because it only knew the distribution of ω* (simple primes of k² − j) at the exponential scale: tilted moments at *real* y. Here we compare with the independent (Kubilius) model at *complex* w on the circle |w| = 2. Cauchy's formula then gives the probability of each single value of ω*, with an error 2^{−V}(log K)^{−10}. The model is a sum of independent Bernoulli variables, where a local limit theorem is elementary. The price is a smaller prime range, z = K^{1/(C log log K)}, so the model mean is log log z = log log K − log log log K − O(1), which costs one factor log log K.
+
+## Notation
+- L = log log K, C₁ a large absolute constant (below), z = K^{1/(C₁L)}.
+- For j ≥ 1: P_j = odd primes p ≤ z with p ∤ j; δ_p = (1 + (j/p))(p − 1)/p² (Legendre symbol).
+- X_j(k) = ω*_j(k) = #{p ∈ P_j : p ∥ k² − j}, with k uniform on [1, K].
+- S_j = Σ_{p∈P_j} B_p, the B_p independent Bernoulli(δ_p). M_j(w) = E w^{S_j} = ∏_{p∈P_j}(1 + (w − 1)δ_p).
+- Lemma F (`exit_sets_note.md` §4): E_k τ(k² − j)⁴ ≪ (log K)^{C_F} j^{o(1)}, C_F = 2^{33}. We take C₁ = 4C_F + 100.
+
+## Lemma L (comparison with the model, complex tilt)
+Uniformly for 1 ≤ j ≤ (log K)² and complex |w| = 2: |E_k w^{X_j} − M_j(w)| ≪ (log K)^{−10}. Consequently, for every V ≥ 0,
+
+  |P(X_j = V) − P(S_j = V)| ≪ 2^{−V}(log K)^{−10},  |P(X_j ≥ V) − P(S_j ≥ V)| ≪ 2^{1−V}(log K)^{−10}.
+
+*Proof.* Let S(k) be the set of p ∈ P_j with p ∥ k² − j, s(k) = ∏_{p∈S(k)} p, and G = {s(k) ≤ K^{1/4}}. For T ⊆ P_j write e = ∏T. Then w^{X} = Σ_{T⊆S(k)} (w − 1)^{|T|}, and |w − 1| ≤ 3.
+1. *On G* every T ⊆ S(k) has e ≤ K^{1/4}. So E[w^X 1_G] = Σ_{e≤K^{1/4}} (w−1)^{|T|}P(T ⊆ S) − Σ_{e≤K^{1/4}}(w−1)^{|T|}P(T ⊆ S, not G).
+2. *First sum.* By (2.1) of `exit_sets_note.md` (Formalized: PeriodCount, Window), P(T ⊆ S) = δ_T + θ·2^{|T|}e/K. The error totals ≤ K^{−3/4}Σ_{e≤K^{1/4}}6^{ω(e)} ≤ K^{−1/2+o(1)}. The missing terms of M_j(w) satisfy, by Rankin with σ = 1/log z,
+   |Σ_{e>K^{1/4}}(w−1)^{|T|}δ_T| ≤ K^{−σ/4}∏_{p≤z}(1 + 3δ_p p^σ) ≪ (log K)^{−C₁/4}(log z)^{6e}.
+3. *Second sum and the off-G part.* Both are at most E[Σ_{T⊆S(k)}3^{|T|}1_{not G}] = E[4^X 1_{not G}] ≤ (E 16^X)^{1/2}P(not G)^{1/2}. Since τ(k² − j) ≥ 2^X, 16^X ≤ τ⁴, so E 16^X ≪ (log K)^{C_F + 1} by Lemma F.
+4. *P(not G).* Off G, s(k) has a divisor e ∈ (K^{1/4}/z, K^{1/4}] all of whose primes are simple (greedy, primes ≤ z). By (2.1) and Rankin (σ = 1/log z),
+   P(not G) ≤ (K^{1/4}/z)^{−σ}∏(1 + δ_p p^σ) + K^{−1}Σ_{e≤K^{1/4}}2^{ω(e)}e ≪ (log K)^{−C₁/4}(log z)^{2e} + K^{−1/2}log K.
+5. With C₁ = 4C_F + 100, steps 2–4 total ≪ (log K)^{−10}. Cauchy's formula on |w| = 2 gives the pointwise statement; summing the geometric series gives the tail statement. ∎
+
+*Remark (prior art for the method).* Comparing (ν_p(h(n)))_{p≤y} with independent variables is the Kubilius model. Gorodetsky, *A Kubilius model for sieve-theoretic sequences* (arXiv 2608.14190, Thm 2.3, Cor 2.5), bounds the total-variation distance for polynomial values h(n), with constants depending on h through κ and B; for h = n² − j one can take κ = 2 uniformly. That would also give Lemma L (in total variation, which suffices below) and allow z = K^{c log L/L}, improving both theorems by a factor log log log K. We have not checked his constants line by line, so the proof above uses only our own lemmas.
+
+## Lemma M (the model; elementary)
+Let Q_j be the 2-tilt of S_j: Q_j(m) = 2^m P(S_j = m)/M_j(2). It is again a sum of independent Bernoulli(q_p), q_p = 2δ_p/(1 + δ_p), with mean m_j and variance σ_j² = Σq_p(1 − q_p). Then
+1. P(S_j ≥ V) = M_j(2)·E_{Q_j}[2^{−S}1{S≥V}] ≥ M_j(2)2^{−V}Q_j(V).
+2. If σ_j ≥ σ₀ (an absolute constant), then Q_j(m) ≥ c/σ_j for every integer m with |m − m_j| ≤ 2σ_j.
+
+*Proof of 2.* A sum of independent Bernoulli variables has a log-concave, hence unimodal, mass function, and its mode is within 1 of its mean (Darroch 1964). Berry–Esseen (third moment ≤ σ_j²) gives Q_j([m_j + 2σ_j, m_j + 3σ_j]) ≥ 0.01 once σ_j ≥ σ₀, so some point there has mass ≥ 0.01/(σ_j + 1). By unimodality every point between the mode and that point has at least that mass; the same on the left. ∎
+
+## Lemma Λ (good shifts are a positive proportion; uses Siegel–Walfisz)
+There are absolute A₀, c₀ > 0 such that for N ≥ N₀ and log z ≥ (8N)^{1/3}, at least c₀N integers j ∈ [N, 2N) are *good*: j is not a square, Σ_{p|j}1/p ≤ A₀, and |Σ_{p≤z, p odd}(j/p)/p| ≤ A₀.
+
+*Proof.*
+1. For odd n, j ↦ (j/n) is a character mod n, non-principal unless n is a square; for fixed non-square j, n ↦ (j/n)1[n odd] is a non-principal character mod 4j. Put L̃_j = Σ_{n odd}(j/n)/n.
+2. *Moments.* Truncate at X = N^{0.9} (Pólya–Vinogradov in n: tail ≪ √j log j/X). Average over j ∈ [N, 2N): square n = m² give Σ_{m odd}φ(m)/m³·(1 + o(1)) =: c₁ ≥ 1; non-square n give ≪ Σ_{n≤X}√n log n/(nN) = o(1) (Pólya–Vinogradov in j). So avg L̃_j = c₁ + o(1). The same with n₁n₂ gives avg L̃_j² ≤ C₂ (square products: Σ_m τ(m²)/m² < ∞; the rest ≪ X log X/N = o(1)).
+3. Paley–Zygmund: ≥ N/(4C₂) of the j have L̃_j ≥ c₁/2 ≥ 1/2. Chebyshev: ≤ C₂N/A² have L̃_j > A. Markov: avg Σ_{p|j}1/p = O(1). Squares: O(√N). Choosing A₀ large leaves ≥ N/(8C₂) good-candidate j.
+4. For non-square j, log L̃_j = Σ_{p odd}(j/p)/p + O(1) (Euler product at s = 1; Known), and |Σ_{p>z}(j/p)/p| = O(1) by Siegel–Walfisz, since the conductor is ≤ 4j ≤ 8N ≤ (log z)^3, inside the Siegel–Walfisz range. Hence |Σ_{p≤z}(j/p)/p| ≤ log(2A) + O(1). ∎
+
+**Good j are typical.** For good j, Mertens gives log M_j(2) = Σ_{p∈P_j}log(1 + δ_p) = log log z + O(A₀), m_j = 2 log log z + O(A₀), σ_j² = 2 log log z + O(A₀).
+
+## Theorem 5 (Proved (informal), candidate): Σ_{k≤K} a_k ≫ K log K / log log K
+*Proof.*
+1. Put ℓ = log log z, σ* = √ℓ, I = {V : |V − 2ℓ| ≤ σ*}, B_V = [2^{V−1}, 2^V). Every j ∈ B_V with V ∈ I has j ≤ (log z)^{1.39}2^{σ*} ≤ (log K)².
+2. For k > (log K)²: if j ∈ B_V and X_j(k) ≥ V, then τ(k² − j) ≥ 2^{X_j} ≥ 2^V > j and j ≤ 2k − 2, so j is active. Hence a_k ≥ Σ_{V∈I}#{j ∈ B_V : X_j(k) ≥ V}.
+3. Take expectations and apply Lemma L: E a_k ≥ Σ_{V∈I}Σ_{j∈B_V}P(S_j ≥ V) − O(|I|(log K)^{−10}).
+4. For good j ∈ B_V (Lemma Λ with N = 2^{V−1} ≤ (log K)²; log z = log K/(C₁L) ≥ (8N)^{1/3}): |V − m_j| ≤ σ* + O(A₀) ≤ 2σ_j, so by Lemma M, P(S_j ≥ V) ≥ c M_j(2)2^{−V}/σ_j ≫ log z·2^{−V}/√ℓ.
+5. Summing over the ≥ c₀2^{V−1} good j ∈ B_V gives ≫ log z/√ℓ for each V ∈ I; summing over the |I| ≍ √ℓ values of V gives E a_k ≫ log z = log K/(C₁L). ∎
+
+## Theorem 3′ (Proved (informal), candidate): Σ_{k≤K}|E_k| ≫ K log K / (log log K)^{3/2}
+*Proof.* Take the single block V = ⌊2ℓ⌋ and S = {j < 2^V : X_j(k) ≥ V}. Lemmas A and B (Formalized, `ExitSets.lean`) give |E_k| ≥ |S| for k > 2^V. Steps 3–4 above give E|S| ≥ Σ_{j∈B_V, good}P(S_j ≥ V) − O((log K)^{−10}) ≫ log z/√ℓ ≍ log K/L^{3/2}. ∎
+
+## Self-audit (where to look hardest)
+1. **Lemma L, step 3.** The bound |Σ_{T⊆S(k), e≤K^{1/4}}(w−1)^{|T|}1_{not G}| ≤ 4^{X} uses only |w − 1| ≤ 3 and Σ_{T⊆S}3^{|T|} = 4^{|S|}. Lemma F is needed uniformly in j ≤ (log K)², which `exit_sets_note.md` §4 provides (j^{o(1)}).
+2. **Lemma Λ, step 4.** Uses Siegel–Walfisz, so the implied constants are ineffective, as in Theorems 3 and 4′. (A Siegel zero would affect only j with one fixed squarefree kernel, O(√N) of them, so an effective version via Page's theorem looks possible; not checked.)
+3. **Lemma M.** Darroch's mode theorem and Berry–Esseen are Known; uniformity in j holds because the constants are absolute.
+4. **The Lemma-B ceiling.** Lemma B counts distinct overshoots inside one 2-adic block, and one block carries only a 1/√ℓ share of the tilted mass. So this mechanism cannot give more than K log K/√(log log K) for Σ|E_k|. Reaching K log K needs control of overshoot collisions across blocks. Data: Σ|E_k|/Σa_k = 0.81, 0.82, 0.83, 0.83 at K = 10³, 5·10³, 10⁴, 2·10⁴ (`data/annular/exitsets_k20000.txt`), which suggests Σ|E_k| ≍ K log K is true (Conjectured).
+5. **Not claimed.** Σa_k ≍ K log K is not claimed: the gap is (log log K)². The lower loss is the prime range z; the upper loss is the harmonic sum in Theorem 4′.
+
+## Novelty
+We did not find Theorems 5 or 3′ in Li 2606.17926, Mian–Siddique 2609.22298, trureturing#25602, or by web search. The comparison method is classical (Kubilius; Tenenbaum; for polynomial values Gorodetsky 2608.14190, found in this session and credited above). Only "we did not find it".

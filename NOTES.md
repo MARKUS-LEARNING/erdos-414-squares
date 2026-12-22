@@ -663,3 +663,13 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Checks.** A sympy re-walk of blocks 0 and 1 matches exactly.
 - **Open.** Either the residue model has not converged as more small primes are added, or there is a genuine correlation between consecutive orbit points.
 - **Next.** A model on a larger modulus, chosen by a fixed rule, tested at 10¹³.
+
+## 44. Independent review; Theorems 5 and 3′; P34 (2026-12-22)
+
+- **Review** (`docs/REVIEW_2026-12-22.md`): Track B proofs re-read line by line, no errors found; Track A not re-audited. No breakthrough; the public bar is not met.
+- **New (Proved (informal), candidate):** `theory/exit_sets_kubilius.md`. Comparing ω* with the independent model on the circle |w| = 2 (Lemma L) gives single-value probabilities. Hence Σa_k ≫ K log K/log log K (Thm 5) and Σ|E_k| ≫ K log K/(log log K)^{3/2} (Thm 3′). With Thm 4′ the order of Σa_k is fixed up to (log log K)².
+- **Prior art:** Gorodetsky arXiv 2608.14190 (Kubilius model for polynomial values). Credited.
+- **P34** (prereg ead3f49): model vs data at k ∈ (10⁷, 10⁷+2·10⁵]: P34a/b/c PASS (B within 0.2%), P34d FAIL (sign). C sieve and trial division agree exactly.
+- **Observed:** Σ|E_k|/Σa_k = 0.81 → 0.83 (K = 10³ → 2·10⁴).
+- **Open:** Σ|E_k| ≍ K log K (needs collisions across 2-adic blocks); remove the log log losses; effective constants.
+- **Next falsification test:** freeze Σ|E_k|/Σa_k at K = 10⁵, then compute.
