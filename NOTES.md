@@ -663,3 +663,31 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Checks.** A sympy re-walk of blocks 0 and 1 matches exactly.
 - **Open.** Either the residue model has not converged as more small primes are added, or there is a genuine correlation between consecutive orbit points.
 - **Next.** A model on a larger modulus, chosen by a fixed rule, tested at 10¹³.
+
+## 44. Independent review; Theorems 5 and 3′; P34 (2026-12-22)
+
+- **Review** (`docs/REVIEW_2026-12-22.md`): Track B proofs re-read line by line, no errors found; Track A not re-audited. No breakthrough; the public bar is not met.
+- **New (Proved (informal), candidate):** `theory/exit_sets_kubilius.md`. Comparing ω* with the independent model on the circle |w| = 2 (Lemma L) gives single-value probabilities. Hence Σa_k ≫ K log K/log log K (Thm 5) and Σ|E_k| ≫ K log K/(log log K)^{3/2} (Thm 3′). With Thm 4′ the order of Σa_k is fixed up to (log log K)².
+- **Prior art:** Gorodetsky arXiv 2608.14190 (Kubilius model for polynomial values). Credited.
+- **P34** (prereg ead3f49): model vs data at k ∈ (10⁷, 10⁷+2·10⁵]: P34a/b/c PASS (B within 0.2%), P34d FAIL (sign). C sieve and trial division agree exactly.
+- **Observed:** Σ|E_k|/Σa_k = 0.81 → 0.83 (K = 10³ → 2·10⁴).
+- **Open:** Σ|E_k| ≍ K log K (needs collisions across 2-adic blocks); remove the log log losses; effective constants.
+- **Next falsification test:** freeze Σ|E_k|/Σa_k at K = 10⁵, then compute.
+
+## 45. Self-audit of Theorems 5/3′; PR 29; P35 (2026-12-25)
+
+- Jordan resumed ("Continue"). Second attempt to break Theorems 5 and 3′: no gap; two small repairs (constant C₁, positivity for Paley–Zygmund), recorded in the file's self-audit section. Literature re-checked: Li proves only linear lower bounds.
+- PR 29 opened (review, Theorems 5/3′, P34, NOTES §44).
+- **P35** (prereg dbaa333): |E_k|/a_k on (9·10⁴, 9.2·10⁴] = 0.8358. P35a/b PASS. Sympy 5/5.
+- **Observed (exploratory):** ratio 0.839, 0.849, 0.852 at k ≈ 3·10⁵, 10⁶, 10⁷. **Conjecture E:** Σ|E_k| ≍ Σa_k.
+- **Open:** prove Conjecture E (control overshoot collisions across 2-adic blocks); remove the log log losses.
+- **Next falsification test:** freeze the ratio trend (≈ +0.0024 per doubling) and test at k ≈ 10⁸ with a certified τ record bound.
+
+## 46. Theorem 3″ and where Conjecture E stops (2026-12-25)
+
+- **Disproof attempt on Conjecture E:** none found. Ratio |E_k|/a_k rises 0.82 → 0.85 (k to 10⁷); a heuristic collision count (equal-overshoot probability ~ 1/j′) stays a bounded fraction of a_k.
+- **Theorem 3″ (Proved (informal), candidate):** Σ|E_k| ≫ K log K/log log K, by using all 2-adic blocks in the band I and bounding cross-block collisions (Lemma C: they force j′ = j mod 2^{V′}; Lemma L2: joint moment). Now K log K/log log K ≪ Σ|E_k| ≤ Σa_k ≪ K log K log log K. Addendum in `theory/exit_sets_kubilius.md`.
+- **Lemma C numerically:** 25 equal-overshoot pairs among 493 certified j (150 k near 1.5·10⁴), all obey it (exploratory).
+- **Stuck point:** Conjecture E needs control of active j not certified by small simple primes (about 84% of them at k ~ 1.5·10⁴); the large primes of k² − j enter only through crude moments.
+- **Next falsification test:** freeze the certified share |S|/a_k under the model at fixed z (e.g. z = 1000) and test at k ~ 10⁷.
+- **Second pass on Theorem 3″ (same day):** no gap. Lemma C checked by an independent C program on 2,445 equal-overshoot pairs up to k ≈ 10⁷ (0 violations). The joint moment needs only the fourth moment (AM–GM), so C₁′ = 2^{70} was unnecessary.

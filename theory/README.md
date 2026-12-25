@@ -36,6 +36,8 @@ Superseded, kept as the record:
 3. `exit_sets_large_deviation.md`: Theorem 3, exponent 1 − o(1). It supersedes Theorem 2's exponent.
 4. `../corrections/2026-12-21_T2-endpoint.md`: the Lemma T2 off-G endpoint is 2^{ω(e)}e/K, not 2^{ω(e)}/K (found by Jordan). Corrected, and the theorem survives.
 
+6. `exit_sets_kubilius.md` (2026-12-22): Theorem 5, Σa_k ≫ K log K/log log K, and Theorem 3′, Σ|E_k| ≫ K log K/(log log K)^{3/2}. Sharpens Theorem 3's o(1).
+
 5. `active_deficits_upper.md` (its closing "Numerics" heuristic, Σa_k ≈ 2K log K, was then refuted at K ~ 10⁵ by pre-registered P28: see `../predictions/RESULT_2026-12-21_p28.md`): Theorem 4, Σa_k ≪_δ K(log K)^{1+δ}. Together with Theorem 3, Σ|E_k| = K(log K)^{1+o(1)}.
 
 ## Orbit of 1 (squares)
