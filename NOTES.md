@@ -673,3 +673,12 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Observed:** Σ|E_k|/Σa_k = 0.81 → 0.83 (K = 10³ → 2·10⁴).
 - **Open:** Σ|E_k| ≍ K log K (needs collisions across 2-adic blocks); remove the log log losses; effective constants.
 - **Next falsification test:** freeze Σ|E_k|/Σa_k at K = 10⁵, then compute.
+
+## 45. Self-audit of Theorems 5/3′; PR 29; P35 (2026-12-25)
+
+- Jordan resumed ("Continue"). Second attempt to break Theorems 5 and 3′: no gap; two small repairs (constant C₁, positivity for Paley–Zygmund), recorded in the file's self-audit section. Literature re-checked: Li proves only linear lower bounds.
+- PR 29 opened (review, Theorems 5/3′, P34, NOTES §44).
+- **P35** (prereg dbaa333): |E_k|/a_k on (9·10⁴, 9.2·10⁴] = 0.8358. P35a/b PASS. Sympy 5/5.
+- **Observed (exploratory):** ratio 0.839, 0.849, 0.852 at k ≈ 3·10⁵, 10⁶, 10⁷. **Conjecture E:** Σ|E_k| ≍ Σa_k.
+- **Open:** prove Conjecture E (control overshoot collisions across 2-adic blocks); remove the log log losses.
+- **Next falsification test:** freeze the ratio trend (≈ +0.0024 per doubling) and test at k ≈ 10⁸ with a certified τ record bound.
