@@ -18,7 +18,7 @@ Theorem 3 lost (log K)^{o(1)} because it only knew the distribution of ω* (simp
 - For j ≥ 1: P_j = odd primes p ≤ z with p ∤ j; δ_p = (1 + (j/p))(p − 1)/p² (Legendre symbol).
 - X_j(k) = ω*_j(k) = #{p ∈ P_j : p ∥ k² − j}, with k uniform on [1, K].
 - S_j = Σ_{p∈P_j} B_p, the B_p independent Bernoulli(δ_p). M_j(w) = E w^{S_j} = ∏_{p∈P_j}(1 + (w − 1)δ_p).
-- Lemma F (`exit_sets_note.md` §4): E_k τ(k² − j)⁴ ≪ (log K)^{C_F} j^{o(1)}, C_F = 2^{33}. We take C₁ = 4C_F + 100.
+- Lemma F (`exit_sets_note.md` §4): E_k τ(k² − j)⁴ ≪ (log K)^{C_F} j^{o(1)}, C_F = 2^{33}. We take C₁ = 4C_F + 200.
 
 ## Lemma L (comparison with the model, complex tilt)
 Uniformly for 1 ≤ j ≤ (log K)² and complex |w| = 2: |E_k w^{X_j} − M_j(w)| ≪ (log K)^{−10}. Consequently, for every V ≥ 0,
@@ -32,7 +32,7 @@ Uniformly for 1 ≤ j ≤ (log K)² and complex |w| = 2: |E_k w^{X_j} − M_j(w)
 3. *Second sum and the off-G part.* Both are at most E[Σ_{T⊆S(k)}3^{|T|}1_{not G}] = E[4^X 1_{not G}] ≤ (E 16^X)^{1/2}P(not G)^{1/2}. Since τ(k² − j) ≥ 2^X, 16^X ≤ τ⁴, so E 16^X ≪ (log K)^{C_F + 1} by Lemma F.
 4. *P(not G).* Off G, s(k) has a divisor e ∈ (K^{1/4}/z, K^{1/4}] all of whose primes are simple (greedy, primes ≤ z). By (2.1) and Rankin (σ = 1/log z),
    P(not G) ≤ (K^{1/4}/z)^{−σ}∏(1 + δ_p p^σ) + K^{−1}Σ_{e≤K^{1/4}}2^{ω(e)}e ≪ (log K)^{−C₁/4}(log z)^{2e} + K^{−1/2}log K.
-5. With C₁ = 4C_F + 100, steps 2–4 total ≪ (log K)^{−10}. Cauchy's formula on |w| = 2 gives the pointwise statement; summing the geometric series gives the tail statement. ∎
+5. With C₁ = 4C_F + 200, steps 2–4 total ≪ (log K)^{−10} (step 3: exponent (C_F+1)/2 − C₁/8 + e < −10). Cauchy's formula on |w| = 2 gives the pointwise statement; summing the geometric series gives the tail statement. ∎
 
 *Remark (prior art for the method).* Comparing (ν_p(h(n)))_{p≤y} with independent variables is the Kubilius model. Gorodetsky, *A Kubilius model for sieve-theoretic sequences* (arXiv 2608.14190, Thm 2.3, Cor 2.5), bounds the total-variation distance for polynomial values h(n), with constants depending on h through κ and B; for h = n² − j one can take κ = 2 uniformly. That would also give Lemma L (in total variation, which suffices below) and allow z = K^{c log L/L}, improving both theorems by a factor log log log K. We have not checked his constants line by line, so the proof above uses only our own lemmas.
 
@@ -47,9 +47,9 @@ Let Q_j be the 2-tilt of S_j: Q_j(m) = 2^m P(S_j = m)/M_j(2). It is again a sum 
 There are absolute A₀, c₀ > 0 such that for N ≥ N₀ and log z ≥ (8N)^{1/3}, at least c₀N integers j ∈ [N, 2N) are *good*: j is not a square, Σ_{p|j}1/p ≤ A₀, and |Σ_{p≤z, p odd}(j/p)/p| ≤ A₀.
 
 *Proof.*
-1. For odd n, j ↦ (j/n) is a character mod n, non-principal unless n is a square; for fixed non-square j, n ↦ (j/n)1[n odd] is a non-principal character mod 4j. Put L̃_j = Σ_{n odd}(j/n)/n.
+1. For odd n, j ↦ (j/n) is a character mod n, non-principal unless n is a square; for fixed non-square j, n ↦ (j/n)1[n odd] is a non-principal character mod 8j (quadratic reciprocity). For non-square j put L̃_j = Σ_{n odd}(j/n)/n = ∏_{p odd}(1 − (j/p)/p)^{−1} > 0. Squares j are excluded from all averages below; there are O(√N) of them.
 2. *Moments.* Truncate at X = N^{0.9} (Pólya–Vinogradov in n: tail ≪ √j log j/X). Average over j ∈ [N, 2N): square n = m² give Σ_{m odd}φ(m)/m³·(1 + o(1)) =: c₁ ≥ 1; non-square n give ≪ Σ_{n≤X}√n log n/(nN) = o(1) (Pólya–Vinogradov in j). So avg L̃_j = c₁ + o(1). The same with n₁n₂ gives avg L̃_j² ≤ C₂ (square products: Σ_m τ(m²)/m² < ∞; the rest ≪ X log X/N = o(1)).
-3. Paley–Zygmund: ≥ N/(4C₂) of the j have L̃_j ≥ c₁/2 ≥ 1/2. Chebyshev: ≤ C₂N/A² have L̃_j > A. Markov: avg Σ_{p|j}1/p = O(1). Squares: O(√N). Choosing A₀ large leaves ≥ N/(8C₂) good-candidate j.
+3. Paley–Zygmund (valid because L̃_j > 0): ≥ N/(4C₂) of the j have L̃_j ≥ c₁/2 ≥ 1/2. Chebyshev: ≤ C₂N/A² have L̃_j > A. Markov: avg Σ_{p|j}1/p = O(1). Squares: O(√N). Choosing A₀ large leaves ≥ N/(8C₂) good-candidate j.
 4. For non-square j, log L̃_j = Σ_{p odd}(j/p)/p + O(1) (Euler product at s = 1; Known), and |Σ_{p>z}(j/p)/p| = O(1) by Siegel–Walfisz, since the conductor is ≤ 4j ≤ 8N ≤ (log z)^3, inside the Siegel–Walfisz range. Hence |Σ_{p≤z}(j/p)/p| ≤ log(2A) + O(1). ∎
 
 **Good j are typical.** For good j, Mertens gives log M_j(2) = Σ_{p∈P_j}log(1 + δ_p) = log log z + O(A₀), m_j = 2 log log z + O(A₀), σ_j² = 2 log log z + O(A₀).
@@ -74,3 +74,10 @@ There are absolute A₀, c₀ > 0 such that for N ≥ N₀ and log z ≥ (8N)^{1
 
 ## Novelty
 We did not find Theorems 5 or 3′ in Li 2606.17926, Mian–Siddique 2609.22298, trureturing#25602, or by web search. The comparison method is classical (Kubilius; Tenenbaum; for polynomial values Gorodetsky 2608.14190, found in this session and credited above). Only "we did not find it".
+
+## Self-audit, 2026-12-25 (before merge)
+A second pass trying to break the proofs. Repairs made in place (file not yet merged):
+1. C₁ = 4C_F + 100 left step 3 of Lemma L at (log K)^{−9.3}, short of the stated (log K)^{−10}; now C₁ = 4C_F + 200. Harmless.
+2. Lemma Λ: L̃_j is only defined (and positive) for non-square j; Paley–Zygmund needs positivity. Now stated; squares are O(√N) and excluded. The character n ↦ (j/n) is mod 8j, not 4j, when j is even. Harmless.
+3. Checked and found sound: the greedy divisor in step 4; the R_T endpoint (2.1); Cauchy's formula bound; Darroch + Berry–Esseen in Lemma M; the moment computations of Lemma Λ (PV in n for truncation, PV in j for averaging, X = N^{0.9}); the small-k cut in Theorem 5; τ ≥ 2^{X}.
+4. Literature (searched again 2026-12-25: Li 2606.17926 html, web): Li proves only linear lower bounds (Prop 7.5: Σa_k ≥ 3K, Σ|E_k| ≥ 9K/4). We did not find a superlinear lower bound elsewhere.
