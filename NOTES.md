@@ -682,3 +682,11 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Observed (exploratory):** ratio 0.839, 0.849, 0.852 at k ≈ 3·10⁵, 10⁶, 10⁷. **Conjecture E:** Σ|E_k| ≍ Σa_k.
 - **Open:** prove Conjecture E (control overshoot collisions across 2-adic blocks); remove the log log losses.
 - **Next falsification test:** freeze the ratio trend (≈ +0.0024 per doubling) and test at k ≈ 10⁸ with a certified τ record bound.
+
+## 46. Theorem 3″ and where Conjecture E stops (2026-12-25)
+
+- **Disproof attempt on Conjecture E:** none found. Ratio |E_k|/a_k rises 0.82 → 0.85 (k to 10⁷); a heuristic collision count (equal-overshoot probability ~ 1/j′) stays a bounded fraction of a_k.
+- **Theorem 3″ (Proved (informal), candidate):** Σ|E_k| ≫ K log K/log log K, by using all 2-adic blocks in the band I and bounding cross-block collisions (Lemma C: they force j′ = j mod 2^{V′}; Lemma L2: joint moment). Now K log K/log log K ≪ Σ|E_k| ≤ Σa_k ≪ K log K log log K. Addendum in `theory/exit_sets_kubilius.md`.
+- **Lemma C numerically:** 25 equal-overshoot pairs among 493 certified j (150 k near 1.5·10⁴), all obey it (exploratory).
+- **Stuck point:** Conjecture E needs control of active j not certified by small simple primes (about 84% of them at k ~ 1.5·10⁴); the large primes of k² − j enter only through crude moments.
+- **Next falsification test:** freeze the certified share |S|/a_k under the model at fixed z (e.g. z = 1000) and test at k ~ 10⁷.

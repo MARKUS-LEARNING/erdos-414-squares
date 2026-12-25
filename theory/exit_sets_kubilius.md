@@ -7,6 +7,7 @@
 | Thm 3′ | Σ_{k≤K} \|E_k\| ≫ K log K / (log log K)^{3/2} | K(log K)^{1−o(1)} (Thm 3) | explicit loss (log log K)^{3/2} |
 | Thm 5 | Σ_{k≤K} a_k ≫ K log K / log log K | K(log K)^{1−o(1)} (via \|E_k\| ≤ a_k) | explicit loss log log K |
 | Cor | K log K / log log K ≪ Σa_k ≪ K log K · log log K | | with Thm 4′ (`active_deficits_loglog.md`) |
+| Thm 3″ (addendum 2026-12-25) | Σ_{k≤K} \|E_k\| ≫ K log K / log log K | Thm 3′ | removes the √(log log K) block ceiling |
 
 So the true order of Li's active-deficit moment A(K) = Σa_k is now pinned to within a factor (log log K)² (both bounds Proved (informal), candidate). Li (2606.17926) proved K ≪ A(K) ≪ K(log K)³.
 
@@ -81,3 +82,28 @@ A second pass trying to break the proofs. Repairs made in place (file not yet me
 2. Lemma Λ: L̃_j is only defined (and positive) for non-square j; Paley–Zygmund needs positivity. Now stated; squares are O(√N) and excluded. The character n ↦ (j/n) is mod 8j, not 4j, when j is even. Harmless.
 3. Checked and found sound: the greedy divisor in step 4; the R_T endpoint (2.1); Cauchy's formula bound; Darroch + Berry–Esseen in Lemma M; the moment computations of Lemma Λ (PV in n for truncation, PV in j for averaging, X = N^{0.9}); the small-k cut in Theorem 5; τ ≥ 2^{X}.
 4. Literature (searched again 2026-12-25: Li 2606.17926 html, web): Li proves only linear lower bounds (Prop 7.5: Σa_k ≥ 3K, Σ|E_k| ≥ 9K/4). We did not find a superlinear lower bound elsewhere.
+
+## Addendum 2026-12-25: Theorem 3″, Σ|E_k| ≫ K log K / log log K (Proved (informal), candidate)
+
+This removes the √(log log K) "Lemma-B ceiling" of Theorem 3′ by using *all* blocks V ∈ I and controlling repeated overshoots across blocks. With Theorem 4′: K log K/log log K ≪ Σ|E_k| ≤ Σa_k ≪ K log K·log log K.
+
+Throughout, C₁ is replaced by C₁′ = 2^{70} (needed for the eighth moment below); Theorem 5's proof works for any C₁ ≥ 4C_F + 200, so it is unchanged.
+
+**Lemma C (cross-block collisions are 2-adically rigid; elementary).** Let j ∈ B_V and j′ ∈ B_{V′} with V′ < V, and suppose 2^V | τ(k² − j) and 2^{V′} | τ(k² − j′). If τ(k² − j) − j = τ(k² − j′) − j′, then j′ = j mod 2^{V′}.
+*Proof.* Reduce the equality mod 2^{V′}: −j ≡ −j′. Since 0 < j′ < 2^{V′}, j′ is the least positive residue of j. ∎
+(Checked numerically: 150 random k ∈ [10⁴, 2·10⁴], all j ≤ 1023 with ω* ≥ V(j) (all odd simple primes): 493 elements, 25 equal-overshoot pairs, all cross-block, all obeying Lemma C, 0 violations. Exploratory, sympy.)
+
+**Lemma L2 (joint upper moment).** For non-square 1 ≤ j′ < j ≤ (log K)²,
+  E_k[2^{X_j + X_{j′}}] ≪ M_j(2)M_{j′}(2)∏_{p | j−j′}(1 + 2/p) + (log K)^{−10}.
+*Proof.* As Lemma L with w = 2 for the pair. Expand 2^{X_j+X_{j′}} = Σ_{T⊆S_j(k), T′⊆S_{j′}(k)} 1. A prime in T ∩ T′ must divide j − j′ (if p ∤ j − j′, k² ≡ j and k² ≡ j′ mod p are incompatible). The CRT density of {T ⊆ S_j, T′ ⊆ S_{j′}} is ≤ ∏_{T∖T′}δ_p(j)∏_{T′∖T}δ_p(j′)∏_{T∩T′}(2/p), and summing gives ≤ ∏_{p∤j−j′}(1 + δ_p(j) + δ_p(j′))∏_{p|j−j′}(1 + δ_p(j) + δ_p(j′) + 2/p) ≤ M_j(2)M_{j′}(2)∏_{p|j−j′}(1 + 2/p). The period count for a pair is ≤ 4^{|T|+|T′|}ee′ (two residues per p and condition, mod p²), so the split at G = {s_j s_{j′} ≤ K^{1/4}} works as before. Off G, Cauchy–Schwarz needs E[τ(k²−j)⁸] ≪ (log K)^{2^{65}}j^{o(1)}: Lemma F's proof with Landreau to the 8th power (τ⁸ ≤ 64⁸τ(e)^{64}, then τ(e)^{65} ≤ τ_{2^{65}}(e)). P(not G) ≤ 2 max P(s > K^{1/8}) ≪ (log K)^{−C₁′/8+O(1)}. ∎
+
+**Size of M_j(2) for every non-square j** (not only good j): M_j(2) ≪ log z·exp(Σ_{p≤z}(j/p)/p) ≪ log z·L(1, χ_j)·O(1) ≪ log z·log j (Siegel–Walfisz for the tail p > z, and L(1, χ) ≪ log q). Square j are excluded from S below.
+
+**Proof of Theorem 3″.**
+1. Let S(k) = {non-square j : j ∈ B_V for some V ∈ I, X_j(k) ≥ V}. For j ∈ S, Lemma A gives 2^{V(j)} | τ(k² − j) > j, so j is active (k > (log K)²).
+2. By Lemma B, equal overshoots never occur inside one block. By Lemma C, an equal-overshoot pair across blocks V′ < V is (j, j mod 2^{V′}). So the overshoot map on S has image of size ≥ |S| − P(k), where P(k) = #{(j, V′) : j ∈ S, V′ ∈ I, V′ < V(j), j mod 2^{V′} ∈ S ∩ B_{V′}} (each component of the collision graph with c vertices has ≥ c − 1 edges).
+3. E|S| ≫ log z: this is steps 3–5 of Theorem 5 (only good, hence non-square, j were used).
+4. E P(k) ≤ Σ_{V∈I}Σ_{V′<V, V′∈I}Σ_{j∈B_V} P(X_j ≥ V, X_{j′} ≥ V′) with j′ = j mod 2^{V′}. By Markov and Lemma L2, each term is ≪ 2^{−V−V′}(log z·L)²·(log log K)². The j-sum has 2^{V−1} terms; the V′-sum is ≪ 2^{−min I}; |I| ≪ √ℓ. Total ≪ (log z)²L⁴·2^{−(2ℓ−√ℓ)}√ℓ = (log z)^{2 − 2log 2 + o(1)} = (log z)^{0.614+o(1)}.
+5. Hence E|E_k| ≥ E|S| − E P(k) ≫ log z = log K/(C₁′L). ∎
+
+**Where Conjecture E (Σ|E_k| ≥ cΣa_k) gets stuck.** Theorem 3″ and Theorem 5 match at K log K/log log K, but both lose the factor log log K from the prime range z = K^{1/(C L)}, and Theorem 4′ loses another log log K above. Conjecture E itself would need a lower bound for |E_k| comparable to a_k for the *same* k-average, i.e. control of all active j, not only those certified by simple small primes. The obstruction is the large primes of k² − j (between z and K): our method sees them only through crude moments, so it cannot show that most active j are "2-adically certified". Data: in the 150-k check above, S has 493 elements, i.e. 3.3 per k, against mean a_k = 20.6 on k ∈ [10⁴, 2·10⁴) (data/annular/exitsets_k20000.txt). So at this scale the certified j are only about 16% of the active ones, and the method is far from capturing a_k numerically even though it matches its order up to log log K. An honest next target is the constant-level statement Σ|E_k| ≥ cΣa_k restricted to j certified by primes ≤ K^{c}, which needs the Kubilius comparison at fixed u (Gorodetsky's theorem may supply it).
