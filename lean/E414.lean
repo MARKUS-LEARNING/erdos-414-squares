@@ -20,3 +20,5 @@ import E414.Window
 import E414.PeriodCount
 import E414.Race
 import E414.Worlds
+import E414.BlockCollision
+import E414.Feeding

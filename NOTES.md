@@ -691,3 +691,16 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Stuck point:** Conjecture E needs control of active j not certified by small simple primes (about 84% of them at k ~ 1.5·10⁴); the large primes of k² − j enter only through crude moments.
 - **Next falsification test:** freeze the certified share |S|/a_k under the model at fixed z (e.g. z = 1000) and test at k ~ 10⁷.
 - **Second pass on Theorem 3″ (same day):** no gap. Lemma C checked by an independent C program on 2,445 equal-overshoot pairs up to k ≈ 10⁷ (0 violations). The joint moment needs only the fourth moment (AM–GM), so C₁′ = 2^{70} was unnecessary.
+
+## 47. Large-prime routes; almost-all merging reduces to L2 (2026-12-25)
+- `theory/route_large_primes.md` (Heuristic): four routes against the large-prime loss in Conjecture E.
+  - R1 Gorodetsky TV, R2 Bonferroni and R3 Rankin gain at most iterated-log factors.
+  - R4 is a uniform Selberg–Delange law for τ on k² − j, which is open.
+  - Track B has reached the ceiling of elementary methods: K log K/log log K ≪ Σ|E_k| ≤ Σa_k ≪ K log K log log K.
+- **Formalized** (lean/E414/Feeding.lean): `fed_squares_infinite_of_hits` and `fed_squares_infinite_of_414`.
+  - Infinitely many starts that reach a square, or #414 itself, imply infinitely many fed squares (L2).
+  - So L3, L4 and L6 each imply L2. Almost-all merging cannot avoid L2.
+- `theory/almost_all_reduction.md`: the routes to L2 we checked.
+  - Fixed j is parity-blocked. Odd j is impossible for large m. The c² factoring is twin-type.
+  - The one open route is a Heath-Brown τ(n) = τ(n+1)-style coincidence argument (Heuristic, untested).
+- Open: L2. Next falsification test: pre-register the count of fed squares ≤ M with the shape m² − j = a·P (Ω(P) ≤ 3) against the sieve-shape model, at M ~ 10⁸.

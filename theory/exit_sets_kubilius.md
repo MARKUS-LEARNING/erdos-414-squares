@@ -91,7 +91,7 @@ Throughout, C₁ is replaced by C₁′ = 2^{70} (needed for the eighth moment b
 
 **Lemma C (cross-block collisions are 2-adically rigid; elementary).** Let j ∈ B_V and j′ ∈ B_{V′} with V′ < V, and suppose 2^V | τ(k² − j) and 2^{V′} | τ(k² − j′). If τ(k² − j) − j = τ(k² − j′) − j′, then j′ = j mod 2^{V′}.
 *Proof.* Reduce the equality mod 2^{V′}: −j ≡ −j′. Since 0 < j′ < 2^{V′}, j′ is the least positive residue of j. ∎
-(Checked numerically: 150 random k ∈ [10⁴, 2·10⁴], all j ≤ 1023 with ω* ≥ V(j) (all odd simple primes): 493 elements, 25 equal-overshoot pairs, all cross-block, all obeying Lemma C, 0 violations. Exploratory, sympy.)
+(**Formalized:** `overshoot_cross_block`, `overshoot_same_block` in `lean/E414/BlockCollision.lean`, standard axioms. Checked numerically: 150 random k ∈ [10⁴, 2·10⁴], all j ≤ 1023 with ω* ≥ V(j) (all odd simple primes): 493 elements, 25 equal-overshoot pairs, all cross-block, all obeying Lemma C, 0 violations. Exploratory, sympy.)
 
 **Lemma L2 (joint upper moment).** For non-square 1 ≤ j′ < j ≤ (log K)²,
   E_k[2^{X_j + X_{j′}}] ≪ M_j(2)M_{j′}(2)∏_{p | j−j′}(1 + 2/p) + (log K)^{−10}.
