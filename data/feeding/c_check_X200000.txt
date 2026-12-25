@@ -1,0 +1,1 @@
+X=200000 fed-square hits=23660 violations=0 pairs(01,02,12)=7790,10544,5326

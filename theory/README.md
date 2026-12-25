@@ -42,6 +42,8 @@ Superseded, kept as the record:
 
 ## Orbit of 1 (squares)
 
+`fed_squares_ggpy.md`: **L2 settled modulo GGPY (Known)**: infinitely many n with n + τ(n) a square, via three linear forms (Formalized as GGPY ⇒ L2 in FedGGPY.lean).
+
 `almost_all_reduction.md`: almost-all merging (blueprint L3/L4) and #414 each imply L2, infinitely many fed squares (Formalized in Feeding.lean); routes to L2. `route_large_primes.md`: why the log log losses in Track B resist elementary routes.
 
 There is no other theory file. Conjecture A and its heuristic are in `../NOTES.md` §1–§12 and in the pre-registrations under `../predictions/`.
