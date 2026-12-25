@@ -34,3 +34,4 @@ Machine: 4-core Linux container. Compiler: gcc with -O2 (version printed by `gcc
 | data/regime3/lay_checks.txt | `code/regime3/lay/*` | NOTES.md §(Lay/Landreau), parts (a)–(d) |
 | data/annular/p34/* | `python3 code/annular/exitsets/p34/p34_model_fast.py` (model); `gcc -O3 p34sieve.c -o p34sieve && ./p34sieve 10000000 200000` (run 1, 2.1 s); `./p34sieve 10000000 300` vs `python3 p34check.py 10000000 300 300` (run 2, exact match) | predictions/RESULT_2026-12-22_p34.md |
 | data/annular/p35/* | `./p35 90000 92000` (run 1); `python3 code/annular/exitsets/p35/p35check.py 90000 92000 <run1>` (run 2, 5/5 match); explore_* with JMAX = 6720 / 17280 (exploratory, single run) | predictions/RESULT_2026-12-25_p35.md |
+| data/annular/p36/lemmaC_check.txt | `gcc -O3 code/annular/exitsets/p36/collide.c -o collide && ./collide 10000 20000; ./collide 1000000 1002000; ./collide 10000000 10000500` | theory/exit_sets_kubilius.md, self-audit of Theorem 3″ |

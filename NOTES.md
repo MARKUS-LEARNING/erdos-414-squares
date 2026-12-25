@@ -690,3 +690,4 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Lemma C numerically:** 25 equal-overshoot pairs among 493 certified j (150 k near 1.5·10⁴), all obey it (exploratory).
 - **Stuck point:** Conjecture E needs control of active j not certified by small simple primes (about 84% of them at k ~ 1.5·10⁴); the large primes of k² − j enter only through crude moments.
 - **Next falsification test:** freeze the certified share |S|/a_k under the model at fixed z (e.g. z = 1000) and test at k ~ 10⁷.
+- **Second pass on Theorem 3″ (same day):** no gap. Lemma C checked by an independent C program on 2,445 equal-overshoot pairs up to k ≈ 10⁷ (0 violations). The joint moment needs only the fourth moment (AM–GM), so C₁′ = 2^{70} was unnecessary.
