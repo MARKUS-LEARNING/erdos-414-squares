@@ -53,5 +53,5 @@ Whichever pair GGPY gives, infinitely many x yield distinct fed squares (m grows
 - Novelty search:
   - Covered: erdosproblems.com/414 (no comments on this), Li 2606.17926, Mian–Siddique 2609.22298, the GitHub repositories on #414, and web and arXiv searches.
   - Nothing found.
-  - **Not read:** GitHub issue 1206 in `1337isnot1337/solved-conjectures` ("Erdős–Graham coalescence problem"). It came up for the search "products of two primes"; the fetch service was rate-limited and our GitHub access does not cover it. **It must be read before any claim.**
+  - GitHub issue 1206 in `1337isnot1337/solved-conjectures` ("Erdős–Graham coalescence problem"). Jordan pasted its text on 2026-12-25. It is another worker's reservation of #414, claimed for 24 hours. It cites Li, frontier certificates and the forum's computation to 10¹⁶, and it plans to study invariant colourings and parity changes. **It has no fed-squares or GGPY argument.** Another group is actively working on #414, so we should keep watching that repository.
   - The erdosproblems.com forum thread for 414 blocks automated reading.
