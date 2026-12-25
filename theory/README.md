@@ -42,4 +42,6 @@ Superseded, kept as the record:
 
 ## Orbit of 1 (squares)
 
-There is no theory file. Conjecture A and its heuristic are in `../NOTES.md` §1–§12 and in the pre-registrations under `../predictions/`.
+`almost_all_reduction.md`: almost-all merging (blueprint L3/L4) and #414 each imply L2, infinitely many fed squares (Formalized in Feeding.lean); routes to L2. `route_large_primes.md`: why the log log losses in Track B resist elementary routes.
+
+There is no other theory file. Conjecture A and its heuristic are in `../NOTES.md` §1–§12 and in the pre-registrations under `../predictions/`.
