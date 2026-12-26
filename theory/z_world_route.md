@@ -38,3 +38,19 @@ Ten excursions hit a square. Each had gap k² − 2s² below its length:
 - lengths 16 … 6.8·10⁶.
 
 A real test needs a fresh range, the orbit of 1 beyond 10¹², which is expensive. The alternative is independent walks started at fresh 2s² exits, pre-registered first.
+
+## 4. Designing a fresh test: excursions from Pell-near exits (exploratory, 2026-12-26)
+Command: `python3 code/feeding/p38x/sel_pell_near.py 1000001 2000000 200000 | cut -d' ' -f1 | ./exsamp 2000000`, using `code/orbit/exsamp.c`, which is orbit-free. Data in `data/feeding/p38x/`.
+
+We took all 12,249 odd s ∈ [10⁶, 2·10⁶] with gap g = k² − 2s² ≤ 2·10⁵, where k is the next even root. The Z-excursion from 2s² hit a square in 7 cases:
+
+| g | excursions | hits | hit rate |
+|---|---|---|---|
+| < 1000 | 61 | 4 | 0.066 |
+| 1000–3000 | 120 | 0 | 0 |
+| 3000–10⁴ | 435 | 3 | 0.007 |
+| ≥ 10⁴ | 11,633 | 0 | 0 |
+
+For random s the mean excursion span is 3.7·10³, against gaps of order s ≈ 10⁶. So **square hits come almost entirely from Pell-near exits (g ≲ 10⁴)**.
+
+A pre-registered fresh test of the landing rate needs about 10³ Pell-near exits at s ≈ 10⁷–10⁸ to expect around 10–20 hits. That is feasible, but the Poisson band would be wide (±60%), so we have not frozen it. The informative quantity for Conjecture A remains the orbit-level count Q(X); the P1/P4 pre-registrations already track it.
