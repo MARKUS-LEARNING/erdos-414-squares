@@ -796,3 +796,8 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **P44 (pre-registered, c173466).** 11,429 Pell-near exits at s ∈ [9·10⁷, 1.2·10⁹]. P44a PASS: 48 hits vs 45.4 predicted by (T). P44b FAIL: only 52% of hits have g ≤ 10⁴ (predicted ≥ 70%), because the Z-walk's reach grows with s. sympy re-walk 8/8 match.
 - **New heuristic, `theory/pell_landing.md`:** reach Λ(s) ≍ (log s)², landing ≍ 1/log s, exit rate ≍ 1/log s, so Q(X) ≍ log X (Conjecture A's order from three measured factors). Exploratory: Λ ≈ 7·10³ → 10⁴ from s ≈ 5·10⁷ to 5·10⁸.
 - **Next falsification test.** Pre-register Λ(s) at s ≈ 10¹⁰ from Λ = μ_Z/p_exit measured at s ≈ 10⁹.
+
+## 59. P45: the reach of Z-walks grows like (log s)² or a bit faster (2026-12-26)
+- **P45 (pre-registered, b357cdc): all PASS.** Calibration at s ≈ 10⁸, target at s ≈ 2.5·10⁹, 2000 walks each. The ratio of mean reach is 1.496 ± 0.054, against 1.368 predicted by (log s)². "No growth" and "∝ log s" are rejected. sympy re-walk 13/13 match.
+- **Caveat.** All parts landed high (+9%, +12%, +3 points). The growth looks like L^{2.6±0.2} (exploratory). If real, it pushes Q(X) above log X unless landing or exit rates compensate.
+- **Next falsification test.** Measure the exit rate ρ(s) of the conjugate odd orbits (factor 3) and the landing factor on one scale, and pre-register the product's growth in ln s: constant (Q ≍ log X) vs growing like L^{0.6}.

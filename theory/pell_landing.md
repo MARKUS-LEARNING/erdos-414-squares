@@ -23,6 +23,10 @@ one prime p to an exponent ≡ 1 (mod 4) (Hyp6666 `notes/exits.md`, §"有多少
    are the odd squares s² hit by the conjugate odd orbit. Observed earlier: rate ≈ 3.6/ln(2s²) per
    odd s (NOTES, ρ_H).
 
+**Update (P45, pre-registered, PASS):** from s ≈ 10⁸ to s ≈ 2.5·10⁹ the mean reach grew by 1.496 ± 0.054,
+against 1.368 predicted by (log s)². The rivals "no growth" and "∝ log s" are rejected. The data lean
+slightly faster, like L^{2.6±0.2} with L = ln(2s²) (exploratory).
+
 ## Consequence (Heuristic)
 Pell pairs with 0 < g ≤ G and s ≤ S number about (G/(8√2))·ln S, so per unit of ln s there are
 ≈ Λ/(8√2) ≍ (log s)² exits that can reach their square. Each lands with probability ≍ 1/log s, and is
@@ -32,8 +36,7 @@ measured on one scale. The weakest link is factor 3: it assumes the orbit's exit
 fractional part of s√2 (the "Open item: selection bias" in NOTES §11).
 
 ## What would change our mind
-- Λ(s) growing faster than (log s)^{2+δ} would make Q grow faster than log X; Λ bounded would make
-  Q ≍ log log X.
+- Λ(s) growing faster than (log s)^{2+δ} would make Q grow faster than log X, unless the landing or exit factors shrink to compensate. Λ bounded would make Q ≍ log log X (now rejected by P45).
 - A fresh failure of factor 1 for orbit-selected exits (not independent walks).
 
 ## Next falsification test
