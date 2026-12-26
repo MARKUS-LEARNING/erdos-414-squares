@@ -42,6 +42,8 @@ Superseded, kept as the record:
 
 ## Orbit of 1 (squares)
 
+`exit_sets_reviewer_note.md`: **expert-ready summary** of Track B (Theorems 3″, 5, 4′) with hotspots and reviewer questions.
+
 `fed_squares_note.md`: **expert-ready version** of the L2 theorem with reviewer questions (start here).
 
 `fed_squares_ggpy.md`: **L2 settled modulo GGPY (Known)**: infinitely many n with n + τ(n) a square, via three linear forms (Formalized as GGPY ⇒ L2 in FedGGPY.lean).

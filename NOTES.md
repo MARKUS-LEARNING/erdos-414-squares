@@ -743,3 +743,9 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - Next falsification test: pre-register the rough-model F for pairs (1,3) and (2,3) at a new size. Separately, test whether the fractional part of s√2 over the orbit-of-1 exits s is uniform (we have 1887 exits below 1.1·10⁹ in the merged excursion data).
 - 2026-12-26: `theory/fed_squares_note.md` is the expert-ready note on L2 (repository-private), with four reviewer questions: GGPY's E₂ definition, the form of Theorem 2 for general linear forms, a count, and prior art. The label stays Proved (informal).
 - 2026-12-26: GGPY hypotheses confirmed from the uploaded preprint, arXiv math/0609615v1. E₂ = products of two distinct primes. Theorem 2 holds for any admissible triple of distinct forms a_ix + b_i with a_i > 0, with prime factors > n^{1/144}. J = 0.00016493 > 0 recomputes. Our triple is covered. The published 2009 version has not been compared. `theory/fed_squares_note.md` updated; the label stays Proved (informal) until outside review.
+
+## 51. While review is out (2026-12-26)
+- **Count of fed squares (Proved (informal), crude).** From the GGPY weights: #{m ≤ M : m² fed} ≫ M/(log M)^{21+ε}. The steps are the S ≤ 2Σ_good Λ² bound, |λ_d| ≪ (log R)^k, at most 16τ(third form) divisors, Cauchy–Schwarz and Σ τ⁴ of a linear form. The truth is likely M/(log M)^{2+o(1)}. Added to `theory/fed_squares_note.md`.
+- Deeper prior-art search for "n + τ(n) square infinitely often" (OEIS, arXiv, web): nothing found.
+- `theory/exit_sets_reviewer_note.md`: an expert-ready note for Track B (Theorems 3″, 5, 4′), with hotspots and three reviewer questions.
+- Next falsification test: pre-register the count of constructed fed squares per dyadic range of x against a two-E₂ sieve heuristic, M(log log M)²/(log M)²·(local factor), at x ~ 10⁶–10⁷.
