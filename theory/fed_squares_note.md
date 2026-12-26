@@ -83,7 +83,7 @@ The loss of 18 extra logs in step 5 comes from the third form L_j, whose divisor
 
 What is missing is a **small-prime lemma for the GGPY (GPY-type) weights**: Σ_{p<N^η} Σ_{n : p | L_m(n)} Λ(n)² ≤ ε(η)·N(log R)^k with ε(η) → 0. That is the analogue of Maynard's Prop 4.2 (Annals 2015) for his weights. We have not proved it for GGPY's polynomial-P Selberg weights, so the (log M)³ count is a **Conjectured route**, not a result.
 
-The true count (P38, pre-registered, passed within 1% at x up to 8·10⁶) is about c·M(log log M)²/(log M)² (Observed fit).
+P38 (pre-registered) matched the fitted model within 1% for x ≤ 8.4·10⁶ (Observed). That the count is ≍ M(log log M)²/(log M)² for all M is Conjectured.
 
 ## What it does not do
 - It does not show that orbits reach these squares. P37 (pre-registered) observed that odd orbits land on them at the generic rate.
