@@ -57,6 +57,27 @@ Hence τ(n) = c² and h(n) = m².
   - `lean/E414/Feeding.lean`, `fed_squares_infinite_of_414`: #414 ⇒ the theorem.
 - **Numerics (Observed).** For x ≤ 2·10⁵, Python with sympy and an independent C trial-division program agree. They build 23,660 such n, with n + τ(n) a square in every case. Code and logs: `code/feeding/`, `data/feeding/`.
 
+## A count (Proved (informal), crude exponent; added 2026-12-26)
+**Claim.** #{m ≤ M : m² is fed} ≫ M/(log M)^{21}.
+
+*Proof sketch from the GGPY proof (§3 and §8 of the preprint).*
+1. GGPY show S ∼ S(L)·N(log R)^k·J/(k−1)! with J = 0.00016493 > 0 and k = 3. Here S = Σ_{N<n≤2N}(Σ_iβ(L_i(n)) − 1)Λ(n)², and Λ(n) = Σ_{d|L₁L₂L₃(n), d≤R}λ_d.
+2. The bracket is at most 2, and it is positive only for *good* n: at least two of β(L_i(n)) equal 1, i.e. two forms are E₂ with prime factors > Y. So S ≤ 2Σ_{good}Λ(n)².
+3. *Weights.* By (3.13)–(3.14), |λ_d| ≤ f(d)/f₁(d)·Σ_{r<R}|y_r|/f₁(r) ≪ (log R)^k(log log N)^k.
+4. *Divisors.* For good n, two forms are p₁q₁ and p₂q₂. So the squarefree divisors of L₁L₂L₃(n) number at most 16·τ(L_j(n)), where L_j is the third form. Hence Λ(n)² ≪ (log N)^{2k+o(1)}τ(L_j(n))².
+5. *Cauchy–Schwarz.* Σ_{good}τ(L_j)² ≤ #good^{1/2}(Σ_{n≤2N}τ(L_j(n))⁴)^{1/2}, and Σ_{n≤2N}τ(an + b)⁴ ≪_{a,b} N(log N)^{15} (Known: τ⁴ is a mean of a divisor-type function of order (log)^{15}).
+6. Combining: N(log N)^k ≪ (log N)^{2k+o(1)}#good^{1/2}N^{1/2}(log N)^{7.5}, so #good ≫ N/(log N)^{2k+15+o(1)} = N/(log N)^{21+o(1)} for k = 3.
+
+Each good n gives a distinct fed square with root m ≍ 2310n. The o(1) comes from (log log)^k and can be absorbed by any ε, so the claim is ≫ M/(log M)^{21+ε}.
+
+**Hotspots.**
+- Step 3 assumes the λ_d bound holds uniformly with GGPY's choice of y_r; their P is bounded on [0, 1], and f/f₁ ≪ (d/φ(d))^k.
+- Step 5 needs uniformity in the fixed form only, which is fine.
+
+**Truth (Heuristic).** Our construction should give about M(log log M)²/(log M)², two E₂ conditions. The exponent 21 is an artefact of Cauchy–Schwarz. Sharper weight bounds, as in Maynard-type counts, should bring it down to about (log M)^{−k} = (log M)^{−3}, which is the coordinator's guess. We have not proved that.
+
+**Data check (Observed).** For x ≤ 2·10⁵ there are 23,660 constructed fed squares, while x/(log x)² ≈ 1.3·10³ and x/(log x)²¹ < 1. The bound is far from sharp, as expected.
+
 ## What it does not do
 - It does not show that orbits reach these squares. P37 (pre-registered) observed that odd orbits land on them at the generic rate.
 - It says nothing about the orbit of 1, which lives mostly in the 2 mod 4 world and can be fed only through n = 2s² (`theory/layer2_worlds.md`).
@@ -78,5 +99,5 @@ The erdosproblems.com forum thread could not be read automatically.
 - **Section 3's normalization** is a substitution n → An + B inside the proof, not a hypothesis.
 - **Our triple** is distinct and has no fixed prime divisor. We checked p = 2, 3, 5, 7, 11 and 13; for p > 3 this is automatic by (3.1).
 
-1. **Possible strengthening.** Does the method give a count, such as ≫ X/(log X)² such n up to X in a suitable sense? We claim no count.
-2. **Prior art.** Is the statement folklore or already known?
+1. **Count.** We claim ≫ M/(log M)^{21+ε} (section above). Is a sharper count, like M/(log M)³, standard from the GPY weights?
+2. **Prior art.** Is the statement folklore or already known? A deeper search on 2026-12-26 checked OEIS (A064180 and A076624 are different questions), arXiv 2602.20808 (n + s(n) = the next square; different) and web searches for "n + d(n)" and "n + τ(n)" squares. We did not find it.
