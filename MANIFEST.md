@@ -40,3 +40,5 @@ Machine: 4-core Linux container. Compiler: gcc with -O2 (version printed by `gcc
 | data/feeding/p37/run1.txt, run2_sympy.txt | `./p37 1000 8000 2000000`; `python3 code/feeding/p37/p37_rewalk.py data/feeding/p37/run1.txt 3` | predictions/RESULT_2026-12-26_p37.md |
 | data/feeding/p38/run1_a.txt, run1_b.txt, run2_recount.txt, fit_bins_2e12_to_2e18.txt | `./e2c 1048576 2097152`; `./e2c 4194304 8388608`; `python3 code/feeding/p38/p38_recount.py X0 10000` | predictions/RESULT_2026-12-26_p38.md |
 | data/annular/p39/run1.txt, run2_sympy.txt | `./anat 500000 502000`; `python3 code/annular/exitsets/p39/p39_sympy.py 500000 500005` | predictions/RESULT_2026-12-26_p39.md |
+| data/annular/p40/*.out | `msq 27000 30000500 < W1_k.txt`; `msq2 J B < W*_k.txt`; `p40_sympy.py` subsets | predictions/RESULT_2026-12-26_p40.md |
+| data/annular/p41/*.out | `p41_indep.py 2000001 2000121 3000`; `msq 7000 2000121` | predictions/RESULT_2026-12-26_p41.md |
