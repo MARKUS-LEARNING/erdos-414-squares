@@ -29,7 +29,7 @@ Pell pairs with 0 < g ≤ G and s ≤ S number about (G/(8√2))·ln S, so per u
 an exit of the orbit with probability ≍ 1/log s. The product is constant per unit of ln s, so
 **Q(X) ≍ log X**, which is Conjecture A. The order matches; the constant needs all three factors
 measured on one scale. The weakest link is factor 3: it assumes the orbit's exits are not biased in the
-fractional part of s√2 (the selection-bias item in NOTES §… "Open item: selection bias").
+fractional part of s√2 (the "Open item: selection bias" in NOTES §11).
 
 ## What would change our mind
 - Λ(s) growing faster than (log s)^{2+δ} would make Q grow faster than log X; Λ bounded would make
