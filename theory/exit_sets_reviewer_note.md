@@ -27,6 +27,7 @@ For j ≥ 1 let X_j(k) = #{odd p ≤ z, p ∤ j : p ∥ k² − j}, with k unifo
 1. **2-adic certificates (Formalized, `ExitSets.lean`).**
    - Lemma A: V simple primes of n force 2^V | τ(n).
    - Lemma B: deficits j < 2^V in one block whose τ(k² − j) are divisible by 2^V have distinct overshoots.
+   - Collision counting: |E_k| ≥ |S| − #{j ∈ S : j mod 2^{V′} ∈ S for some V′ < V(j)} (Formalized, `CollisionCount.lean`).
 2. **Cross-block collisions (Formalized, `BlockCollision.lean`).** Lemma C: if j ∈ [2^{V−1}, 2^V), j′ ∈ [2^{V′−1}, 2^{V′}) with V′ < V, both certified, and the overshoots are equal, then j′ = j mod 2^{V′}.
 3. **Complex-tilt comparison (Lemma L).** |E_k w^{X_j} − M_j(w)| ≪ (log K)^{−10} uniformly for |w| = 2 and j ≤ (log K)². Cauchy's formula then gives point probabilities to within 2^{−V}(log K)^{−10}. Inputs:
    - the local counting (2.1) (Formalized: `PeriodCount`, `Window`);

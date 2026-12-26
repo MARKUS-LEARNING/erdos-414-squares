@@ -42,6 +42,8 @@ Superseded, kept as the record:
 
 ## Orbit of 1 (squares)
 
+`conjecture_E_anatomy.md`: where the loss in Conjecture E comes from (P39), and a multiplicity route.
+
 `exit_sets_reviewer_note.md`: **expert-ready summary** of Track B (Theorems 3″, 5, 4′) with hotspots and reviewer questions.
 
 `fed_squares_note.md`: **expert-ready version** of the L2 theorem with reviewer questions (start here).

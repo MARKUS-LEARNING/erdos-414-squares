@@ -1,0 +1,2 @@
+k in (500000,502000]: sum a=56566 sum|E|=47639 ratio=0.8422 loss=8927 | loss with min v2(tau)<bitlen(j'): 1.000 | loss with odd tau-part: 0.642 | loss both fully 2-adic certified: 3182 | actives with odd tau-part: 0.548
+class sizes: 1:40193 2:6179 3:1078 4:164 5:25 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:0 14:0 15:0

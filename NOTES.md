@@ -749,3 +749,14 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - Deeper prior-art search for "n + τ(n) square infinitely often" (OEIS, arXiv, web): nothing found.
 - `theory/exit_sets_reviewer_note.md`: an expert-ready note for Track B (Theorems 3″, 5, 4′), with hotspots and three reviewer questions.
 - Next falsification test: pre-register the count of constructed fed squares per dyadic range of x against a two-E₂ sieve heuristic, M(log log M)²/(log M)²·(local factor), at x ~ 10⁶–10⁷.
+
+## 52. P38 and the collision step in Lean (2026-12-26)
+- **P38 (pre-registered, 36bcdde): PASS.** The two-E₂ model for the constructed fed squares predicts counts at x ∈ [2²⁰, 2²¹) and [2²², 2²³) to within 1% (1.006 and 1.008, with every pair inside ±8%). A sympy recount matches exactly. Observed for x ≤ 8.4·10⁶; that the shape X(log log X)²/(log X)² persists is Conjectured (see corrections/2026-12-26_p38-label.md).
+- Proved count still M/(log M)^{21+ε}. The route to (log M)³ needs a small-prime lemma for GPY-type weights (the analogue of Maynard's Prop 4.2). Conjectured, recorded in `fed_squares_note.md`.
+- **Formalized:** `card_le_overshoots_add_collisions` (lean/E414/CollisionCount.lean), step 2 of Theorem 3″. Certified deficits give at least |S| − #{x ∈ S : x mod 2^{V′} ∈ S, V′ < v(x)} distinct overshoots. Theorem 3″'s elementary combinatorics is now all in Lean (Lemmas A, B, C and this step). Analytic inputs (Lemma L, F, Λ, L2) remain informal.
+- Next: Conjecture E's large-prime obstruction (coordinator's item 3), or the small-prime lemma for GPY weights.
+
+## 53. Conjecture E: loss anatomy, P39 (2026-12-26)
+- **P39 (pre-registered, 391d4bd): all PASS at k ∈ (5·10⁵, 5·10⁵ + 2000].** Ratio 0.842. The loss is 64% odd-τ-part deficits and 36% certified cross-block pairs. Class sizes are geometric (n₃/n₂ = 0.174). A sympy recount matches exactly.
+- `theory/conjecture_E_anatomy.md`: the obstruction is certification, not collisions. A multiplicity route would give Conjecture E from Σ_o m_o² ≪ Σa, an upper-bound correlation that is not parity-blocked. Open.
+- Next falsification test: pre-register Σ_o m_o²/Σa at k ≈ 10⁶.

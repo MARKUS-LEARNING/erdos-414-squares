@@ -101,7 +101,7 @@ Throughout, C₁ is replaced by C₁′ = 2^{70} (needed for the eighth moment b
 
 **Proof of Theorem 3″.**
 1. Let S(k) = {non-square j : j ∈ B_V for some V ∈ I, X_j(k) ≥ V}. For j ∈ S, Lemma A gives 2^{V(j)} | τ(k² − j) > j, so j is active (k > (log K)²).
-2. By Lemma B, equal overshoots never occur inside one block. By Lemma C, an equal-overshoot pair across blocks V′ < V is (j, j mod 2^{V′}). So the overshoot map on S has image of size ≥ |S| − P(k), where P(k) = #{(j, V′) : j ∈ S, V′ ∈ I, V′ < V(j), j mod 2^{V′} ∈ S ∩ B_{V′}} (each component of the collision graph with c vertices has ≥ c − 1 edges).
+2. By Lemma B, equal overshoots never occur inside one block. By Lemma C, an equal-overshoot pair across blocks V′ < V is (j, j mod 2^{V′}). So the overshoot map on S has image of size ≥ |S| − P(k)**Formalized** (`card_le_overshoots_add_collisions`, CollisionCount.lean, 2026-12-26). , where P(k) = #{(j, V′) : j ∈ S, V′ ∈ I, V′ < V(j), j mod 2^{V′} ∈ S ∩ B_{V′}} (each component of the collision graph with c vertices has ≥ c − 1 edges).
 3. E|S| ≫ log z: this is steps 3–5 of Theorem 5 (only good, hence non-square, j were used).
 4. E P(k) ≤ Σ_{V∈I}Σ_{V′<V, V′∈I}Σ_{j∈B_V} P(X_j ≥ V, X_{j′} ≥ V′) with j′ = j mod 2^{V′}. By Markov and Lemma L2, each term is ≪ 2^{−V−V′}(log z·L)²·(log log K)². The j-sum has 2^{V−1} terms; the V′-sum is ≪ 2^{−min I}; |I| ≪ √ℓ. Total ≪ (log z)²L⁴·2^{−(2ℓ−√ℓ)}√ℓ = (log z)^{2 − 2log 2 + o(1)} = (log z)^{0.614+o(1)}.
 5. Hence E|E_k| ≥ E|S| − E P(k) ≫ log z = log K/(C₁′L). ∎
