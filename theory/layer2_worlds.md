@@ -16,7 +16,7 @@ Let n + τ(n) = m², with n not a square.
   - directly through n = 2s² with m² − 2s² = 2τ(s²);
   - or by an excursion into Z from an exit at 2s² that lands on an even square nearby.
   
-  Our data agree: 1887 exits at 2s² below 10¹², of which 8 led to a square, all with k² − 2s² small (NOTES §1–§12).
+  Our data agree: 1887 exits at 2s² on the orbit of 1 below 1.1·10⁹, of which 8 led to a square, all with k² − 2s² small (NOTES §1–§12).
   
   So Layer 2 for the orbit of 1 is our Conjecture A: it hits infinitely many squares, driven by Pell-near pairs (k, s). The odd GGPY squares are not on its path.
 - **Direct H-feeding is sparse.** For each fixed d = τ(s²), the solutions of m² − 2s² = 2d with s ≤ X form O_d(log X) Pell orbits that grow like (1 + √2)^k. Infinitely many would need τ(s_k²) = d along an exponential sequence, a Mersenne-prime-type problem; d = 3 means s_k is prime. This is beyond current methods (Heuristic). The Z-excursion route is the realistic one.
