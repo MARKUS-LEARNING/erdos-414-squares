@@ -767,12 +767,12 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - Open: an average upper bound for τ at two shifts of k² taking prescribed exact values; Rankin loses log powers, sieve upper bounds need multiplicative weights.
 - Next falsification test: does the model still match within 0.04 on structured k (primorial multiples, where the ratio runs ≈ 0.07 higher)? If it fails there, local factors (j mod small p) carry real correlation.
 
-## 44. P34: hybrid residue chain at 10¹³ (2026-12-26)
+## 55. P42 (filed as "p34_hybrid"; see predictions/RELABEL_2026-12-26_p42.md): hybrid residue chain at 10¹³ (2026-12-26)
 
 - **Result.** Over 150 independent walks, the orbit τ excess is 5.342% (standard error 0.012).
-  - P34a FAIL: the hybrid model predicted 5.155%.
-  - P34b PASS: the residual is +0.187 percentage points, the same as at 10¹².
-  - P34c PASS: the frequency of 3 | n is 0.3875.
+  - P42a FAIL: the hybrid model predicted 5.155%.
+  - P42b PASS: the residual is +0.187 percentage points, the same as at 10¹².
+  - P42c PASS: the frequency of 3 | n is 0.3875.
   - A sympy re-walk of 2 blocks matches exactly.
 - **Stable excess.** 5.47%, 5.40% and 5.34% at 10¹¹, 10¹² and 10¹³.
 - **Mechanism (exploratory, `pfreq.c`).** Orbits over-visit multiples of every small prime: 3 by 16%, and 5–47 by 0.4–1.9%. Residue chains explain about 96% of the excess.
