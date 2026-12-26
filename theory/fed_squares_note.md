@@ -78,6 +78,13 @@ Each good n gives a distinct fed square with root m ≍ 2310n. The o(1) comes fr
 
 **Data check (Observed).** For x ≤ 2·10⁵ there are 23,660 constructed fed squares, while x/(log x)² ≈ 1.3·10³ and x/(log x)²¹ < 1. The bound is far from sharp, as expected.
 
+### Toward (log M)³ (route, not proved; added 2026-12-26)
+The loss of 18 extra logs in step 5 comes from the third form L_j, whose divisor count is unbounded. Restrict instead to good n with **all** prime factors of L₁L₂L₃(n) above N^η. Then each form has at most 3/η prime factors, so Λ(n) ≪_η (log R)^k uniformly, and the same argument gives #good ≫_η N(log R)^k/(log R)^{2k} = N/(log N)³.
+
+What is missing is a **small-prime lemma for the GGPY (GPY-type) weights**: Σ_{p<N^η} Σ_{n : p | L_m(n)} Λ(n)² ≤ ε(η)·N(log R)^k with ε(η) → 0. That is the analogue of Maynard's Prop 4.2 (Annals 2015) for his weights. We have not proved it for GGPY's polynomial-P Selberg weights, so the (log M)³ count is a **Conjectured route**, not a result.
+
+The true count (P38, pre-registered, passed within 1% at x up to 8·10⁶) is about c·M(log log M)²/(log M)² (Observed fit).
+
 ## What it does not do
 - It does not show that orbits reach these squares. P37 (pre-registered) observed that odd orbits land on them at the generic rate.
 - It says nothing about the orbit of 1, which lives mostly in the 2 mod 4 world and can be fed only through n = 2s² (`theory/layer2_worlds.md`).
