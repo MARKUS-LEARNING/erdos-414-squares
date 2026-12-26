@@ -71,9 +71,12 @@ We did not find this statement or argument in:
 The erdosproblems.com forum thread could not be read automatically.
 
 ## Questions for the reviewer
-*Checked against arXiv math/0609615 (2026-12-26, through an automated page reader; confirm on the printed version):*
-- **E₂.** The paper defines E₂-numbers as "products of two distinct prime factors". So E₂ means pq with p ≠ q, which gives τ = 4 as we need.
-- **Scope of Theorem 2.** The forms are L_i(x) = a_ix + b_i with integer coefficients, a_i > 0, distinct forms, and admissibility as above. Nothing requires equal leading coefficients. "Hypothesis A" in §3 (common prime support of the a_i, and so on) is a normalization made inside the proof through L_i(An + B), not a hypothesis of the theorem. Our triple, with leading coefficients 2310, 154 and 30, is therefore covered.
+*Checked 2026-12-26 against the text of the 2006 preprint, arXiv math/0609615v1, from a PDF Jordan uploaded. The published 2009 Proc. LMS version has not been compared.*
+- **E₂.** The Introduction defines them as numbers "that are products of two distinct prime factors". So E₂ means pq with p ≠ q, which gives τ = 4 as we need.
+- **Setup (1.15)–(1.16).** The forms are "L_i(x) = a_i x + b_i (1 ≤ i ≤ k), a_i, b_i ∈ ℤ, a_i > 0", "an admissible k-tuple of distinct linear forms". Admissible means that for every prime p there is x_p with p ∤ ∏(a_i x_p + b_i). Nothing requires equal leading coefficients.
+- **Theorem 2.** "Let {L₁(n), L₂(n), L₃(n)} be an admissible triplet of linear forms." Then two of them are both E₂-numbers for infinitely many n, "all the prime factors of which exceed n^{1/144}". The proof's parameters are k = 3, B = 4, η = 1/144 and P(x) = 1 + 6x. The positivity constant J recomputes to 0.00016493, matching the printed value.
+- **Section 3's normalization** is a substitution n → An + B inside the proof, not a hypothesis.
+- **Our triple** is distinct and has no fixed prime divisor. We checked p = 2, 3, 5, 7, 11 and 13; for p > 3 this is automatic by (3.1).
 
 1. **Possible strengthening.** Does the method give a count, such as ≫ X/(log X)² such n up to X in a suitable sense? We claim no count.
 2. **Prior art.** Is the statement folklore or already known?
