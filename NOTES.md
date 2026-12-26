@@ -813,3 +813,8 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - So the √2-position and reach of the exits the orbit visits look random. This closes the "selection bias" open item of §11 at these heights (Observed, s ≤ 7·10⁵).
 - **The factor of 2 (exploratory).** Expected hits per unit ln s are ≈ 0.79 on the orbit at s ∈ [10⁴, 7·10⁵] vs ≈ 1.4 at s ≈ 10⁸–2·10⁹. The 1.4·ln X estimate was an extrapolation; A(s) rises slowly and seems to flatten.
 - **Next falsification test.** Map A(s) at s ≈ 10⁶, 10⁷ (model, random s, pre-registered interpolation between 0.79 and 1.40) and predict the orbit's next squares: expected count of new squares between 10¹² and 10¹⁴ = 2·∫A d ln s.
+
+## 62. A(s) map (P48) and a frozen orbit prediction to 10¹⁴ (P49) (2026-12-26)
+- **P48 (pre-registered): PASS.** A = 0.985, 1.137, 1.151 at s ≈ 3·10⁵, 10⁶, 10⁷ (then 1.40, 1.44 at 10⁸, 2.5·10⁹). The exit rate falls and the landing integral rises; A creeps up and flattens. (T) is 7–14% high on odd squares at every scale. sympy 15/15.
+- **P49 (frozen, not yet run).** Using the A map and the orbit's exit factor c = 0.904 (fit at s ≤ 7·10⁵): expected new squares on the orbit of 1 are 2.35 in (10¹², 10¹³] and 4.73 in (10¹², 10¹⁴]; pairs Poisson(2.37), 95% range [0, 6]. Needs a long orbit run from the saved 10¹² state.
+- **Open.** Whether A → constant (Q ≍ log X) or keeps rising slowly. Whether the 10% (T) excess on odd squares has a structural cause.
