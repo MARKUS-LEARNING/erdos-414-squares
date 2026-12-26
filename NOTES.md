@@ -801,3 +801,9 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **P45 (pre-registered, b357cdc): all PASS.** Calibration at s ≈ 10⁸, target at s ≈ 2.5·10⁹, 2000 walks each. The ratio of mean reach is 1.496 ± 0.054, against 1.368 predicted by (log s)². "No growth" and "∝ log s" are rejected. sympy re-walk 13/13 match.
 - **Caveat.** All parts landed high (+9%, +12%, +3 points). The growth looks like L^{2.6±0.2} (exploratory). If real, it pushes Q(X) above log X unless landing or exit rates compensate.
 - **Next falsification test.** Measure the exit rate ρ(s) of the conjugate odd orbits (factor 3) and the landing factor on one scale, and pre-register the product's growth in ln s: constant (Q ≍ log X) vs growing like L^{0.6}.
+
+## 60. P46: square hits per unit of ln s look constant (2026-12-26)
+- **P46 (pre-registered, f9afb4f): PASS.** A = ρ·K/(8√2), the expected square hits per unit of ln s, is 1.40 at s ≈ 10⁸ and 1.44 at s ≈ 2·10⁹ (ratio 1.027). The exit rate falls 10% and the landing integral rises 15%. Consistent with Conjecture A's order; cannot exclude growth like L^{0.6}. sympy 16/16.
+- **Caveat.** (T) overestimates landing on random odd squares by about 13% in these runs (0.888, 0.845; both inside the band but about −2.5σ each).
+- **Open.** The heuristic count ≈ 1.4 ln X is about twice the orbit of 1's observed 21 squares below 10¹² (0.76 ln X). Candidates: selection bias of the orbit's exits, the (T) excess, bookkeeping.
+- **Next falsification test.** Compare A for exits actually visited by the orbit of 1 (from the 10¹² excursion data, s ≥ 10⁵) with A for random s at the same heights, pre-registering "equal within 20%". A gap would measure the selection bias directly.
