@@ -731,3 +731,8 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
   - An even-world GGPY construction, since the orbit of 1 is mostly even.
   - Why the other feeders of GGPY squares number 0.70 rather than ~1.
 - Next falsification test: pre-register the generic mean feeder count per odd square at S ~ 10¹³ for the classes m ≡ 53, 61, 69 (mod 2310) against all odd m.
+- §49 addendum, `theory/layer2_worlds.md`:
+  - Odd squares are fed only from O. H feeds squares only through n = 2s², with m² − 2s² = 2τ(s²). Z feeds even squares freely.
+  - So the odd GGPY squares serve odd orbits. For the orbit of 1, which lives in H, Layer 2 is Conjecture A (Pell-near exits).
+  - Direct H-feeding infinitely often is a Mersenne-type problem (Heuristic).
+- Next construction: a Z-world GGPY triple with fed even squares near 2s².
