@@ -716,3 +716,18 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - Novelty: we did not find it. GitHub `1337isnot1337/solved-conjectures` issue 1206 (text pasted by Jordan, 2026-12-25) is another worker's 24-hour reservation of #414, with no fed-squares or GGPY argument. Another group is active on #414: watch it. Label stays Proved (informal) until an outside review.
 - Open: L3 (a positive density of odd orbits hitting a square) and Li's dynamic square gates.
 - Next falsification test: pre-register the count of fed squares ≤ M produced by GGPY-type triples (all a, s choices) against the total F(M) at M ~ 10¹⁰.
+
+## 49. Li's second layer; P37 (2026-12-26)
+- Layer 2 (Li Rem 12.4): actual orbits must reach fed squares. Locally that is hypothesis (T) on the GGPY squares.
+- **P37 (pre-registered, cac65fc).**
+  - Setup: 559 GGPY squares at S ∈ [5·10¹², 3.4·10¹⁴], one independent odd walk each.
+  - P37a PASS: hits/E = 1.053, 109 vs 103.5.
+  - P37b PASS: hits via the GGPY feeder / E_g = 1.081.
+  - P37c FAIL: mean count of the other feeders 0.696 < 0.75.
+  - Second method (sympy re-walk) matches exactly.
+  - `predictions/RESULT_2026-12-26_p37.md`.
+- Observed: odd orbits treat GGPY squares as ordinary gates.
+- Open:
+  - An even-world GGPY construction, since the orbit of 1 is mostly even.
+  - Why the other feeders of GGPY squares number 0.70 rather than ~1.
+- Next falsification test: pre-register the generic mean feeder count per odd square at S ~ 10¹³ for the classes m ≡ 53, 61, 69 (mod 2310) against all odd m.

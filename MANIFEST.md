@@ -37,3 +37,4 @@ Machine: 4-core Linux container. Compiler: gcc with -O2 (version printed by `gcc
 | data/annular/p36/lemmaC_check.txt | `gcc -O3 code/annular/exitsets/p36/collide.c -o collide && ./collide 10000 20000; ./collide 1000000 1002000; ./collide 10000000 10000500` | theory/exit_sets_kubilius.md, self-audit of Theorem 3″ |
 | data/feeding/python_check_first300.txt | `python3 code/feeding/ggpy_fed_check.py` | theory/fed_squares_ggpy.md §4 |
 | data/feeding/c_check_X5060.txt, c_check_X200000.txt | `gcc -O2 code/feeding/ggpy_fed.c -o g && ./g 5060 && ./g 200000` | theory/fed_squares_ggpy.md §4 |
+| data/feeding/p37/run1.txt, run2_sympy.txt | `./p37 1000 8000 2000000`; `python3 code/feeding/p37/p37_rewalk.py data/feeding/p37/run1.txt 3` | predictions/RESULT_2026-12-26_p37.md |
