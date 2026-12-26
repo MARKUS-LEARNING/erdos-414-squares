@@ -1,0 +1,36 @@
+# Literature protocol (standing rule, Jordan, 2026-12-26)
+
+**Rule.** Always do the most exhaustive search of existing literature possible, before starting a line of
+work and again before any "we did not find it" statement. The aim is twofold: never duplicate work
+unknowingly, and always check and build on existing work.
+
+**Why.** On 2026-12-26 we found that our fed-squares theorem, Theorem R and the exit-set theorems were
+already claimed in github.com/Hyp6666/erdos-414-spiro (2026-11-28). On 2026-12-20 we had read only that
+repository's README. See `corrections/2026-12-26_prior-art-hyp6666.md`.
+
+## Checklist (every item, every time)
+1. **arXiv**: listing search and the full text of every hit.
+2. **Web search**, in both standard and extended mode, by the mathematical object (for example
+   "τ(s² − j)", "first landing points", "square frontiers"), not only by our own wording. Include
+   non-English terms when a known source uses them (for example 平方, 前驱).
+3. **erdosproblems.com**: the problem page and its forum thread.
+4. **OEIS**: the sequence pages and their cross-references.
+5. **Zenodo, research blogs, review sites**: erdosproblemaday.com, research.muzz.in, pith.science.
+6. **GitHub**: search, then clone and read every known competitor repository **in full**: paper,
+   notes (including those in other languages), Lean files and experiments.
+7. **Citations**: follow the reference list of every hit one level down, and read the later papers
+   of the authors of any method we use.
+8. **Log** the search below: date, claim, sources read, outcome. Label prior art as Known (refereed)
+   or Known (claimed, unrefereed).
+9. **Build on it**: audit what we find, cite it, and extend it.
+
+## Known #414 sources (re-check each time)
+Li arXiv 2606.17926 · Mian–Siddique arXiv 2609.22298 · Hyp6666/erdos-414-spiro · Szczupak, Zenodo
+10.5281/zenodo.22757690 · research.muzz.in/n-plus-tau · erdosproblemaday.com/report/414 ·
+1337isnot1337/solved-conjectures issue 1206 · OEIS A064491, A165494–A165496 · GGPY IMRN 2011
+(arXiv 0803.2636) and part II (arXiv 2003.03661).
+
+## Log
+| date | claim | sources read | outcome |
+|---|---|---|---|
+| 2026-12-26 | all main claims | everything in `theory/literature_check_2026-12-26.md` | most analytic claims are prior art (Hyp6666) |
