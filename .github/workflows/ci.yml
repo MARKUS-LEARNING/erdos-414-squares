@@ -55,6 +55,7 @@ jobs:
           #print axioms Erdos414.overshoot_same_block
           #print axioms Erdos414.fed_squares_infinite_of_414
           #print axioms Erdos414.fed_squares_infinite_of_GGPY
+          #print axioms Erdos414.card_le_overshoots_add_collisions
           #print axioms Erdos414.two_pow_dvd_card_divisors
           #print axioms Erdos414.count_periodic
           #print axioms Erdos414.count_simple_div
