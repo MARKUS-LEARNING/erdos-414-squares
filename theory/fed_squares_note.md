@@ -71,7 +71,9 @@ We did not find this statement or argument in:
 The erdosproblems.com forum thread could not be read automatically.
 
 ## Questions for the reviewer
-1. **Definition of E₂ in GGPY 2009.** Does "E₂" mean exactly pq with p ≠ q, as our τ = 4 needs? Or does it allow ω = 2 with higher exponents?
-2. **Form of Theorem 2.** Is it stated for arbitrary admissible triples of linear forms with positive leading coefficients, including different leading coefficients (2310, 154, 30)? Or only for shifts x + h_i? If only for shifts, the reduction needs restating.
-3. **Possible strengthening.** Does the method give a count, such as ≫ X/(log X)² such n up to X in a suitable sense? We claim no count.
-4. **Prior art.** Is the statement folklore or already known?
+*Checked against arXiv math/0609615 (2026-12-26, through an automated page reader; confirm on the printed version):*
+- **E₂.** The paper defines E₂-numbers as "products of two distinct prime factors". So E₂ means pq with p ≠ q, which gives τ = 4 as we need.
+- **Scope of Theorem 2.** The forms are L_i(x) = a_ix + b_i with integer coefficients, a_i > 0, distinct forms, and admissibility as above. Nothing requires equal leading coefficients. "Hypothesis A" in §3 (common prime support of the a_i, and so on) is a normalization made inside the proof through L_i(An + B), not a hypothesis of the theorem. Our triple, with leading coefficients 2310, 154 and 30, is therefore covered.
+
+1. **Possible strengthening..** Does the method give a count, such as ≫ X/(log X)² such n up to X in a suitable sense? We claim no count.
+2. **Prior art.** Is the statement folklore or already known?
