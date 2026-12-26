@@ -1,0 +1,4 @@
+O: n=39406 pass=105 hits=3 sum q=3.369 | C: n=394060 pass=995 hits=39 sum q=34.167
+P47a pass-rate ratio = 1.055 (s.e. ~0.108) [0.80,1.25] PASS
+P47b mean-q ratio = 0.986 [0.50,2.00] PASS
+P47c observed hits with s>=1e4 = 3; Poisson(3.37) 95% range [0,7] PASS

@@ -807,3 +807,9 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Caveat.** (T) overestimates landing on random odd squares by about 13% in these runs (0.888, 0.845; both inside the band but about −2.5σ each).
 - **Open.** The heuristic count ≈ 1.4 ln X is about twice the orbit of 1's observed 21 squares below 10¹² (0.76 ln X). Candidates: selection bias of the orbit's exits, the (T) excess, bookkeeping.
 - **Next falsification test.** Compare A for exits actually visited by the orbit of 1 (from the 10¹² excursion data, s ≥ 10⁵) with A for random s at the same heights, pre-registering "equal within 20%". A gap would measure the selection bias directly.
+
+## 61. P47: no selection bias in the orbit's exits (2026-12-26)
+- **P47 (pre-registered): all PASS.** Orbit-of-1 exits (39,406, s ≥ 10⁴) vs 10 matched random s each: pass-rate ratio 1.055 ± 0.11, mean-q ratio 0.986. The model predicts the orbit's own 3 hits there (3.37). sympy 10/10.
+- So the √2-position and reach of the exits the orbit visits look random. This closes the "selection bias" open item of §11 at these heights (Observed, s ≤ 7·10⁵).
+- **The factor of 2 (exploratory).** Expected hits per unit ln s are ≈ 0.79 on the orbit at s ∈ [10⁴, 7·10⁵] vs ≈ 1.4 at s ≈ 10⁸–2·10⁹. The 1.4·ln X estimate was an extrapolation; A(s) rises slowly and seems to flatten.
+- **Next falsification test.** Map A(s) at s ≈ 10⁶, 10⁷ (model, random s, pre-registered interpolation between 0.79 and 1.40) and predict the orbit's next squares: expected count of new squares between 10¹² and 10¹⁴ = 2·∫A d ln s.
