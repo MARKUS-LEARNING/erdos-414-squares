@@ -14,15 +14,27 @@ Command: `gcc -O2 code/feeding/p38x/fcount.c -o fcount && ./fcount 200000 186000
 - This matches P37's 0.696. It is a post hoc explanation from one exploratory run.
 - **Next test:** pre-register F for rough roots of the other two pairs at a new size, with the rough-model value as the prediction.
 
-## 2. Fed even squares near 2s²: the linear-form route is dead (Proved (informal), elementary)
+## 2. Fed even squares near 2s²: what is proved and what is heuristic
 For the orbit of 1, a square must lie a short distance after an exit 2s²:
-- the orbit leaves the 2 mod 4 world at 2s² and moves among multiples of 4 for L steps;
-- it can hit k² only if 0 < k² − 2s² ≤ L·μ =: D.
-- With D fixed, k² − 2s² = d ∈ (0, D] is a Pell-type equation. Its solutions (k, s) form finitely many orbits under the unit 3 + 2√2, so there are O_D(log X) of them up to X.
-- A GGPY triple makes k run through linear progressions in a free variable x. A progression meets the exponentially sparse Pell set only O(log) times. So no linear-form construction gives infinitely many fed even squares at bounded distance from 2s².
+- the orbit leaves the 2 mod 4 world at 2s² and moves among multiples of 4 for a distance Δ;
+- it can hit k² only if 0 < k² − 2s² ≤ Δ.
 
-**What remains.**
-- The excursion length L is unbounded along the orbit.
-- For a "random" exit s, the chance that some k² lies in (2s², 2s² + D] is about D/(2√2 s). That is the Diophantine content of Conjecture A.
-- A proof would need the orbit's exits s to be equidistributed in the fractional part of s√2, at scale 1/s. That is a dynamical statement, not one about sieves.
-- **Status of Layer 2 for the orbit of 1:** open. We found no construction route. The question is equidistribution of exits.
+**Proved (informal), elementary count bound.** Fix D. The set P_D = {(k, s) : 0 < k² − 2s² ≤ D} is a finite union of orbits of the unit 3 + 2√2. Its members up to X number O_D(log X). So any construction, GGPY or otherwise, gives at most O_D(log X) fed even squares at distance ≤ D from some 2s² up to X.
+
+**Heuristic, not proved.** P_D is infinite, so this bound alone does not rule out infinitely many. A GGPY-style construction would need E2 values along the exponentially growing Pell sequences. Sieve and GPY methods give nothing there: it is a problem like asking for prime values along a Lucas sequence. We therefore treat the linear-form route as blocked, not disproved.
+
+**What is left.** The excursion length Δ is unbounded along the orbit. For a "random" exit s, a square lies in (2s², 2s² + Δ] with probability about Δ/(2√2 s). That is the Diophantine content of Conjecture A. A proof would need the orbit's exits to be equidistributed in the fractional part of s√2 at scale 1/s. That is a dynamical statement, not a sieve one.
+
+## 3. Equidistribution of exits (Observed, EXPLORATORY: this data was already seen, so this is not a test)
+Data: `data/orbit/excursions_merged_to_1e12.txt` (orbit of 1 to 10¹²; column 1 is s, column 8 the excursion length, column 11 the hits).
+- Statistic: u = (k² − 2s²)/(2√2 s), with k = ⌊s√2⌋ + 1. This is ≈ 1 − {s√2}.
+- Over 40,264 distinct exits with s ≥ 100: Kolmogorov–Smirnov D = 0.0047, below the 5% critical value 0.0068.
+- The fractions u < 0.01, 0.05, 0.1, 0.5 are 0.0100, 0.0494, 0.1006 and 0.5016.
+- So the exits look uniform in {s√2}.
+
+Ten excursions hit a square. Each had gap k² − 2s² below its length:
+- s = 1, 5, 19, 121, 257, 1581, 2783, 12247, 30407, 478205;
+- gaps 2 … 4606;
+- lengths 16 … 6.8·10⁶.
+
+A real test needs a fresh range, the orbit of 1 beyond 10¹², which is expensive. The alternative is independent walks started at fresh 2s² exits, pre-registered first.
