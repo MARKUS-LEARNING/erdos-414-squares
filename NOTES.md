@@ -704,3 +704,15 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
   - Fixed j is parity-blocked. Odd j is impossible for large m. The c² factoring is twin-type.
   - The one open route is a Heath-Brown τ(n) = τ(n+1)-style coincidence argument (Heuristic, untested).
 - Open: L2. Next falsification test: pre-register the count of fed squares ≤ M with the shape m² − j = a·P (Ω(P) ≤ 3) against the sieve-shape model, at M ~ 10⁸.
+
+## 48. L2 settled modulo GGPY: infinitely many n with n + τ(n) a square (2026-12-25)
+- **Theorem L2 (Proved (informal); one Known input, GGPY 2009 Theorem 2).**
+  - Statement: infinitely many n have n + τ(n) = □.
+  - Construction: n = (m − c)(m + c), with m − c and m + c drawn from an admissible triple 2310x + 61, 154x + 3, 30x + 1 (multipliers 1, 15, 77). Any two of these being E2 numbers gives τ(n) = c² with c ∈ {8, 16}.
+  - **Formalized** with GGPY as hypothesis: `fed_squares_infinite_of_GGPY` (lean/E414/FedGGPY.lean).
+  - Checked twice: Python with sympy, and C with trial division. 23,660 hits to x ≤ 2·10⁵, 0 violations.
+  - `theory/fed_squares_ggpy.md`.
+- Correction: §47 and `almost_all_reduction.md` §2 said L2 was parity-blocked. It is not. Fixing the pair of forms is blocked, but GGPY's triple trick lets the theorem choose the pair.
+- Novelty: we did not find it. GitHub `1337isnot1337/solved-conjectures` issue 1206 (text pasted by Jordan, 2026-12-25) is another worker's 24-hour reservation of #414, with no fed-squares or GGPY argument. Another group is active on #414: watch it. Label stays Proved (informal) until an outside review.
+- Open: L3 (a positive density of odd orbits hitting a square) and Li's dynamic square gates.
+- Next falsification test: pre-register the count of fed squares ≤ M produced by GGPY-type triples (all a, s choices) against the total F(M) at M ~ 10¹⁰.
