@@ -346,7 +346,7 @@ On branch `b2-audit`, PR #1 (draft): theory/B2_feederless_runs.md v2.
 - **Mian–Siddique 2609.22298.** Measures the least s with |W_{k,s}| = 1 for k ≤ 5000 (mean 10.7, median 8) and says "These are measurements, not theorems". It poses no question about growth.
 - **erdosproblemaday.com/report/414.** States the open step as "force single-component square frontiers for arbitrarily large k".
 
-**We did not find** unbounded collapse depth stated or proved in these. Not read: github 1337isnot1337/solved-conjectures issue 1206, because the fetch service hit its rate limit and the repository is outside this session's GitHub scope.
+**We did not find** unbounded collapse depth stated or proved in these. Issue 1206 of github 1337isnot1337/solved-conjectures was not readable here at first; Jordan pasted it on 2026-12-25: it is a 24-hour reservation of #414, with no fed-squares or GGPY argument (see §48).
 
 **Relevance, if D holds.** No uniform bound on synchronization time exists. Any route to #414 needs frontiers to become single-component for *some* arbitrarily large k, and D shows this cannot happen for *all* large k with bounded delay.
 
