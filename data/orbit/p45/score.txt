@@ -1,0 +1,5 @@
+r=1.3678
+cal: mean D=7476.4 median=4572.0 squares=0; tgt: mean D=11181.5 median=7032.0 squares=0
+ratio of means=1.4956 (rel. s.e. 0.036); P45a=1.0934 [0.88,1.12] PASS
+P45b=1.1245 [0.85,1.15] PASS
+P45c: S_t(1e4)=0.3985 S_c(1e4/r)=0.3690 diff=+0.0295 PASS

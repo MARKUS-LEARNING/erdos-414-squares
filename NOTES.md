@@ -796,3 +796,25 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **P44 (pre-registered, c173466).** 11,429 Pell-near exits at s ∈ [9·10⁷, 1.2·10⁹]. P44a PASS: 48 hits vs 45.4 predicted by (T). P44b FAIL: only 52% of hits have g ≤ 10⁴ (predicted ≥ 70%), because the Z-walk's reach grows with s. sympy re-walk 8/8 match.
 - **New heuristic, `theory/pell_landing.md`:** reach Λ(s) ≍ (log s)², landing ≍ 1/log s, exit rate ≍ 1/log s, so Q(X) ≍ log X (Conjecture A's order from three measured factors). Exploratory: Λ ≈ 7·10³ → 10⁴ from s ≈ 5·10⁷ to 5·10⁸.
 - **Next falsification test.** Pre-register Λ(s) at s ≈ 10¹⁰ from Λ = μ_Z/p_exit measured at s ≈ 10⁹.
+
+## 59. P45: the reach of Z-walks grows like (log s)² or a bit faster (2026-12-26)
+- **P45 (pre-registered, b357cdc): all PASS.** Calibration at s ≈ 10⁸, target at s ≈ 2.5·10⁹, 2000 walks each. The ratio of mean reach is 1.496 ± 0.054, against 1.368 predicted by (log s)². "No growth" and "∝ log s" are rejected. sympy re-walk 13/13 match.
+- **Caveat.** All parts landed high (+9%, +12%, +3 points). The growth looks like L^{2.6±0.2} (exploratory). If real, it pushes Q(X) above log X unless landing or exit rates compensate.
+- **Next falsification test.** Measure the exit rate ρ(s) of the conjugate odd orbits (factor 3) and the landing factor on one scale, and pre-register the product's growth in ln s: constant (Q ≍ log X) vs growing like L^{0.6}.
+
+## 60. P46: square hits per unit of ln s look constant (2026-12-26)
+- **P46 (pre-registered, f9afb4f): PASS.** A = ρ·K/(8√2), the expected square hits per unit of ln s, is 1.40 at s ≈ 10⁸ and 1.44 at s ≈ 2·10⁹ (ratio 1.027). The exit rate falls 10% and the landing integral rises 15%. Consistent with Conjecture A's order; cannot exclude growth like L^{0.6}. sympy 16/16.
+- **Caveat.** (T) overestimates landing on random odd squares by about 13% in these runs (0.888, 0.845; both inside the band but about −2.5σ each).
+- **Open.** The heuristic count ≈ 1.4 ln X is about twice the orbit of 1's observed 21 squares below 10¹² (0.76 ln X). Candidates: selection bias of the orbit's exits, the (T) excess, bookkeeping.
+- **Next falsification test.** Compare A for exits actually visited by the orbit of 1 (from the 10¹² excursion data, s ≥ 10⁵) with A for random s at the same heights, pre-registering "equal within 20%". A gap would measure the selection bias directly.
+
+## 61. P47: no selection bias in the orbit's exits (2026-12-26)
+- **P47 (pre-registered): all PASS.** Orbit-of-1 exits (39,406, s ≥ 10⁴) vs 10 matched random s each: pass-rate ratio 1.055 ± 0.11, mean-q ratio 0.986. The model predicts the orbit's own 3 hits there (3.37). sympy 10/10.
+- So the √2-position and reach of the exits the orbit visits look random. This closes the "selection bias" open item of §11 at these heights (Observed, s ≤ 7·10⁵).
+- **The factor of 2 (exploratory).** Expected hits per unit ln s are ≈ 0.79 on the orbit at s ∈ [10⁴, 7·10⁵] vs ≈ 1.4 at s ≈ 10⁸–2·10⁹. The 1.4·ln X estimate was an extrapolation; A(s) rises slowly and seems to flatten.
+- **Next falsification test.** Map A(s) at s ≈ 10⁶, 10⁷ (model, random s, pre-registered interpolation between 0.79 and 1.40) and predict the orbit's next squares: expected count of new squares between 10¹² and 10¹⁴ = 2·∫A d ln s.
+
+## 62. A(s) map (P48) and a frozen orbit prediction to 10¹⁴ (P49) (2026-12-26)
+- **P48 (pre-registered): PASS.** A = 0.985, 1.137, 1.151 at s ≈ 3·10⁵, 10⁶, 10⁷ (then 1.40, 1.44 at 10⁸, 2.5·10⁹). The exit rate falls and the landing integral rises; A creeps up and flattens. (T) is 7–14% high on odd squares at every scale. sympy 15/15.
+- **P49 (frozen, not yet run).** Using the A map and the orbit's exit factor c = 0.904 (fit at s ≤ 7·10⁵): expected new squares on the orbit of 1 are 2.35 in (10¹², 10¹³] and 4.73 in (10¹², 10¹⁴]; pairs Poisson(2.37), 95% range [0, 6]. Needs a long orbit run from the saved 10¹² state.
+- **Open.** Whether A → constant (Q ≍ log X) or keeps rising slowly. Whether the 10% (T) excess on odd squares has a structural cause.
