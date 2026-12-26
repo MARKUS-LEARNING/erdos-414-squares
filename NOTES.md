@@ -778,3 +778,15 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Mechanism (exploratory, `pfreq.c`).** Orbits over-visit multiples of every small prime: 3 by 16%, and 5–47 by 0.4–1.9%. Residue chains explain about 96% of the excess.
 - **Open.** Is the 0.19 residual from cross-prime interactions, or a correlation beyond residues?
 - **Next.** A joint chain on a large, well-populated modulus (a bigger model block or sparse estimation).
+
+## 56. Literature check: most candidate theorems are prior art (2026-12-26)
+- **Changed.** A full read of github.com/Hyp6666/erdos-414-spiro (2026-11-28, unrefereed, Codex-assisted) shows it already claims L2 (fed squares, τ ∈ {64, 256}, GGPY), long feederless runs (our Theorem R / Corollary D), and X log X ≪ Σ|E_s| ≤ Σa_s ≪ X log X (supersedes Theorems 3″, 4′, 5; implies Conjecture E). The L2 method is Known from GGPY, IMRN 2011. Our 2-adic trap and square-pair observations are in Szczupak (Zenodo, 2026-09) and research.muzz.in (2026-11, to 10⁹). Correction: `corrections/2026-12-26_prior-art-hyp6666.md`. Ledger: `theory/literature_check_2026-12-26.md`.
+- **Still not found elsewhere (all Observed/Heuristic):** orbit-of-1 squares beyond 10⁹ (21 below 10¹²); Pell-near structure of square-reaching exits; constant 2 in Σa_k ~ 2K log K; the P41 independence model; the residue-chain account of the 5.3% τ excess.
+- **Open.** Audit H66's frontier proof (Lemma "char" and the Tenenbaum step). Tell Goldston about the prior art (needs Jordan).
+- **Next falsification test.** Pre-register the H66 positive-proportion claim numerically: the fraction of odd roots S ∈ (X, 2X] with a feeder, at X = 10⁵ and 10⁶, should stay bounded below; freeze the predicted fraction in a prereg file before computing. If it decays like 1/log log X, their claim is suspect.
+
+## 57. Literature rule; audit of the H66 frontier proof; P43 (2026-12-26)
+- **Standing rule (Jordan).** Exhaustive literature search before and during any claim: `docs/LITERATURE_PROTOCOL.md`.
+- **Audit.** `theory/audit_hyp6666_frontiers.md`: no error found in the H66 "Square frontiers" proof. Tenenbaum's local upper bound (JNT 182, 2018, Thm 1) was checked against its statement: uniform as used. Label: Known (claimed, unrefereed), audited, no gap found.
+- **P43 (pre-registered, 58b5d06): all PASS** at k ≤ 10⁷. a/ln k ≈ 2.15 (flat); |E|/a 0.830 → 0.854; every k has |E_k| ≥ 0.5 ln k. sympy: 20/20 match. P43d (our constant 2) passed narrowly with a growing deviation (+0.75% → +4.33%); the slope looks like ≈ 2.17 (exploratory).
+- **Next falsification test.** Pre-register the leading constant: fit nothing; derive C from the independence model Σ_j P(τ(s² − j) ≥ j) with local factors, freeze, then test at k = 10⁸.

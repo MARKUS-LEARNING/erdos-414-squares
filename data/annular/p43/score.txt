@@ -1,0 +1,4 @@
+1e4: n=1000 mean a=19.820 a/ln k=2.141 |E|/a=0.8300 |E|/ln k=1.777 frac(|E|>=0.5 ln k)=1.000 pred a=19.673 dev=+0.75%
+1e5: n=1000 mean a=24.845 a/ln k=2.157 |E|/a=0.8380 |E|/ln k=1.808 frac(|E|>=0.5 ln k)=1.000 pred a=24.190 dev=+2.71%
+1e6: n=1000 mean a=29.678 a/ln k=2.148 |E|/a=0.8490 |E|/ln k=1.824 frac(|E|>=0.5 ln k)=1.000 pred a=28.786 dev=+3.10%
+1e7: n=1000 mean a=34.835 a/ln k=2.161 |E|/a=0.8543 |E|/ln k=1.846 frac(|E|>=0.5 ln k)=1.000 pred a=33.391 dev=+4.33%
