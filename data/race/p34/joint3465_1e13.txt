@@ -1,0 +1,1 @@
+pi(3|n)=0.3870 q=3465 generic_mean=16.2372 markov_pred_orbit_mean=17.0058 excess=4.73%
