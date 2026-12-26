@@ -790,3 +790,9 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Audit.** `theory/audit_hyp6666_frontiers.md`: no error found in the H66 "Square frontiers" proof. Tenenbaum's local upper bound (JNT 182, 2018, Thm 1) was checked against its statement: uniform as used. Label: Known (claimed, unrefereed), audited, no gap found.
 - **P43 (pre-registered, 58b5d06): all PASS** at k ≤ 10⁷. a/ln k ≈ 2.15 (flat); |E|/a 0.830 → 0.854; every k has |E_k| ≥ 0.5 ln k. sympy: 20/20 match. P43d (our constant 2) passed narrowly with a growing deviation (+0.75% → +4.33%); the slope looks like ≈ 2.17 (exploratory).
 - **Next falsification test.** Pre-register the leading constant: fit nothing; derive C from the independence model Σ_j P(τ(s² − j) ≥ j) with local factors, freeze, then test at k = 10⁸.
+
+## 58. Pell-near landings: P44 (2026-12-26)
+- **Literature protocol run** (log in `docs/LITERATURE_PROTOCOL.md`): no source treats landings from Pell-near exits. Hyp6666 `notes/exits.md` covers entries to H, square-avoiding prefixes and 2-adic spectra, not this.
+- **P44 (pre-registered, c173466).** 11,429 Pell-near exits at s ∈ [9·10⁷, 1.2·10⁹]. P44a PASS: 48 hits vs 45.4 predicted by (T). P44b FAIL: only 52% of hits have g ≤ 10⁴ (predicted ≥ 70%), because the Z-walk's reach grows with s. sympy re-walk 8/8 match.
+- **New heuristic, `theory/pell_landing.md`:** reach Λ(s) ≍ (log s)², landing ≍ 1/log s, exit rate ≍ 1/log s, so Q(X) ≍ log X (Conjecture A's order from three measured factors). Exploratory: Λ ≈ 7·10³ → 10⁴ from s ≈ 5·10⁷ to 5·10⁸.
+- **Next falsification test.** Pre-register Λ(s) at s ≈ 10¹⁰ from Λ = μ_Z/p_exit measured at s ≈ 10⁹.

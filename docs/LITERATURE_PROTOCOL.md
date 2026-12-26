@@ -34,3 +34,4 @@ Li arXiv 2606.17926 · Mian–Siddique arXiv 2609.22298 · Hyp6666/erdos-414-spi
 | date | claim | sources read | outcome |
 |---|---|---|---|
 | 2026-12-26 | all main claims | everything in `theory/literature_check_2026-12-26.md` | most analytic claims are prior art (Hyp6666) |
+| 2026-12-26 | Pell-near exits, landing, Conjecture A | Hyp6666 notes/exits.md (full), logarithmic-orbits.md headings, square-barriers.md; Szczupak Zenodo; research.muzz.in; OEIS A165494–A165496; web: divisors along Pell/Lucas sequences, n+τ(n) and Pell, equidistribution of s√2 along dynamical sequences | nothing on landings from Pell-near exits; the 2s² exit structure is Known (Szczupak, Hyp6666, OEIS) |
