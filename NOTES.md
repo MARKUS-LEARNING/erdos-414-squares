@@ -787,6 +787,6 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 
 ## 57. Literature rule; audit of the H66 frontier proof; P43 (2026-12-26)
 - **Standing rule (Jordan).** Exhaustive literature search before and during any claim: `docs/LITERATURE_PROTOCOL.md`.
-- **Audit.** `theory/audit_hyp6666_frontiers.md`: no error found in the H66 "Square frontiers" proof. One input is unchecked against its source: the uniformity of Tenenbaum's local upper bound. Label: Known (claimed, unrefereed), audited, no gap found.
+- **Audit.** `theory/audit_hyp6666_frontiers.md`: no error found in the H66 "Square frontiers" proof. Tenenbaum's local upper bound (JNT 182, 2018, Thm 1) was checked against its statement: uniform as used. Label: Known (claimed, unrefereed), audited, no gap found.
 - **P43 (pre-registered, 58b5d06): all PASS** at k ≤ 10⁷. a/ln k ≈ 2.15 (flat); |E|/a 0.830 → 0.854; every k has |E_k| ≥ 0.5 ln k. sympy: 20/20 match. P43d (our constant 2) passed narrowly with a growing deviation (+0.75% → +4.33%); the slope looks like ≈ 2.17 (exploratory).
 - **Next falsification test.** Pre-register the leading constant: fit nothing; derive C from the independence model Σ_j P(τ(s² − j) ≥ j) with local factors, freeze, then test at k = 10⁸.

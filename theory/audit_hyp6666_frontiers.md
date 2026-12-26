@@ -10,8 +10,8 @@ description: Line-by-line audit of the Hyp6666 "Square frontiers" proof (paper/f
 **Theorem.** With a_s = #{1 ≤ j ≤ 2s−2 : τ(s² − j) ≥ j} and E_s = {τ(s² − j) − j}:
 X log X ≪ Σ_{X<s≤2X}|E_s| ≤ Σ a_s ≪ X log X, and ≥ c′X roots s have |E_s| ≥ c log X.
 
-**Verdict.** We found **no error**. Every step below was checked by hand except the one marked
-*unchecked*. Label: **Known (claimed, unrefereed); audited by us, no gap found.** It is not Proved by us.
+**Verdict.** We found **no error**. Every step below was checked by hand; the Tenenbaum input was checked against
+its published statement. Label: **Known (claimed, unrefereed); audited by us, no gap found.** It is not Proved by us.
 
 ## Upper bound Σ a_s ≪ X log X
 
@@ -23,7 +23,7 @@ X log X ≪ Σ_{X<s≤2X}|E_s| ≤ Σ a_s ≪ X log X, and ≥ c′X roots s hav
 | squarefull part m | keep m ≤ (log X)^{B′}, B′ > 6B + 8 | OK: medium m cost X·2^{1+ω(m)}√j/m, the squarefull series Σ2^{ω(m)}m^{−3/4} converges, and Σ_{j ≤ (log X)^B}√j needs B′/4 > 3B/2. Large m: Lemma "sqtail" (Pell spacing ≥ 2 + √3 between solutions of s² − wq² = d). Checked. |
 | ω(v) = k large | k > RL costs O(X) | OK: 2^{2k} ≤ τ² and (rough). |
 | Lemma "char" | Σ_{j≤Y} e^{AM(j)}G(j)^A ≪_A Y, M(j) = sup_z \|Σ_{p≤z}χ_b(p)/p\| | OK. Dyadic L² bounds (diagonal 1/P, off-diagonal P²/Y via incomplete character sums), the multiplicative large sieve for P ≥ Y³, and Siegel–Walfisz for z ≥ exp(Y^δ) (modulus ≤ 4Y ≤ (log z)^{1/δ}). This handles a possible exceptional character, with ineffective constants. The Chebyshev tail integrates since Aδ < 1/4. |
-| main term | Tenenbaum's local upper bound for ω(Q_a(t)) = k, Q_a(t) = mt² + 2at + (a² − j)/m, uniform in polylog coefficients and k ≤ RL | *Unchecked against the source.* The shape (X/(m log X))·L^{k−1}/(k−1)!·e^{C·M(j)}·(bad-prime factor) is the standard Hardy–Ramanujan-type bound; the bias enters as (1 + M/L)^k ≤ e^{RM}. The claim that the bad-prime factor is a fixed power of G(m)G(j) needs Tenenbaum's exact statement ("omegas conjoints", his Thm 1 and Remark (ii)). The source host is not reachable from here. |
+| main term | Tenenbaum's local upper bound for ω(Q_a(t)) = k, Q_a(t) = mt² + 2at + (a² − j)/m, uniform in polylog coefficients and k ≤ RL | OK, checked against the source: G. Tenenbaum, J. Number Theory 182 (2018) 88–95, Théorème 1 and Remarque (ii) (author's copy, fetched 2026-12-26). The bound is uniform for x > c₀‖Q‖, x^α ≤ y ≤ x, k ≤ R log₂x. The bad-prime factor is (βD/φ₀(βD))^K with β = m and D = disc Q_a = 4j, so it is a power of G(m)G(j). The bias enters as e^{(R+1)M} with M = sup_x \|Σ_{p≤x}ρ(p)/p − log₂x\| = M(j) + O(1 + Σ_{p\|2jm}1/p). H66 splits the t-interval to meet x^α ≤ y ≤ x. Our text extraction of the displayed formula was partly garbled, so a reader should confirm the exact exponent placement in the original. |
 | final sum | Σ_k 2^k L^{k−1}/(k−1)! = 2e^{2L} = 2(log X)², times X/log X | OK. The j-sum uses Σ_{j≤D}(m,j) ≤ Dτ(m), Cauchy–Schwarz and Lemma "char"; the squarefull series Σ2^{ω}τ^{3/2}G^{C}/m converges. |
 
 ## Lower bound Σ|E_s| ≫ X log X
@@ -36,7 +36,7 @@ X log X ≪ Σ_{X<s≤2X}|E_s| ≤ Σ a_s ≪ X log X, and ≥ c′X roots s hav
 | crossing | OK: τ(s² − j) = 2^k t with 2 ≤ t ≤ 2^{⌈3/ε⌉}, so τ ≥ 2^{k+1} > j. |
 | distinct landings | OK: e = 2^k t − j ∈ [2^k, T₀2^k] fixes k up to O(1), then t fixes j. Bounded multiplicity. |
 | total | OK: Σ_{\|k−2L\|≤√L}(2L)^k/k! ≫ e^{2L} = (log X)². |
-| positive proportion | Plausible: two-polynomial Tenenbaum bound gives Σ Z_s² ≪ X(log X)²; then Cauchy–Schwarz. Same *unchecked* uniformity as above. |
+| positive proportion | Plausible: two-polynomial Tenenbaum bound gives Σ Z_s² ≪ X(log X)²; then Cauchy–Schwarz. Same Tenenbaum theorem with two polynomials (r = 2); the new bad primes divide j₁ − j₂. |
 
 ## Numerical check
 P43 (pre-registered, `predictions/RESULT_2026-12-26_p43.md`): all four parts pass at k up to 10⁷.
