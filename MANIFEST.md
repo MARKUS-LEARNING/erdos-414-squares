@@ -39,3 +39,4 @@ Machine: 4-core Linux container. Compiler: gcc with -O2 (version printed by `gcc
 | data/feeding/c_check_X5060.txt, c_check_X200000.txt | `gcc -O2 code/feeding/ggpy_fed.c -o g && ./g 5060 && ./g 200000` | theory/fed_squares_ggpy.md §4 |
 | data/feeding/p37/run1.txt, run2_sympy.txt | `./p37 1000 8000 2000000`; `python3 code/feeding/p37/p37_rewalk.py data/feeding/p37/run1.txt 3` | predictions/RESULT_2026-12-26_p37.md |
 | data/feeding/p38/run1_a.txt, run1_b.txt, run2_recount.txt, fit_bins_2e12_to_2e18.txt | `./e2c 1048576 2097152`; `./e2c 4194304 8388608`; `python3 code/feeding/p38/p38_recount.py X0 10000` | predictions/RESULT_2026-12-26_p38.md |
+| data/annular/p39/run1.txt, run2_sympy.txt | `./anat 500000 502000`; `python3 code/annular/exitsets/p39/p39_sympy.py 500000 500005` | predictions/RESULT_2026-12-26_p39.md |

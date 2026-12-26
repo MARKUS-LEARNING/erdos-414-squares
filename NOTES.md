@@ -755,3 +755,8 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - Proved count still M/(log M)^{21+ε}. The route to (log M)³ needs a small-prime lemma for GPY-type weights (the analogue of Maynard's Prop 4.2). Conjectured, recorded in `fed_squares_note.md`.
 - **Formalized:** `card_le_overshoots_add_collisions` (lean/E414/CollisionCount.lean), step 2 of Theorem 3″. Certified deficits give at least |S| − #{x ∈ S : x mod 2^{V′} ∈ S, V′ < v(x)} distinct overshoots. Theorem 3″'s elementary combinatorics is now all in Lean (Lemmas A, B, C and this step). Analytic inputs (Lemma L, F, Λ, L2) remain informal.
 - Next: Conjecture E's large-prime obstruction (coordinator's item 3), or the small-prime lemma for GPY weights.
+
+## 53. Conjecture E: loss anatomy, P39 (2026-12-26)
+- **P39 (pre-registered, 391d4bd): all PASS at k ∈ (5·10⁵, 5·10⁵ + 2000].** Ratio 0.842. The loss is 64% odd-τ-part deficits and 36% certified cross-block pairs. Class sizes are geometric (n₃/n₂ = 0.174). A sympy recount matches exactly.
+- `theory/conjecture_E_anatomy.md`: the obstruction is certification, not collisions. A multiplicity route would give Conjecture E from Σ_o m_o² ≪ Σa, an upper-bound correlation that is not parity-blocked. Open.
+- Next falsification test: pre-register Σ_o m_o²/Σa at k ≈ 10⁶.
