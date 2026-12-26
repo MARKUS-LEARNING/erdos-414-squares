@@ -20,3 +20,33 @@ Classes of equal overshoot have sizes with a geometric tail, about 0.17 per extr
 - This is an *upper* bound for a correlation of τ at two shifts of k² with an exact difference, so it is not parity-blocked.
 - A plausible attack is to fix the difference d = j − j′ and the 2-adic data, and use Lemma C plus a sieve upper bound for τ(k² − j) − τ(k² − j + d) = d.
 - **Status:** open. Next test: pre-register Σ_o m_o² / Σa at k ≈ 10⁶ (observed ≈ 1.4 at k ≈ 1.5·10⁴).
+
+## 4. Stress test and an independence picture (2026-12-26)
+
+**Trying to break the multiplicity bound (Observed).** M2/Σa, with M2 = Σ_k Σ_o m_o(k)², stays in
+[1.34, 1.46] for every range tried: all k ≤ 1.5·10⁵; windows at 5·10⁵, 2·10⁶, 10⁷, 3·10⁷, 10⁸, 10⁹;
+multiples of 30030, 720720 and 9699690; squares k = m². The largest class ever seen has 7 members.
+The ratio drifts slightly *down* as k grows. P40 (pre-registered, three fresh windows up to k ≈ 2.9·10⁹)
+passed. Nothing we tried makes collisions grow with log k.
+
+**The reduction (Proved (informal), elementary).** Let P(K) be the number of ordered pairs j ≠ j′ of
+active deficits of the same k ≤ K with equal overshoot. Then M2 = Σa + P(K), and Cauchy–Schwarz gives
+Σ|E_k| ≥ (Σa)²/M2. So **if P(K) ≤ C·Σ_{k≤K} a_k, then Conjecture E holds with c = 1/(1 + C).**
+
+**Why C ≤ 1 under independence (Proved (informal), for the model only).** Suppose the values τ(k² − j)
+at different j were independent with one law f. A pair needs τ_j = j + o and τ_{j′} = j′ + o, so
+E[P]/n = Σ_j Σ_o f(j+o) Σ_{j′≠j} f(j′+o) ≤ Σ_j Σ_o f(j+o)·P(τ > o) ≤ Σ_j P(τ ≥ j) = E[a].
+The key point: for a fixed overshoot o, the values j′ + o are *distinct*, so the probabilities of
+hitting them add up to at most 1. So the model's ratio is at most 2.
+
+**The data match the model (Observed; P41 pre-registered and passed).** With f the pooled empirical law
+of τ(k² − j), and no fitted constant, the model gives 1.397 vs observed 1.405 (k ≈ 10⁴, seen first) and
+1.361 vs 1.348 (k ≈ 2·10⁶, frozen beforehand). So overshoot collisions look like coincidences of
+independent τ values. The 2-adic structure (Lemma C) and the odd τ-part are already inside f.
+
+**What a proof needs (open).** An upper bound, on average over k, for the probability that τ takes two
+*prescribed exact values* at two shifts of k², uniform enough that the "distinct values add to ≤ 1"
+step survives. Rankin's trick (1[τ = s] ≤ (τ/s)^a) loses this exactness: it only gives
+P(K) ≪ K(log K)^{O(1)}, far from C·K log K. Upper-bound sieves (Nair–Tenenbaum, Henriot) handle
+multiplicative weights, and 1[τ(n) = s] is not multiplicative. Status: **Conjectured** (P(K) ≪ Σa),
+now with a zero-parameter model that predicts the constant.

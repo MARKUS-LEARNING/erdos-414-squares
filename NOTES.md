@@ -760,3 +760,9 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **P39 (pre-registered, 391d4bd): all PASS at k ∈ (5·10⁵, 5·10⁵ + 2000].** Ratio 0.842. The loss is 64% odd-τ-part deficits and 36% certified cross-block pairs. Class sizes are geometric (n₃/n₂ = 0.174). A sympy recount matches exactly.
 - `theory/conjecture_E_anatomy.md`: the obstruction is certification, not collisions. A multiplicity route would give Conjecture E from Σ_o m_o² ≪ Σa, an upper-bound correlation that is not parity-blocked. Open.
 - Next falsification test: pre-register Σ_o m_o²/Σa at k ≈ 10⁶.
+
+## §54 (2026-12-26) Conjecture E: stress test of the multiplicity route
+- Changed: tried to break M2 ≪ Σa (M2 = Σ_k Σ_o m_o²) at k up to 2.9·10⁹, structured and square k: ratio 1.34–1.46, max class 7, drifting down. P40 (3 fresh windows) PASS; P41 zero-parameter independence model PASS (1.361 vs 1.348 at k≈2·10⁶). Both checked by C (msq.c, msq2.c) and sympy.
+- Proved (informal): P(K) ≤ C·Σa ⇒ Conjecture E with c = 1/(1+C); under independence C ≤ 1 ("distinct values add to ≤ 1"). theory/conjecture_E_anatomy.md §4.
+- Open: an average upper bound for τ at two shifts of k² taking prescribed exact values; Rankin loses log powers, sieve upper bounds need multiplicative weights.
+- Next falsification test: does the model still match within 0.04 on structured k (primorial multiples, where the ratio runs ≈ 0.07 higher)? If it fails there, local factors (j mod small p) carry real correlation.

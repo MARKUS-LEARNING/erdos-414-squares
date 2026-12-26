@@ -1,0 +1,5 @@
+nk=500 sum a=18833 sum|E|=16097 ratio=0.8547 sum m^2/sum a=1.3418 max class=5 (at k=30000124)
+
+real	0m3.201s
+user	0m3.199s
+sys	0m0.000s
