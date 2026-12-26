@@ -75,5 +75,5 @@ The erdosproblems.com forum thread could not be read automatically.
 - **E₂.** The paper defines E₂-numbers as "products of two distinct prime factors". So E₂ means pq with p ≠ q, which gives τ = 4 as we need.
 - **Scope of Theorem 2.** The forms are L_i(x) = a_ix + b_i with integer coefficients, a_i > 0, distinct forms, and admissibility as above. Nothing requires equal leading coefficients. "Hypothesis A" in §3 (common prime support of the a_i, and so on) is a normalization made inside the proof through L_i(An + B), not a hypothesis of the theorem. Our triple, with leading coefficients 2310, 154 and 30, is therefore covered.
 
-1. **Possible strengthening..** Does the method give a count, such as ≫ X/(log X)² such n up to X in a suitable sense? We claim no count.
+1. **Possible strengthening.** Does the method give a count, such as ≫ X/(log X)² such n up to X in a suitable sense? We claim no count.
 2. **Prior art.** Is the statement folklore or already known?
