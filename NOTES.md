@@ -736,3 +736,8 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
   - So the odd GGPY squares serve odd orbits. For the orbit of 1, which lives in H, Layer 2 is Conjecture A (Pell-near exits).
   - Direct H-feeding infinitely often is a Mersenne-type problem (Heuristic).
 - Next construction: a Z-world GGPY triple with fed even squares near 2s².
+
+## 50. P37c explained (exploratory); Z-world route dead (2026-12-26)
+- The P37c deficit comes from roughness, not from the residue classes. Mean F for random odd roots is 0.97; for the classes mod 2310 it is 0.96; for rough roots (L₁, L₂ free of primes ≤ 100) it is 0.69, matching P37's 0.70. Exploratory: `theory/z_world_route.md` §1.
+- Fed even squares within bounded distance of 2s² form a Pell set, O(log X) of them. Linear-form (GGPY) constructions can't reach it (Proved (informal)). Layer 2 for the orbit of 1 reduces to equidistribution of exits s in the fractional part of s√2, at scale 1/s (open).
+- Next falsification test: pre-register the rough-model F for pairs (1,3) and (2,3) at a new size. Separately, test whether the fractional part of s√2 over the orbit-of-1 exits s is uniform (we have 1887 exits below 1.1·10⁹ in the merged excursion data).
