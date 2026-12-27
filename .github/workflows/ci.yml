@@ -96,3 +96,13 @@ jobs:
           /tmp/orb5 30000000 B.txt resume > B2.log
           test "$(tail -1 A.log)" = "$(tail -1 B2.log)"
           test "$(sort -u A.txt | md5sum)" = "$(sort -u B.txt | md5sum)"
+      - name: orbO agrees with orb5 (second orbit method) and resumes cleanly
+        run: |
+          gcc -O2 -fopenmp -o /tmp/orbO code/orbit/orbO.c -lm
+          cd /tmp
+          /tmp/orbO 30000000 O.txt fresh > O.log
+          cmp O.txt A.txt
+          /tmp/orbO 10333158 P.txt fresh > P.log
+          /tmp/orbO 30000000 P.txt resume > P2.log
+          cmp O.txt P.txt
+          test "$(tail -1 O.log | sed 's/.*HASH=//')" = "$(tail -1 P2.log | sed 's/.*HASH=//')"

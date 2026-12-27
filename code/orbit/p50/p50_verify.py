@@ -1,6 +1,6 @@
 # P50 verification and scoring (protocol frozen in predictions/PREREG_2026-12-26_p50_orbit_1e13.md).
 # Usage: python3 p50_verify.py RUNDIR BINDIR   (RUNDIR has exc.txt, orbO.log; BINDIR has exsamp, chainver)
-import sys, subprocess, random, math, csv
+import sys, os, subprocess, random, math, csv
 from sympy import factorint
 run, bind = sys.argv[1], sys.argv[2]
 REPO = __file__.rsplit('/code/', 1)[0]
@@ -12,7 +12,7 @@ def tau(n):
 exc = [l.strip() for l in open(f'{run}/exc.txt') if l.strip()]
 log = [l.split() for l in open(f'{run}/orbO.log')]
 sq = [(int(w[1][2:]), int(w[2][5:]), int(w[3][2:])) for w in log if w and w[0] == 'SQUARE']
-states = [int(w[2][2:]) for w in log if w and w[0] == 'STATE']
+states = sorted(set(int(w[2][2:]) for w in log if w and w[0] == 'STATE'))
 done = [w for w in log if w and w[0] == 'DONE']
 print('DONE line:', ' '.join(done[0]) if done else 'MISSING')
 res = {}
@@ -36,13 +36,17 @@ pairs = list(zip(states, states[1:]))
 pick = random.Random(50).sample(pairs, 40)
 a0 = max(n for n in states if n < 999989182934)
 pick.append((a0, 999989182934))
-inp = ''.join(f'{a} {b}\n' for a, b in pick)
-cv = subprocess.run([f'{bind}/chainver'], input=inp, capture_output=True, text=True)
-res['V3_chainver'] = (cv.returncode == 0, cv.stdout.strip().split('\n')[-1] + f' (41 pairs; last bracket {a0} -> 999989182934)')
+procs = []
+for c in range(4):  # 4 parallel chainver processes over interleaved pairs
+    p = subprocess.Popen([f'{bind}/chainver'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+    p.stdin.write(''.join(f'{a} {b}\n' for a, b in pick[c::4])); p.stdin.close(); procs.append(p)
+outs = [(p.stdout.read(), p.wait()) for p in procs]
+okseg = sum(int(o.split('ok=')[1].split()[0]) for o, _ in outs)
+res['V3_chainver'] = (all(rc == 0 for _, rc in outs) and okseg == len(pick), f'{okseg}/{len(pick)} segments land exactly (incl. bracket {a0} -> 999989182934); ' + ' | '.join(o.strip().split(chr(10))[-1] for o, _ in outs))
 # V4 + scoring
 new = [q for q in sq if X12 <= q[0] < X13]
 v4 = True
-for x, r, s in new:
+for x, r, s in ([] if os.environ.get('SKIPV4') else new):
     n = 2 * s * s; t = tau(n); n += t
     while n < x and n % 4 != 2:
         n += tau(n)

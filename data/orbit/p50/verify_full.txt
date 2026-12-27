@@ -1,0 +1,16 @@
+DONE line: DONE N=10000000000000 m=5000000000005 nH=308598398311 nexc=117648 nsq=22 HASH=f464046e6313580c
+V4 re-walk 3898128999424 1974368 1396089 OK
+V4 re-walk 3898306694569 1974413 1396089 OK
+V1_exc PASS | old 40278 lines, orbO 40681 lines below 1e12, missing 0, extra 403
+V1_squares PASS | orbO squares <1e12: 20 (file lists 20; 21 counts the square 1)
+V2_exsamp PASS | 76967 exits with 2s^2 in [1e12,1e13); exsamp lines identical: True
+V3_chainver PASS | 41/41 segments land exactly (incl. bracket 999922653454 -> 999989182934); segments ok=11 bad=0 steps=22629509 | segments ok=10 bad=0 steps=20417985 | segments ok=10 bad=0 steps=20964862 | segments ok=10 bad=0 steps=20737794
+V4_sympy PASS | 2 new squares re-walked
+new squares in [1e12,1e13): 2  pairs: 1 
+P50a [0,4] pairs: PASS
+P2 Q(1e13) = 23 in 21..25: True
+even hit root 1974368 s 1396089: P49b next even square reached True, gap 7582, k mod 4 = 0, gap<1e4 True, in candidates False
+
+real	43m24.028s
+user	61m5.001s
+sys	0m0.192s

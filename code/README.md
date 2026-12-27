@@ -6,10 +6,11 @@ Compile C with `gcc -O2` (add `-fopenmp -lpthread` where the file uses threads).
 | File | Role | Status |
 |---|---|---|
 | `orb5.c` | Resumable segmented-sieve orbit runner, full-state restart, FNV orbit hash (CI restart test) | **current** |
+| `orbO.c` | Orbit via its H-world shadow (odd m, odd-only division-free sieve), about 5× orb5; byte-identical to orb5 on overlaps; ran to 10¹³ (P50) | **current** (orb5 kept as the check) |
 | `orb4.c` | orb3 with counters printed and excursions flushed | superseded by orb5 |
 | `orb3.c` | Runner that produced the 10¹² data (Q(10¹²) = 21) | historical; outputs frozen |
 | `orb.c`, `orb2.c`, `e414.c` | Early orbit / all-starts merge checkers | historical |
-| `exsamp.c` | Computes the excursion from 2s² directly, without the orbit (P24) | current |
+| `exsamp.c` | Computes the excursion from 2s² directly, without the orbit (P24, P50 V2; prime-limit fix 2026-12-27) | current |
 | `exc.c`, `exit.c`, `visit.c`, `visit2.c` | Excursion and visit statistics | historical |
 | `verify.py`, `walk_check.py`, `neven_rewalk.py` | Independent Python/sympy re-walks | current cross-checks |
 
