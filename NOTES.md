@@ -832,3 +832,11 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Literature.** Two repositories new to our log: PatrickGartside/erdos-414 (orbit of 1 to 10⁹, self-described as reproducing known results) and a vibemathing template (no claims). H66 unchanged since 2026-11-28.
 - **Open.** Jordan's OK on the cuts; the Goldston follow-up (recommended).
 - **Next falsification test.** Derive C in Σa ~ C·K log K from a zero-parameter local-factor model, freeze it, and test at K = 10⁸ with two programs (fail if off by more than 2%).
+
+## 65. The constant in Σa: square shifts explain the "2.16" (P51, 2026-12-28)
+- **Changed.** `theory/sigma_a_constant.md`. Σ_{k≤K} a_k counts the steps n → h(n) that reach or jump over a square (Proved, elementary). Split a_k = S_k (square shifts j = c², where k² − c² = (k−c)(k+c)) + N_k.
+- **Proposition S (Proved (informal); input Henriot 2012 Thm 3).** Σ_{X<k≤2X} S_k ≪ X(log X)^{2√2−2} log log X, so the square part is o(K log K).
+- **P51 (pre-registered, fcb7271): all PASS.** S grows like (log k)^{0.825} from k = 10⁸ to 10¹⁴ (predicted 0.70–0.95; exponent 1 rejected). S/M = 0.771–0.773 at every scale 10⁵–10¹⁴. Full a_k at 3·10⁸: 42.417 vs model 42.461. Second methods: p29_measure (2000/2000 identical), sympy 20/20.
+- **Reading (Heuristic).** The square surplus is partly cancelled by a depletion of the non-square shifts, a fraction θ that falls slowly (0.87 → 0.71 from 10⁵ to 3·10⁸). That makes the slope look like 2.16–2.2 at accessible sizes.
+- **Conjecture C2 (Conjectured):** Σa_k ~ 2K log K. Open part: Σ N_k ≤ (2 + o(1))K log K.
+- **Next falsification test.** Extend P51 to k = 10¹⁶–10¹⁸ (128-bit) and pre-register S/M ∈ [0.742, 0.802] and the local exponent in [0.75, 0.90].
