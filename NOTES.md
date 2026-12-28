@@ -840,3 +840,9 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Reading (Heuristic).** The square surplus is partly cancelled by a depletion of the non-square shifts, a fraction θ that falls slowly (0.87 → 0.71 from 10⁵ to 3·10⁸). That makes the slope look like 2.16–2.2 at accessible sizes.
 - **Conjecture C2 (Conjectured):** Σa_k ~ 2K log K. Open part: Σ N_k ≤ (2 + o(1))K log K.
 - **Next falsification test.** Extend P51 to k = 10¹⁶–10¹⁸ (128-bit) and pre-register S/M ∈ [0.742, 0.802] and the local exponent in [0.75, 0.90].
+
+## 66. Orbit-of-1 write-up; the R(N) constant (2026-12-28)
+- `theory/orbit1_pell_note.md`: one self-contained note for track 6 (census to 10¹³ with the 11 Pell-near pairs, the mechanism, the tested heuristic, and what a proof would need). No new compute.
+- `theory/rn_constant_assessment.md`: English summary of H66's R(N) ≤ 0.741 log N proof, and why the crossing-count method stops there. The primorial centre is already optimal; a single point sees the same jump-length scale (log X)^{2 log 2}; capping does not help. Heuristic. Verdict: drop track 13 unless a merging idea appears.
+- **Open.** C2's non-square upper bound. Lower bound for the square part, Σ S_k ≫ X(log X)^{2√2−2−ε}.
+- **Next falsification test.** P51 extended to k = 10¹⁶–10¹⁸ (see §65).
