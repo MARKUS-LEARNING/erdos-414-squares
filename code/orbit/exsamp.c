@@ -15,7 +15,7 @@ static void sieve_tau(u64 lo,u64*r,uint32_t*ta){ u64 hi=lo+W;
     for(u64 m=st;m<hi;m+=p){u64 i=m-lo;uint32_t e=1; r[i]/=p; while(r[i]%p==0){r[i]/=p;e++;} ta[i]*=(e+1);} }
   for(u64 i=0;i<W;i++) if(r[i]>1) ta[i]*=2; }
 int main(int c,char**v){
-  u64 smax=strtoull(v[1],0,10); u64 lim=isq(2*smax*smax+(1ULL<<24))+2;
+  u64 smax=strtoull(v[1],0,10); u64 lim=isq(4*smax*smax)+2; // was isq(2smax^2+2^24): too short for spans > 2^24 (correction 2026-12-27)
   char*isc=calloc(lim+1,1); pr=malloc(8*lim); np=0;
   for(u64 i=2;i<=lim;i++) if(!isc[i]){pr[np++]=i; for(u64 j=i*i;j<=lim;j+=i) isc[j]=1;}
   u64 n=0,cap=1<<20; u64*S=malloc(8*cap); unsigned long long t;
@@ -26,7 +26,7 @@ int main(int c,char**v){
     #pragma omp for schedule(dynamic,16)
     for(u64 q=0;q<n;q++){ u64 s=S[q]; u64 sx=2*s*s; u64 lo=sx; sieve_tau(lo,r,ta);
       u64 t0=ta[0]; u64 x=sx+t0; u64 etau=(t0/2)%4, eentry=x%8, steps=0,ne=0,no=0,nodd=0,hits=0;
-      while(1){ while(x>=lo+W){lo+=W; sieve_tau(lo,r,ta);} u64 tt=ta[x-lo];
+      while(1){ if(x+W>=lim*lim){fprintf(stderr,"FATAL prime list too short at x=%llu\n",(unsigned long long)x); exit(3);} while(x>=lo+W){lo+=W; sieve_tau(lo,r,ta);} u64 tt=ta[x-lo];
         if((x&3)==2) break;
         steps++; if(x&1) nodd++; else if(__builtin_ctzll(x)%2==0) ne++; else no++; if(tt&1) hits++;
         x+=tt; }

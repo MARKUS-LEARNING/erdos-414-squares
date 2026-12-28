@@ -818,3 +818,11 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **P48 (pre-registered): PASS.** A = 0.985, 1.137, 1.151 at s ≈ 3·10⁵, 10⁶, 10⁷ (then 1.40, 1.44 at 10⁸, 2.5·10⁹). The exit rate falls and the landing integral rises; A creeps up and flattens. (T) is 7–14% high on odd squares at every scale. sympy 15/15.
 - **P49 (frozen, not yet run).** Using the A map and the orbit's exit factor c = 0.904 (fit at s ≤ 7·10⁵): expected new squares on the orbit of 1 are 2.35 in (10¹², 10¹³] and 4.73 in (10¹², 10¹⁴]; pairs Poisson(2.37), 95% range [0, 6]. Needs a long orbit run from the saved 10¹² state.
 - **Open.** Whether A → constant (Q ≍ log X) or keeps rising slowly. Whether the 10% (T) excess on odd squares has a structural cause.
+
+## 63. P50: the orbit of 1 to 10¹³, one new pair (2026-12-27)
+- **New program `code/orbit/orbO.c`** walks the H-world shadow m → m + τ(m) on odd m (h(2m) = 2h(m)) with an odd-only, division-free sieve, and walks each excursion exactly. About 5× faster than orb5. It matches orb5 byte for byte on two overlaps.
+- **Run from 1 to 10¹³** (about 8 h, two restarts resumed from saved state): 117,648 exits. All four frozen checks pass: old 10¹² data reproduced and the same orbit as orb3; orbit-free re-walk identical on 76,967 new exits; 41/41 factoring spot checks; sympy re-walk of both new squares.
+- **Observed: Q(10¹³) = 23.** The new pair is 1974368² and 1974413² from exit s = 1396089, gap 7,582, k ≡ 0 mod 4. The odd phase lasted 10.7 million steps (the longest seen).
+- **Scores.** P50a PASS (1 pair, expected 1.175). P49b PASS. 12-20 P2 PASS (21..25), P3 consistent, P4 split (gap < 10⁴ yes; not in the g ≤ 1500 list). P49a (to 10¹⁴) open.
+- **Correction.** Check V2 found a bug in `exsamp.c` (prime list too short for spans > 2²⁴). It is fixed, and no past data are affected (`corrections/2026-12-27_exsamp-prime-limit.md`).
+- **Next falsification test.** P49a: (10¹³, 10¹⁴] should hold 1.19 more pairs (P49's model, nothing refitted). It needs about 3 days on 4 cores, or roughly half a day on a 64-core machine. orbO resumes from `exc.txt.state` at 10¹³ (final state saved as `data/orbit/p50/orbO_state_at_1e13.txt`; copy it to `<excfile>.state` and run `orbO 100000000000000 <excfile> resume`).
