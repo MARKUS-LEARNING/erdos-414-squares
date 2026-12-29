@@ -846,3 +846,9 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - `theory/rn_constant_assessment.md`: English summary of H66's R(N) ≤ 0.741 log N proof, and why the crossing-count method stops there. The primorial centre is already optimal; a single point sees the same jump-length scale (log X)^{2 log 2}; capping does not help. Heuristic. Verdict: drop track 13 unless a merging idea appears.
 - **Open.** C2's non-square upper bound. Lower bound for the square part, Σ S_k ≫ X(log X)^{2√2−2−ε}.
 - **Next falsification test.** P51 extended to k = 10¹⁶–10¹⁸ (see §65).
+
+## 67. Conjecture C2: what it needs (2026-12-29)
+- **Reformulation (Proved, elementary).** Σ_{k≤K} a_k = Σ_{k≤K} C(k²), where C(y) counts the edges passing over y (Li's and H66's component quantity). C2 says crossing counts at squares have the same mean (2 log k) as at all integers.
+- **Reduction (Heuristic sketch).** Small-prime statistics (fundamental lemma; the pairs (k, j) have level K^{1−ε}) and the mean of τ of the rough part (divisor pairing, level K) are reachable. They would give C2 if the parity of the number of large primes did not depend on the block of shifts j. Sieve information cannot rule that out, so no sieve proof gives the constant 2. Needed: Hypothesis Λ_sq (Liouville of the rough part of k² − j averages to zero over j ≤ (log K)^A). Not found in the literature.
+- **Verdict.** C2 stays Conjectured. It hits the same parity wall as Track B, L2 and Conjecture A.
+- **Next falsification test.** None planned on C2 itself. The smaller reachable targets are the lower bound for the square part and an explicit sieve constant C′; see `theory/C2_reduction.md` §4.
