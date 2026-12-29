@@ -852,3 +852,9 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Reduction (Heuristic sketch).** Small-prime statistics (fundamental lemma; the pairs (k, j) have level K^{1−ε}) and the mean of τ of the rough part (divisor pairing, level K) are reachable. They would give C2 if the parity of the number of large primes did not depend on the block of shifts j. Sieve information cannot rule that out, so no sieve proof gives the constant 2. Needed: Hypothesis Λ_sq (Liouville of the rough part of k² − j averages to zero over j ≤ (log K)^A). Not found in the literature.
 - **Verdict.** C2 stays Conjectured. It hits the same parity wall as Track B, L2 and Conjecture A.
 - **Next falsification test.** None planned on C2 itself. The smaller reachable targets are the lower bound for the square part and an explicit sieve constant C′; see `theory/C2_reduction.md` §4.
+
+## 68. C2 second pass (2026-12-29, "forge on")
+- **Proposition S⁻ (Proved (informal), sketch):** Σ_{X<k≤2X} S_k ≫ X(log X)^{2√2−2}(log log X)^{−1}, via the Kubilius model for (k−c, k+c) plus Poisson large deviations (optimum α = √2). With Proposition S, the square part is settled up to log log powers.
+- **Explicit C′:** dropped. Known explicit Shiu-type constants (Bordellès 2402.12333) cover intervals only and are astronomically large. Σa ≪ K log K stays inexplicit (H66).
+- **Parity:** the refined need is Hypothesis I_sq (the law of τ(rough part) is independent of the block of j). Λ_sq is necessary but maybe not sufficient (correction to §67's wording). Smoothing in y is tautological (§3b). Closest literature: Pouly (Zenodo, 2026-12-20) needs H ≥ N^{1−o(1)}; we need polylog H.
+- **Open / next falsification test:** C2 stays Conjectured. No new test planned. The independence model (assumes I_sq) already matches 3e8 within 0.1%.
