@@ -832,3 +832,23 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Literature.** Two repositories new to our log: PatrickGartside/erdos-414 (orbit of 1 to 10⁹, self-described as reproducing known results) and a vibemathing template (no claims). H66 unchanged since 2026-11-28.
 - **Open.** Jordan's OK on the cuts; the Goldston follow-up (recommended).
 - **Next falsification test.** Derive C in Σa ~ C·K log K from a zero-parameter local-factor model, freeze it, and test at K = 10⁸ with two programs (fail if off by more than 2%).
+
+## 65. The constant in Σa: square shifts explain the "2.16" (P51, 2026-12-28)
+- **Changed.** `theory/sigma_a_constant.md`. Σ_{k≤K} a_k counts the steps n → h(n) that reach or jump over a square (Proved, elementary). Split a_k = S_k (square shifts j = c², where k² − c² = (k−c)(k+c)) + N_k.
+- **Proposition S (Proved (informal); input Henriot 2012 Thm 3).** Σ_{X<k≤2X} S_k ≪ X(log X)^{2√2−2} log log X, so the square part is o(K log K).
+- **P51 (pre-registered, fcb7271): all PASS.** S grows like (log k)^{0.825} from k = 10⁸ to 10¹⁴ (predicted 0.70–0.95; exponent 1 rejected). S/M = 0.771–0.773 at every scale 10⁵–10¹⁴. Full a_k at 3·10⁸: 42.417 vs model 42.461. Second methods: p29_measure (2000/2000 identical), sympy 20/20.
+- **Reading (Heuristic).** The square surplus is partly cancelled by a depletion of the non-square shifts, a fraction θ that falls slowly (0.87 → 0.71 from 10⁵ to 3·10⁸). That makes the slope look like 2.16–2.2 at accessible sizes.
+- **Conjecture C2 (Conjectured):** Σa_k ~ 2K log K. Open part: Σ N_k ≤ (2 + o(1))K log K.
+- **Next falsification test.** Extend P51 to k = 10¹⁶–10¹⁸ (128-bit) and pre-register S/M ∈ [0.742, 0.802] and the local exponent in [0.75, 0.90].
+
+## 66. Orbit-of-1 write-up; the R(N) constant (2026-12-28)
+- `theory/orbit1_pell_note.md`: one self-contained note for track 6 (census to 10¹³ with the 11 Pell-near pairs, the mechanism, the tested heuristic, and what a proof would need). No new compute.
+- `theory/rn_constant_assessment.md`: English summary of H66's R(N) ≤ 0.741 log N proof, and why the crossing-count method stops there. The primorial centre is already optimal; a single point sees the same jump-length scale (log X)^{2 log 2}; capping does not help. Heuristic. Verdict: drop track 13 unless a merging idea appears.
+- **Open.** C2's non-square upper bound. Lower bound for the square part, Σ S_k ≫ X(log X)^{2√2−2−ε}.
+- **Next falsification test.** P51 extended to k = 10¹⁶–10¹⁸ (see §65).
+
+## 67. Conjecture C2: what it needs (2026-12-29)
+- **Reformulation (Proved, elementary).** Σ_{k≤K} a_k = Σ_{k≤K} C(k²), where C(y) counts the edges passing over y (Li's and H66's component quantity). C2 says crossing counts at squares have the same mean (2 log k) as at all integers.
+- **Reduction (Heuristic sketch).** Small-prime statistics (fundamental lemma; the pairs (k, j) have level K^{1−ε}) and the mean of τ of the rough part (divisor pairing, level K) are reachable. They would give C2 if the parity of the number of large primes did not depend on the block of shifts j. Sieve information cannot rule that out, so no sieve proof gives the constant 2. Needed: Hypothesis Λ_sq (Liouville of the rough part of k² − j averages to zero over j ≤ (log K)^A). Not found in the literature.
+- **Verdict.** C2 stays Conjectured. It hits the same parity wall as Track B, L2 and Conjecture A.
+- **Next falsification test.** None planned on C2 itself. The smaller reachable targets are the lower bound for the square part and an explicit sieve constant C′; see `theory/C2_reduction.md` §4.

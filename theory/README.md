@@ -50,6 +50,10 @@ Superseded, kept as the record:
 
 `fed_squares_ggpy.md`: **L2 settled modulo GGPY (Known)**: infinitely many n with n + τ(n) a square, via three linear forms (Formalized as GGPY ⇒ L2 in FedGGPY.lean).
 
+`orbit1_pell_note.md`: **self-contained write-up** of the orbit-of-1 census to 10¹³ and the Pell-near mechanism (2026-12-28).
+
+`sigma_a_constant.md`: the constant in Σa_k; square-shift term (Proposition S); Conjecture C2 (C = 2).
+
 `almost_all_reduction.md`: almost-all merging (blueprint L3/L4) and #414 each imply L2, infinitely many fed squares (Formalized in Feeding.lean); routes to L2. `route_large_primes.md`: why the log log losses in Track B resist elementary routes.
 
 There is no other theory file. Conjecture A and its heuristic are in `../NOTES.md` §1–§12 and in the pre-registrations under `../predictions/`.
