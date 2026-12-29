@@ -8,7 +8,7 @@ C2 (`theory/sigma_a_constant.md`): Σ_{k≤K} a_k ~ 2K log K. Proposition S show
 o(K log K). What is missing is the upper bound Σ N_k ≤ (2 + o(1))K log K for the non-square shifts.
 (The matching lower bound has the same difficulty.) Status labels as in the project rules.
 
-## 1. Reformulation (Proved, elementary)
+## 1. Reformulation (Formalized: lean/E414/Crossing.lean)
 Let C(y) = #{m < y : m + τ(m) ≥ y}, the number of edges m → h(m) that pass over or land on y.
 This is the quantity in Li's and Hyp6666's component bound (R(N) ≤ C(y) for every y > N).
 1. Σ_{k≤K} a_k = Σ_{k≤K} C(k²), since an edge reaching k² from below starts in ((k−1)², k²).
