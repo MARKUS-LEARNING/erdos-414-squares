@@ -874,4 +874,4 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - Claim 4b (1 − 0.826^f) is a fitted curve; data lie systematically below it as f grows. His count 18,039 not matched (range unknown).
 - Our own bug (odd start gap mixing parities in the claim-5 walk) was found and fixed before reporting.
 - Credit: the |U_k| ≤ 2 range and the parity/mod-4 counts are Tsakalis's; we did not find them earlier in the literature. Reply to the issue drafted, NOT posted (needs Jordan's OK).
-- Open / next falsification test: any k > 2784 with |U_k| ≥ 3 or a same-parity pair (run to 2e5 in progress/see RESULT addendum).
+- Open / next falsification test: any k > 2784 with |U_k| ≥ 3 or a same-parity pair (none up to k = 2e5, C and Python identical; next: beyond 2e5).
