@@ -848,7 +848,7 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Next falsification test.** P51 extended to k = 10¹⁶–10¹⁸ (see §65).
 
 ## 67. Conjecture C2: what it needs (2026-12-29)
-- **Reformulation (Proved, elementary).** Σ_{k≤K} a_k = Σ_{k≤K} C(k²), where C(y) counts the edges passing over y (Li's and H66's component quantity). C2 says crossing counts at squares have the same mean (2 log k) as at all integers.
+- **Reformulation (Formalized 2026-12-29: `lean/E414/Crossing.lean`, `a_eq_crossCount`, `a_eq_a'`).** Σ_{k≤K} a_k = Σ_{k≤K} C(k²), where C(y) counts the edges passing over y (Li's and H66's component quantity). C2 says crossing counts at squares have the same mean (2 log k) as at all integers.
 - **Reduction (Heuristic sketch).** Small-prime statistics (fundamental lemma; the pairs (k, j) have level K^{1−ε}) and the mean of τ of the rough part (divisor pairing, level K) are reachable. They would give C2 if the parity of the number of large primes did not depend on the block of shifts j. Sieve information cannot rule that out, so no sieve proof gives the constant 2. Needed: Hypothesis Λ_sq (Liouville of the rough part of k² − j averages to zero over j ≤ (log K)^A). Not found in the literature.
 - **Verdict.** C2 stays Conjectured. It hits the same parity wall as Track B, L2 and Conjecture A.
 - **Next falsification test.** None planned on C2 itself. The smaller reachable targets are the lower bound for the square part and an explicit sieve constant C′; see `theory/C2_reduction.md` §4.
@@ -856,5 +856,12 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 ## 68. C2 second pass (2026-12-29, "forge on")
 - **Proposition S⁻ (Proved (informal), sketch):** Σ_{X<k≤2X} S_k ≫ X(log X)^{2√2−2}(log log X)^{−1}, via the Kubilius model for (k−c, k+c) plus Poisson large deviations (optimum α = √2). With Proposition S, the square part is settled up to log log powers.
 - **Explicit C′:** dropped. Known explicit Shiu-type constants (Bordellès 2402.12333) cover intervals only and are astronomically large. Σa ≪ K log K stays inexplicit (H66).
-- **Parity:** the refined need is Hypothesis I_sq (the law of τ(rough part) is independent of the block of j). Λ_sq is necessary but maybe not sufficient (correction to §67's wording). Smoothing in y is tautological (§3b). Closest literature: Pouly (Zenodo, 2026-12-20) needs H ≥ N^{1−o(1)}; we need polylog H.
+- **Parity:** the refined need is Hypothesis I_sq (the law of τ(rough part) is independent of the block of j). Λ_sq is necessary but maybe not sufficient (correction to §67's wording). Smoothing in y is tautological (§3b). Closest literature: Pouly (Zenodo, 2026-12-20) needs H ≥ N^{1−o(1)}, and his Thm 1.3–1.4 show multiplicative methods cannot go shorter; we need polylog H.
 - **Open / next falsification test:** C2 stays Conjectured. No new test planned. The independence model (assumes I_sq) already matches 3e8 within 0.1%.
+- **Formalized (2026-12-29):** the crossing identity a_k = C(k²) for every k ≥ 1, its sum over k ≤ K, and the fact that the shift j = 2k−1 never counts. File `lean/E414/Crossing.lean`, no sorry, standard axioms only. Second method: a Python brute force for k ≤ 400 found 0 mismatches.
+
+## 69. Consolidation (2026-12-29, Jordan chose "Consolidate #414")
+- `docs/STATUS_2026-12-29_414.md`: one reviewer-ready table of settled results (labels, files, origin), what is open, and the parity wall.
+- Lean: crossing identity Formalized (`lean/E414/Crossing.lean`).
+- Hyp6666 repo disappeared from GitHub; archival copy of 1c90a7e kept (project files, SHA-256 in the status doc).
+- Next falsification test: none on #414 until a new idea about the large-prime law near squares.

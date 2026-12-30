@@ -82,11 +82,24 @@ points within polylog(k) of the squares.
 
 ### 3c. Literature (2026-12-29; see the log in docs/LITERATURE_PROTOCOL.md)
 - **Pouly, "Chowla averages with only the constant term varying"**, Zenodo 10.5281/zenodo.25441689
-  (2026-12-20). This is the closest result to our family. From the record's summary (the PDF was not
-  reachable from here): for P(n) + h with deg P = d and h ≤ H ≤ N^d, the moment bound is
-  ≪ (1 + log⁺(N^{d−1}/H))/log N. For d = 2 that gives cancellation only when H ≥ N^{1−o(1)}. Our
-  range is H = (log N)^{A}, where the bound is trivial. The paper says a single fixed shift
-  (n² + 1) is open. **So the shortest known constant-term average is about N, against our polylog.**
+  (2026-12-20; unrefereed; the author says it was written with substantial help from OpenAI models).
+  We read the abstract, Theorems 1.1–1.4, Corollary 1.5 and the related-work section. This is the
+  closest result to our family.
+  - Thm 1.2: for P(n) + h with h in an interval of length H, N < n ≤ 2N, L = N^{d−1}, every moment of
+    the λ-mean over h is ≪ (1 + log max(1, L/H))/log N. For n² this gives cancellation only when
+    H ≥ N^{1−o(1)}. At H = (log N)^{A} it gives nothing.
+  - **Thm 1.3–1.4 (a barrier, the important part for us):** for H ≤ L the bound is sharp in the
+    class of completely multiplicative signs that differ from λ on a set of primes with Σ1/p < ∞. It
+    is also sharp under the strong L-function condition (A). So no argument that uses only "λ is
+    multiplicative with good L-functions" gives cancellation over shifts h ≤ N^{1−δ}, let alone
+    polylog. This is with free weights on n and h. Our sum has specific weights, so it is a barrier
+    for methods, not a disproof of Λ_sq or I_sq.
+  - Thm 1.1 (single h, x ≤ h, outside a sparse exceptional set) does not apply: our shifts are −j,
+    with j tiny compared with the range of k.
+  - Related work it cites, already in our ledger or not needed: Teräväinen (n^d + h, occurrence),
+    Baier–Zhao (primes n² + h, H ≥ z^{1/2+ε}), Wilson (random polynomials).
+  **So the shortest known constant-term average is about N, against our polylog, and Pouly shows
+  that general multiplicative methods cannot shorten it.**
 - Browning–Sofos–Teräväinen, arXiv 2212.10373 (Crelle 2026), and Kravitz–Woo–Xu, arXiv 2512.03292:
   these vary all coefficients, or the last two, over huge boxes (up to exp(X^δ)). Not applicable.
 - Andreevski, arXiv 2610.28328 (2026-10): joint local law of (Ω(n), Ω(n+1)), Tao–Teräväinen circle
@@ -95,7 +108,8 @@ points within polylog(k) of the squares.
   deviations (α = √2, 2 log 2) we need.
 
 **Verdict.** No known theorem crosses the wall at the polylog range. The gap from Pouly's range is
-N^{1−o(1)} versus (log N)^{A}, which is huge, not technical. C2 stays Conjectured. The square part
+N^{1−o(1)} versus (log N)^{A}, which is huge, not technical. By Pouly's Thm 1.3–1.4, closing it needs
+arithmetic specific to λ (or τ) beyond multiplicativity and L-function bounds. C2 stays Conjectured. The square part
 is now settled up to log log powers (S⁻ and S).
 
 ## 4. What would change our mind
