@@ -875,3 +875,10 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - Our own bug (odd start gap mixing parities in the claim-5 walk) was found and fixed before reporting.
 - Credit: the |U_k| ≤ 2 range and the parity/mod-4 counts are Tsakalis's; we did not find them earlier in the literature. Reply to the issue drafted, NOT posted (needs Jordan's OK).
 - Open / next falsification test: any k > 2784 with |U_k| ≥ 3 or a same-parity pair (none up to k = 2e5, C and Python identical; next: beyond 2e5).
+
+## 71. Parity wall: second literature review and untried methods (2026-12-30, Jordan: "2. Let's be bold")
+- **Literature (Known (claimed, unrefereed), mostly OpenAI preprints, Sept–Dec 2026):** ordinary two-point Chowla; μ(p − 1) = 1 infinitely often; Poisson–Dirichlet law for p − 1; no Landau–Siegel zeros (Tao blog sketch, Banks/Kerr/Green digests); ERH for Dedekind zeta. All use two linear forms (or have no parity content). None reaches k² − j. For one irreducible quadratic even sign changes of λ are open (Teräväinen Conj. 1.2).
+- **New forms of the wall:** (1) I_sq ⇐ PD(1) for k² − j uniformly in j; Bharadwaj–Rodgers give PD at level 1 only, quadratics have level 1/2 (Heuristic link). (2) Harmonic form: Λ_sq needs near square-root cancellation in Σλ(n)e(m√n), m ≤ √X/J (Heuristic). (3) Siegel-zero conspiracies are harmless for Λ_sq (complete sums of (k² − j | q) equal −1; checked q ≤ 103, j < 40).
+- **Proved (elementary):** dilation identity Σ_{k≤K, p∣k} λ(k² − p²j) = Σ_{m≤K/p} λ(m² − j). Route R1 (dilation lift + entropy decrement) analysed: fails at the sparse pattern k² − jy², by a power.
+- **Ranked next steps:** R3 numerical I_sq test (cheap falsification), R1 note, R4 parity window LP, R2 transfer of the PD method (bold), R5 function-field model. Jordan's call.
+- **Next falsification test:** R3, the law of large prime factors of k² − j by block of j against PD(1).
