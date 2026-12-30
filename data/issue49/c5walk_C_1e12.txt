@@ -1,0 +1,23 @@
+X=1000000000000 W=100000000 G=98 runs=913099 truncated=0
+pred pi^2/(4 ln X)=0.08930
+unconditional odd fraction 4∤tau = 0.09196  ratio 1.0298
+walk exit rate per step (age>=1) = 0.08740  ratio 0.9787
+age 1..10: 0.08715   age>10: 0.08776   ratio 0.9930
+  age  1 alive   913099 hazard 0.09468
+  age  4 alive   693527 hazard 0.08491
+  age  7 alive   530264 hazard 0.08714
+  age 10 alive   402856 hazard 0.08847
+  age 13 alive   305009 hazard 0.08815
+  age 16 alive   231544 hazard 0.08588
+  age 19 alive   176486 hazard 0.08796
+  age 22 alive   133877 hazard 0.08742
+  age 25 alive   101514 hazard 0.08856
+  age 28 alive    76870 hazard 0.08596
+  age 31 alive    58535 hazard 0.08701
+  age 34 alive    44517 hazard 0.08999
+  age 37 alive    33720 hazard 0.08989
+  age 40 alive    25546 hazard 0.08694
+
+real	0m6.239s
+user	0m5.898s
+sys	0m0.272s

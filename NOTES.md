@@ -865,3 +865,13 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - Lean: crossing identity Formalized (`lean/E414/Crossing.lean`).
 - Hyp6666 repo disappeared from GitHub; archival copy of 1c90a7e kept (project files, SHA-256 in the status doc).
 - Next falsification test: none on #414 until a new idea about the large-prime law near squares.
+
+## 70. Issue 49 recheck (2026-12-30, Jordan: "Yes do this")
+- Issue 49 (Alexios Tsakalis, AI-assisted, unreviewed): numerical data on the hypotheses of Li's Thm 12.2, U_k = A_k(E_k), k ≤ 99999, CSV attached.
+- P52 (prereg e48bef0, frozen before runs): **all preregistered checks PASS.** C (`code/issue49/u49.c`) and Python (`u49.py`) are byte-identical; Mian–Siddique's ledger agrees to k = 5000; Li's table agrees to 12; his CSV agrees on every row (94 rows list a different pair of the ≥3 offsets).
+- Observed (k ≤ 99999): |U_k| > 2 for 213 k, last 2784; |U_k| = 1 only at 3, 5, 315; same-parity |U_k| = 2 only at k = 9; 0 ∈ U_k for 6,833 k (6,806 odd squares); 1/3 of odd-square gates have no feeder; 160/213 exceptions have an even walker ≡ 0 mod 4.
+- Claim 5: exit rate of u → u + τ(u)/2 is 0.98 × π²/(4 ln X) at 1.25e9 and 1e12, flat in age. The constant has a short first-principles derivation (u = p·m²), Heuristic.
+- Claim 4b (1 − 0.826^f) is a fitted curve; data lie systematically below it as f grows. His count 18,039 not matched (range unknown).
+- Our own bug (odd start gap mixing parities in the claim-5 walk) was found and fixed before reporting.
+- Credit: the |U_k| ≤ 2 range and the parity/mod-4 counts are Tsakalis's; we did not find them earlier in the literature. Reply to the issue drafted, NOT posted (needs Jordan's OK).
+- Open / next falsification test: any k > 2784 with |U_k| ≥ 3 or a same-parity pair (none up to k = 2e5, C and Python identical; next: beyond 2e5).
