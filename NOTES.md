@@ -882,3 +882,10 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - **Proved (elementary):** dilation identity Σ_{k≤K, p∣k} λ(k² − p²j) = Σ_{m≤K/p} λ(m² − j). Route R1 (dilation lift + entropy decrement) analysed: fails at the sparse pattern k² − jy², by a power.
 - **Ranked next steps:** R3 numerical I_sq test (cheap falsification), R1 note, R4 parity window LP, R2 transfer of the PD method (bold), R5 function-field model. Jordan's call.
 - **Next falsification test:** R3, the law of large prime factors of k² − j by block of j against PD(1).
+
+## 72. R2: transfer map of the 2026 PD method to k² − j (2026-12-30, Jordan chose R2)
+- Read the OpenAI PD-for-(p − 1) paper's architecture (Known (claimed, unrefereed)). Its only beyond-level-1/2 input is a one-sided marked Type II estimate on the prime endpoint p = mn, with (log x)^{−D} savings.
+- **Sparsity obstruction (Heuristic verdict + Observed evidence):** squares are power-sparse. Via 1_□ = λ * 1, T = Σ_{k≤√X} λ(k² − j) splits into dyadic pieces of size ≈ 0.5√X, already the trivial bound for T. P53 (prereg 37af7c9, C = Python at 10⁶ and 10⁷, C to 10⁸): all 4 checks PASS 15/15; pieces cancel by factors 69–1716; T ≈ X^{1/4}. Parametrizing by k instead needs level-one root equidistribution (record ≈ x^{0.65}, Pascadi 2024).
+- Every sieve, marking, memory and probability step would transfer. A level-one theorem for quadratic roots would give PD(1) for k² − j and I_sq.
+- **Verdict:** R2 closed as a transfer. The wall has now appeared three times as polynomial sparsity (R1, harmonic form, R2).
+- **Next falsification test:** none on the wall. Candidates: R4 (parity window LP) or switch problems; Jordan's call.
