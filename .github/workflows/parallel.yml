@@ -44,3 +44,10 @@ jobs:
           key: square-diff-a2bbc6fd79-${{ hashFiles('lean/bridge/lakefile.toml', 'lean/bridge/lean-toolchain') }}
       - name: Compile both upstream proofs
         run: lake build OAI.Combinatorics.SquareDifference.Main OAI.NumberTheory.Ostmann.Arithmetic.DivisorGrowth
+      - name: Link and audit the orbit theorem
+        run: |
+          set -eo pipefail
+          cp ../E414/Parallel.lean .
+          lake env lean -o Parallel.olean Parallel.lean
+          LEAN_PATH=. lake env lean Bridge.lean | tee /tmp/bridge.txt
+          ! grep -q sorryAx /tmp/bridge.txt

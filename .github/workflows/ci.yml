@@ -30,6 +30,7 @@ jobs:
           if grep -q sorryAx /tmp/pattern-axioms.txt; then exit 1; fi
           cat > /tmp/Axioms.lean <<'EOF'
           import E414
+          #print axioms Erdos414.parallel_orbit
           #print axioms Erdos414.square_flips
           #print axioms Erdos414.shadow_avoiding
           #print axioms Erdos414.odd_hit_of_double_meets
