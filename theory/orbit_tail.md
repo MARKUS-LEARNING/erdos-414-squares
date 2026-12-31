@@ -38,3 +38,16 @@ Reproduce from the repository root with assertions enabled.
 g++ -std=c++17 -O3 -Wall -Wextra code/orbit/shadow_overlap.cpp -o /tmp/overlap
 gzip -dc data/orbit/p50/excursions_orbit1_to_1e13.txt.gz | /tmp/overlap | cmp - data/orbit/shadow/overlap.csv
 ```
+
+## Selection check
+
+The appropriate comparison matters. In a separate [control calculation](../code/orbit/pair_controls.cpp), start at each odd square with root ≤ 4,000. Exactly 393 of 2,000 reach their doubles. Next start at each positive even square with root ≤ 4,000. Find the first subsequent square, censoring at 4,000². Of 2,000 starts, 1,984 resolve and 1,977 of those reach an odd square which subsequently reaches its double. Deduplicating the endpoints gives **392 paired odd squares among 398 distinct endpoints**. This is a finite census with a cutoff chosen during exploration. The two populations have different selection rules and the endpoints share trajectories.
+
+In particular, through this cutoff every paired odd square except 1 occurs as the first square after some positive even square. This follows from the counts since 1 cannot be such an endpoint. No universal inclusion is assumed. The comparison suggests that the 11 paired endpoints on the orbit of 1 tell us much more about what happens *after* an even-square hit than about the existence of a future hit.
+
+The control tests pairing by walking from each odd square until reaching or crossing twice its value, independently of the archived orbit. Reproduce with
+
+```sh
+g++ -O3 -std=c++17 code/orbit/pair_controls.cpp -o /tmp/pairs
+/tmp/pairs | cmp - data/orbit/shadow/controls.csv
+```
