@@ -2,6 +2,10 @@
 
 Each file is **frozen** once merged. Corrections go in `corrections/` (dated), and newer files supersede older ones. This index says which file is current.
 
+## December 31 review
+
+Start with the [correction ledger](../corrections/2026-12-31_review.md) for amendments to the frozen notes, including the interpretation of P53 and the depth estimates. [Square-shift patterns](square_shift_patterns.md) replaces the withdrawn Proposition S⁻ sketch. See the [current assessment](../docs/STATUS_2026-12-29_414.md) for prior art and the open problems.
+
 ## Track A: collapse depth d(k) (Li's annular framework)
 
 **Current claim (Proved (informal), candidate, not expert-reviewed).** d(k) ≥ (log k)^{1−o(1)} for infinitely many k. More precisely, d(k) ≥ log k · exp(−A log log k / log log log k).
@@ -56,4 +60,4 @@ Superseded, kept as the record:
 
 `almost_all_reduction.md`: almost-all merging (blueprint L3/L4) and #414 each imply L2, infinitely many fed squares (Formalized in Feeding.lean); routes to L2. `route_large_primes.md`: why the log log losses in Track B resist elementary routes.
 
-There is no other theory file. Conjecture A and its heuristic are in `../NOTES.md` §1–§12 and in the pre-registrations under `../predictions/`.
+Conjecture A and its heuristic are in `../NOTES.md` §1–§12 and in the pre-registrations under `../predictions/`.

@@ -10,7 +10,7 @@
 \newcommand{\Lc}{\mathcal{L}}
 \title[Feederless squares and collapse depth]{Long runs of feederless squares for $n+\tau(n)$\\ and near-logarithmic collapse depth (draft)}
 \author{Draft for expert review --- authors to be determined}
-\date{20 December 2026}
+\date{Revised 31 December 2026}
 \begin{document}
 \begin{abstract}
 Let $h(n)=n+\tau(n)$. A square $j^2$ is \emph{feederless} if $h(n)\neq j^2$ for all $n\ge 1$.
@@ -113,13 +113,23 @@ Kills: for $(i,d)\in[0,m)\times S$ a prime $q$ with $(d/q)=1$ and the Hensel cla
 $v_q((J+i)^2-d)=\ell(d)-1$, $\ell(d)$ the least prime not dividing $d$; for $(s,\ell)\in\Sigma\times\Lc$ a prime $q$
 and the class $J\equiv s+q^{\ell-1}\pmod{q^\ell}$. Each kill receives a set of $\lceil Q/(18\mathcal K)\rceil$
 primes from $(Q,Q^4]$ (Lemma~\ref{lem:P}), the sets pairwise disjoint; $\mathcal K\le m\exp(O(L/\log L))$ by
-Lemma~\ref{lem:S}. Then $\log M\le m\exp(O(L/\log L))L^3=o(\log X)$ for $A$ large, and
-$J=J_0+Mt$, $t\in(T,2T]$, $T=X/M\ge X^{2/3}$.
+Lemma~\ref{lem:S}. Rounding uses at most $Q/18+\mathcal K\le Q/9$ primes altogether,
+so the disjoint sets can be chosen successively. Then $\log M\le m\exp(O(L/\log L))L^3=o(\log X)$ for $A$ large, and
+$J=J_0+Mt$, $t\in(T,2T]$, $0\le J_0<M$, $T=\lfloor X/M\rfloor\ge X^{2/3}$.
 
 \section{The three regimes}
 \emph{Smooth $d\le D_1$}: killed for every $t$ by Lemma~\ref{lem:facts}(3),(4).
-\emph{$d\le D_1$ with a prime factor $p>y$}: by (2) some $r^{p-1}\mid N$; by (8),(6) the density is
-$\le 8mD_1^{3/2}2^{-y}+o(1)\to0$ (and $\le 2q^{\ell-b}$ when $r=q$ is a CRT prime).
+\emph{$d\le D_1$ with a prime factor $p>y$}. Choose one such $p$ for each $d$,
+and put $b=p-1>y-1$. By (2) some $r^b\mid N$ with $r$ prime.
+If $r\nmid M$, (8) gives density at most
+$4\sqrt{D_1}(r^{-b}+1/T)$ by the prime-power root bounds, including the
+two-adic case. Since $r\le(16X^2)^{1/b}=X^{o(1)}$ and
+$\sum_{n\ge2}n^{-b}\ll2^{-y}$, the total is
+$\ll mD_1^{3/2}(2^{-y}+X^{o(1)}/T)=o(1)$.
+If $r=q$ is a chosen prime, $q>D_1$ gives at most two roots and the density is
+$\le 2(q^{\ell_q-b}+1/T)$. As $\ell_q\le(2K_0+1)L$,
+the total is $\ll mD_1\mathcal K(Q^{1-y+(2K_0+1)L}+1/T)=o(1)$.
+
 \emph{$d>D_1$}: write $N=N_1N_2$ with $N_1$ the part supported on chosen primes $G$ dividing $x_0^2-d$.
 By Markov and Cauchy--Schwarz, $P(\tau(N)=d)\le (E\tau(N_1)^4)^{1/2}(E\tau(N_2)^4)^{1/2}/d^2$.
 By (7),(8),(9),(10) and $\sum_{e\le x}\tau_k(e)/e\le(1+\log x)^k$, $E\tau(N_2)^4\ll(\log X)^{2^{33}}d^{o(1)}$.
@@ -131,15 +141,16 @@ the endpoint carrying $\rho^{\rm cl}$, not $1$. Expanding $(v+1)^4=\sum_{w\le v}
 using $\prod_{q\in G}q^{\lambda_q}\le d^{1/2}$. Hence $(E\tau(N_1)^4)^{1/2}\le\Gamma+d^{1/4}\Gamma'T^{-1/2}$. Each factor is
 $\le1+B^*$, $B^*=(3\log X)^5$, and each $q\in G$ divides a fixed nonzero $W_\pi$ of size $\le d^3$ by (5)
 (exceptional pairs are killed outright), so (11),(14), applied once to the main targets (weights $d^{-2+o(1)}$) and the
-endpoint targets (weights $d^{-7/4+o(1)}T^{-1/2}$), give a single choice with both weighted sums inflated by at most
+endpoint targets (weights $d^{-7/4+o(1)}X^{-1/3}$), give a single choice
+with their combined weighted sum inflated by at most
 $\exp(18\mathcal K^2B^*k/Q)=1+o(1)$. Summing,
-$\sum_{i,d}P\ll m(\log X)^{2^{32}}\bigl(D_1^{-1+o(1)}+T^{-1/2}\bigr)\to0$.
+$\sum_{i,d}P\ll m(\log X)^{2^{32}}\bigl(D_1^{-1+o(1)}+X^{-1/3}\bigr)\to0$.
 Hence the expected number of feeders in the block is $o(1)$, proving Theorem~\ref{thm:main}.
 
 \section*{Appendix: evidence and provenance}
 Observed: feederless runs to $k\le10^6$ (longest 11); pre-registered checks P8--P22 (repository
 \texttt{predictions/}). The detailed argument with all parameter checks is in \texttt{theory/D\_proof\_v2.md}
 and \texttt{theory/D\_near\_log.md}; corrections are logged in \texttt{corrections/}.
-We did not find these results in Li (arXiv:2606.17926; \S8 not accessible to us) or Mian--Siddique
-(arXiv:2609.22298).
+The December 26 priority audit records overlap with Hyp6666's work on feederless runs.
+See also the December 31 review in the corrections directory.
 \end{document}

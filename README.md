@@ -2,11 +2,11 @@
 
 Spiro's map is h(n) = n + τ(n), where τ(n) is the number of divisors of n. [Erdős Problem 414](https://www.erdosproblems.com/414) asks whether any two orbits eventually meet. A key open step, the "square-hitting" question, asks whether the orbit of 1 (OEIS A064491) lands on infinitely many perfect squares. τ(n) is odd only when n is a square, so the orbit's parity can change only at squares.
 
-This repository records computations, heuristics, conjectures, Lean-verified lemmas, and two theorem candidates. It does **not** solve Problem 414.
+**Current status, 31 December 2026.** Universal merging, infinitely many squares on the orbit of 1 and the leading constant 2 for active deficits remain open here. The orbit census records 23 squares below 10¹³. The [consolidated assessment](docs/STATUS_2026-12-29_414.md) gives the prior-art comparison, including the stronger first-moment claims of Hyp6666.
 
-**Where things stand (21 Dec 2026).** There are two main candidates. Both are Proved (informal), their finite counting cores are Formalized in Lean, and neither has had outside expert review:
-1. **Track A.** Li's collapse depth satisfies d(k) ≥ (log k)^{1−o(1)} for infinitely many k.
-2. **Track B.** Li's exit sets satisfy Σ_{k≤K}|E_k| ≥ K(log K)^{1−o(1)}. Li's Remark 8.25 left the linear bound O(K) open.
+**Corrections.** The original square-shift lower proof is withdrawn. The [exact-pattern candidate](theory/square_shift_patterns.md) proposes a lower bound of X(log X)^{2√2−2}. Its finite counting lemmas are in [SquareShift.lean](lean/E414/SquareShift.lean). The sieve and asymptotic estimates remain informal. See the [review ledger](corrections/2026-12-31_review.md) for the depth repairs and the limits of the parity and P53 conclusions.
+
+The results table below is a historical record. Current corrections and priority assessments above take precedence.
 
 Reading order: [`theory/README.md`](theory/README.md). Track B in one file: [`theory/exit_sets_note.md`](theory/exit_sets_note.md). Program guide: [`code/README.md`](code/README.md).
 
@@ -18,7 +18,7 @@ Every claim carries one status label:
 - **Conjectured**: a precise statement that fits the data.
 - **Heuristic**: a model-based estimate, not a consequence of the data.
 
-## Results at a glance
+## Historical results through December 22
 
 | Claim | Status |
 |---|---|
@@ -64,7 +64,7 @@ Pre-registered test (20 Dec 2026, before the run passed 1.5·10¹⁰): **Q(10¹�
 
 Full notes, tables and caveats: [NOTES.md](NOTES.md).
 
-## Novelty
+## Historical novelty search
 
 We searched Li ([arXiv:2606.17926](https://arxiv.org/abs/2606.17926)), Mian–Siddique ([arXiv:2609.22298](https://arxiv.org/abs/2609.22298)), [Hyp6666/erdos-414-spiro](https://github.com/Hyp6666/erdos-414-spiro) (papers and Lean files), the erdosproblems.com page and forum, and general web search. None of them contains the √2 / 2s² excursion mechanism, the count of squares on the orbit of 1, Conjecture A, or the 2-adic and 3-adic statistics. That only means we did not find it.
 

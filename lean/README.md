@@ -5,12 +5,14 @@ Toolchain `leanprover/lean4:v4.38.0-rc2`; Mathlib pinned to commit `cea72d4f9fda
 ```
 lake exe cache get
 lake build
+lake env lean CheckSquareShift.lean
 ```
 
 Every theorem below compiles with no `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`.
 
 | File | Main results |
 |---|---|
+| `E414/SquareShift.lean` | `square_shift_lower_of_columns` combines finite counting and weighted truncation under explicit column and numerical hypotheses. `count_with_endpoint` and `pool_rounding` handle the depth estimates. The asymptotic sieve argument remains informal. |
 | `E414/Highway.lean` | `h n = n + τ n`; `card_divisors_eq` (divisors below, at, above √n); `h_two_mul` (h(2m) = 2h(m), m odd); `highway_exit`, `highway_exit_between` (leaving n ≡ 2 mod 4 happens only at 2s²); `highway_return_iff` and its cases (exact mod-4 return criterion) |
 | `E414/Collapse.lean` | `parity_freeze`, `no_merge`: without feeders, parity is frozen and opposite-parity orbits never meet |
 | `E414/AnnularDynamics.lean` | Li's `E`, `A`, `W`; `card_divisors_lt_two_mul` (τ(y) < 2c for y < c², so no annulus is skipped); `exitVal_trans`; **`frontier_two_le`**: m feederless squares ⇒ \|W_{k,s}\| ≥ 2 for s < m, so d(k) ≥ m |
