@@ -1,0 +1,46 @@
+name: Parallel segments
+on:
+  push:
+    paths:
+      - 'lean/bridge/**'
+      - 'lean/E414/Parallel.lean'
+      - '.github/workflows/parallel.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+jobs:
+  upstream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: lean/bridge
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: openai/math
+          ref: a2bbc6fd79ca59f967fa6599169d1e688ca75185
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            lean/OAI/Combinatorics/SquareDifference
+            lean/OAI/NumberTheory/Ostmann/Arithmetic
+      - name: Prepare isolated build
+        run: |
+          cp -r ../../upstream/lean/OAI .
+          cmp lean-toolchain ../../upstream/lean/lean-toolchain
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib
+        run: lake exe cache get
+      - uses: actions/cache@v4
+        with:
+          path: lean/bridge/.lake/build
+          key: square-diff-a2bbc6fd79-${{ hashFiles('lean/bridge/lakefile.toml', 'lean/bridge/lean-toolchain') }}
+      - name: Compile both upstream proofs
+        run: lake build OAI.Combinatorics.SquareDifference.Main OAI.NumberTheory.Ostmann.Arithmetic.DivisorGrowth

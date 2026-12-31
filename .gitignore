@@ -3,3 +3,6 @@ lean/.lake/
 *.olean
 __pycache__/
 /a.out
+/lean/bridge/.lake/
+/lean/bridge/OAI/
+/lean/bridge/lake-manifest.json
