@@ -97,6 +97,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Data inventory and guide links
+        run: python3 scripts/check_catalog.py
       - name: Frozen pre-registrations unchanged
         run: sha256sum -c predictions/SHA256SUMS
       - name: C programs compile

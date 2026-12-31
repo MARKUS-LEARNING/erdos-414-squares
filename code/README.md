@@ -1,10 +1,20 @@
 # code/: which program does what
 
-Compile C with `gcc -O2` (add `-fopenmp -lpthread` where the file uses threads). Every data file's exact command is in `../MANIFEST.md`.
+Compile C with `gcc -O2` (add `-fopenmp -lpthread` where the file uses threads). See [recorded commands](../MANIFEST.md) and the [data inventory](../data/README.md).
+
+## Additional experiments
+
+| Source | Purpose | Outputs |
+|---|---|---|
+| [feeding](feeding/) | Squares with predecessors, including experiments P37 and P38 | [feeding](../data/feeding/) |
+| [race](race/) | Walk comparisons and bias measurements | [race](../data/race/) |
+| [issue49](issue49/) | P52 counts and walk checks. Use G = 98 for the corrected run. | [issue49](../data/issue49/) |
+| [p53](p53/) | Sparsity checks in C and Python | [p53](../data/p53/) |
 
 ## orbit/: the orbit of 1 under h(n) = n + τ(n)
 | File | Role | Status |
 |---|---|---|
+| [shadow_overlap.cpp](orbit/shadow_overlap.cpp), [pair_controls.cpp](orbit/pair_controls.cpp), [exception_paths.cpp](orbit/exception_paths.cpp) | [Doubling replay, controls and exception traces](../theory/orbit_tail.md) | exploratory |
 | `orb5.c` | Resumable segmented-sieve orbit runner, full-state restart, FNV orbit hash (CI restart test) | **current** |
 | `orbO.c` | Orbit via its H-world shadow (odd m, odd-only division-free sieve), about 5× orb5; byte-identical to orb5 on overlaps; ran to 10¹³ (P50) | **current** (orb5 kept as the check) |
 | `orb4.c` | orb3 with counters printed and excursions flushed | superseded by orb5 |

@@ -1,4 +1,11 @@
-# Data manifest (how every data file was made)
+# Computation records
+
+Use the [data inventory](data/README.md) to locate every tracked output and the [program guide](code/README.md) to identify runners. This page records selected commands and cross-checks. Some commands use local executable names or abbreviated parameters. Consult the linked experiment reports for further details.
+
+**Orbit excursion format.** The early `data/orbit/excursions_*.txt` files record one excursion per line with columns s, τ(s²) mod 4, entry mod 8, steps, N_even, N_odd-v2, N_odd-number, span, in-span, k mod 4 and square hits.
+
+## Early runs
+
 Machine: 4-core Linux container. Compiler: gcc with -O2 (version printed by `gcc --version`, 2026-12-20).
 
 | File | Command | Bound | Runtime | Cross-check |
@@ -12,7 +19,7 @@ Machine: 4-core Linux container. Compiler: gcc with -O2 (version printed by `gcc
 | data/verification/chainver_spotcheck.txt | `./chainver < segK.txt` (segments sampled from data/orbit/orb3_states.txt, seed 414, plus the segment containing 2·478205²) | 241 segments | ~18 min on 3 cores | independent of orb3 (factorization vs sieve) |
 | data/feeders/feeder_offsets_5e5_5.4e5.txt | `PRINTD=1 ./feed3d 500000 540000 6720 3 2> out` | j ∈ [5·10⁵, 5.4·10⁵] | seconds | counts match feed3 |
 
-## Files added after 20 Dec 2026 (exact commands are in the cited document)
+## Files added after 20 Dec 2026
 
 | File | Made by | Provenance and cross-check |
 |---|---|---|
