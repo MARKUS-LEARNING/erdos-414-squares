@@ -4,6 +4,8 @@ Spiro's map is h(n) = n + τ(n), where τ(n) is the number of divisors of n. [Er
 
 **Current status, 31 December 2026.** Universal merging, infinitely many squares on the orbit of 1 and the leading constant 2 for active deficits remain open here. The orbit census records 23 squares below 10¹³. The [consolidated assessment](docs/STATUS_2026-12-29_414.md) gives the prior-art comparison, including the stronger first-moment claims of Hyp6666.
 
+**Orbit-specific progress.** See [square recurrence and doubling](theory/orbit_tail.md) for the strengthened necessary condition for universal merging, the paired-square criterion and an exploratory replay of all 11 completed odd stretches following even squares. The remaining question is whether the orbit produces unboundedly many such pairs or hits squares in another way.
+
 **Corrections.** The original square-shift lower proof is withdrawn. The [exact-pattern candidate](theory/square_shift_patterns.md) proposes a lower bound of X(log X)^{2√2−2}. Its finite counting lemmas are in [SquareShift.lean](lean/E414/SquareShift.lean). The sieve and asymptotic estimates remain informal. See the [review ledger](corrections/2026-12-31_review.md) for the depth repairs and the limits of the parity and P53 conclusions.
 
 The results table below is a historical record. Current corrections and priority assessments above take precedence.

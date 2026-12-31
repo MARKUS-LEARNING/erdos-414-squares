@@ -141,4 +141,54 @@ theorem recurs_iff_late_odd_of_odd_hits {a : ℕ} (ha : 0 < a) (H : OddHits) :
   obtain ⟨i, hi, hp⟩ := Ho N
   exact ⟨i, hi, hp, double_reaches_four hp (H _ hp)⟩
 
+/-- Before any even endpoint of an odd-start path there is an odd square.
+Its double lies on the synchronized path from twice the start. -/
+theorem square_before_even {m d : ℕ} (hm : m % 2 = 1)
+    (he : h^[d] m % 2 = 0) :
+    ∃ t < d, IsSquare (h^[t] m) ∧ h^[t] m % 2 = 1 ∧
+      h^[t] (2*m) = 2 * h^[t] m := by
+  induction d generalizing m with
+  | zero =>
+    change m % 2 = 0 at he
+    omega
+  | succ d ih =>
+    by_cases hs : IsSquare m
+    · exact ⟨0, Nat.succ_pos _, hs, hm, rfl⟩
+    rw [Function.iterate_succ_apply] at he
+    obtain ⟨t, ht, hsq, hp, hsync⟩ := ih ((h_mod_two hs).trans hm) he
+    refine ⟨t+1, by omega, ?_⟩
+    rw [Function.iterate_succ_apply, Function.iterate_succ_apply,
+        h_two_mul (show Odd m from ⟨m/2, by omega⟩)]
+    exact ⟨hsq, hp, hsync⟩
+
+/-- When an odd orbit point m reappears doubled, an odd square y in
+[m,2m) also reappears doubled on the same orbit. -/
+theorem paired_square_of_pair {a i j : ℕ} (ha : 0 < a)
+    (hp : h^[i] a % 2 = 1) (hd : h^[j] a = 2 * h^[i] a) :
+    ∃ k, i ≤ k ∧ k < j ∧ IsSquare (h^[k] a) ∧ h^[k] a % 2 = 1 ∧
+      ∃ l : ℕ, h^[l] a = 2 * h^[k] a := by
+  have hij : i < j := by
+    by_contra! hn
+    have hh : h^[j] a ≤ h^[i] a := (iterate_strictMono ha).monotone hn
+    omega
+  have he : h^[j-i] (h^[i] a) % 2 = 0 := by
+    rw [← Function.iterate_add_apply, Nat.sub_add_cancel hij.le, hd]
+    omega
+  obtain ⟨t, ht, hsq, hodd, heq⟩ := square_before_even hp he
+  refine ⟨t+i, by omega, by omega, ?_, ?_, t+j, ?_⟩
+  · rw [Function.iterate_add_apply]
+    exact hsq
+  · rw [Function.iterate_add_apply]
+    exact hodd
+  · rw [Function.iterate_add_apply, Function.iterate_add_apply, hd]
+    exact heq
+
+theorem recurs_of_late_pairs {a : ℕ} (ha : 0 < a)
+    (H : ∀ N : ℕ, ∃ i ≥ N, h^[i] a % 2 = 1 ∧
+      ∃ j : ℕ, h^[j] a = 2 * h^[i] a) : SquareRecurs a := by
+  intro N
+  obtain ⟨i, hi, hp, j, hd⟩ := H N
+  obtain ⟨k, hk, _, hs, _⟩ := paired_square_of_pair ha hp hd
+  exact ⟨k, hi.trans hk, hs⟩
+
 end Erdos414
