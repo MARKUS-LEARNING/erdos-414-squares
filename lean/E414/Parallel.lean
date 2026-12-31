@@ -136,7 +136,13 @@ theorem local_segments (save : Saving) (divs : DivisorBound) (x : ℕ → ℕ)
     change N^2 + N ≤ N^3
     nlinarith [Nat.mul_le_mul_right (N^2) big]
   have xt : x T ≤ N^2 := by nlinarith
-  have ex : ∃ k, N^2 < x k := ⟨N^2+1, Nat.lt_of_succ_le (mono.id_le (N^2+1))⟩
+  have grows (k : ℕ) : k < x k := by
+    induction k with
+    | zero => exact hp
+    | succ k ih =>
+      have hnext : x k < x (k+1) := mono (Nat.lt_succ_self k)
+      omega
+  have ex : ∃ k, N^2 < x k := ⟨N^2, grows (N^2)⟩
   let u := Nat.find ex
   have hu : N^2 < x u := Nat.find_spec ex
   have hTu : T < u := mono.lt_iff_lt.mp (xt.trans_lt hu)
