@@ -6,9 +6,10 @@ open Parallel
 
 theorem local_parallel_orbit (save : Saving) (divs : DivisorBound) {a : ℕ} (ha : 0 < a) :
     LocalRepeats (fun i => h^[i] a) := by
-  apply local_segments save divs _ ha
+  refine local_segments save divs (fun i => h^[i] a) ha ?_
   intro i
-  simp only [Function.iterate_succ_apply', h]
+  rw [Function.iterate_succ_apply']
+  <;> rfl
 
 theorem parallel_orbit (save : Saving) (divs : DivisorBound) {a : ℕ} (ha : 0 < a) :
     Repeats (fun i => h^[i] a) :=

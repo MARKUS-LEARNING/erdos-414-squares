@@ -14,6 +14,7 @@ Compile C with `gcc -O2` (add `-fopenmp -lpthread` where the file uses threads).
 ## orbit/: the orbit of 1 under h(n) = n + τ(n)
 | File | Role | Status |
 |---|---|---|
+| [parallel.cpp](orbit/parallel.cpp) | [Square displacements and localization](../theory/parallel_segments.md) through two million | exploratory |
 | [shadow_overlap.cpp](orbit/shadow_overlap.cpp), [pair_controls.cpp](orbit/pair_controls.cpp), [exception_paths.cpp](orbit/exception_paths.cpp) | [Doubling replay, controls and exception traces](../theory/orbit_tail.md) | exploratory |
 | `orb5.c` | Resumable segmented-sieve orbit runner, full-state restart, FNV orbit hash (CI restart test) | **current** |
 | `orbO.c` | Orbit via its H-world shadow (odd m, odd-only division-free sieve), about 5× orb5; byte-identical to orb5 on overlaps; ran to 10¹³ (P50) | **current** (orb5 kept as the check) |

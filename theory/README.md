@@ -4,6 +4,8 @@ The research notes are frozen after merge. This guide tracks reading order. Appl
 
 ## Square recurrence and merging
 
+[Parallel segments](parallel_segments.md) proves a local limitation on the square-difference method and separates even from odd displacements.
+
 1. [The orbit of 1](orbit1_pell_note.md) gives the finite census and Pell observations. See [landing analysis](pell_landing.md) for details.
 2. [Orbit tails and doubling](orbit_tail.md) strengthens the [solution blueprint](solution_blueprint.md). The [Lean proof](../lean/E414/OrbitTail.lean) isolates what would suffice for infinitely many square hits.
 3. [Worlds](layer2_worlds.md), [the Z route](z_world_route.md) and [gap dynamics](orbit_gap_dynamics.md) describe other approaches.
@@ -12,6 +14,8 @@ The research notes are frozen after merge. This guide tracks reading order. Appl
 ## Active deficits and the proposed constant 2
 
 Start with [the reduction](C2_reduction.md) and [the replacement square-shift argument](square_shift_patterns.md). The lower-bound proof in [the earlier plan](C2_next_steps_2026-12-29.md) was withdrawn. See [formal counting lemmas](../lean/E414/SquareShift.lean) for the precise hypotheses.
+
+[Rough-parity control](rough_parity_control.md) applies the joint Dickman law to a progression at offset four.
 
 For background see [the constant](sigma_a_constant.md), [transfer map](R2_transfer_map_2026-12-30.md), [parity methods](parity_wall_methods_2026-12-30.md) and [constant assessment](rn_constant_assessment.md).
 
