@@ -191,4 +191,32 @@ theorem recurs_of_late_pairs {a : ℕ} (ha : 0 < a)
   obtain ⟨k, hk, _, hs, _⟩ := paired_square_of_pair ha hp hd
   exact ⟨k, hi.trans hk, hs⟩
 
+/-- An even point common to two trajectories transfers an ensuing
+odd observation on the second trajectory to an even-square hit on
+the first. The square occurs before the odd observation. -/
+theorem even_square_of_shared_path {a b i j d : ℕ}
+    (heq : h^[i] a = h^[j] b) (he : h^[i] a % 2 = 0)
+    (ho : h^[d] (h^[j] b) % 2 = 1) :
+    ∃ t < d, IsSquare (h^[t+i] a) ∧ h^[t+i] a % 2 = 0 := by
+  rw [← heq] at ho
+  suffices aux : ∀ m n : ℕ, m % 2 = 0 → h^[n] m % 2 = 1 →
+      ∃ t < n, IsSquare (h^[t] m) ∧ h^[t] m % 2 = 0 by
+    obtain ⟨t, ht, hs, hp⟩ := aux _ d he ho
+    exact ⟨t, ht, by rw [Function.iterate_add_apply]; exact hs,
+      by rw [Function.iterate_add_apply]; exact hp⟩
+  intro m n
+  induction n generalizing m with
+  | zero =>
+    intro h0 h1
+    change m % 2 = 1 at h1
+    omega
+  | succ n ih =>
+    intro h0 h1
+    by_cases hs : IsSquare m
+    · exact ⟨0, Nat.succ_pos _, hs, h0⟩
+    rw [Function.iterate_succ_apply] at h1
+    obtain ⟨t, ht, hsq, hp⟩ := ih _ ((h_mod_two hs).trans h0) h1
+    exact ⟨t+1, by omega, by rw [Function.iterate_succ_apply]; exact hsq,
+      by rw [Function.iterate_succ_apply]; exact hp⟩
+
 end Erdos414

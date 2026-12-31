@@ -51,3 +51,16 @@ The control tests pairing by walking from each odd square until reaching or cros
 g++ -O3 -std=c++17 code/orbit/pair_controls.cpp -o /tmp/pairs
 /tmp/pairs | cmp - data/orbit/shadow/controls.csv
 ```
+
+## The seven exceptional starts
+
+The [exception trace](../data/orbit/shadow/exceptions.csv) recomputes divisor counts by pairing divisors and regenerates the orbit of 1 from scratch through 32,000,000. In all seven unpaired cases from the preceding control, the path from the odd square y = r² shares an even value with the orbit of 1 before crossing 2y. Its last point below 2y is odd. Therefore an even square must have been visited on the shared path. The implication is formalized in even_square_of_shared_path. The first such even squares are 28², 172², 364² and 3936², with repeats. These are four known hits.
+
+For example, 400 reaches 441, whose path joins the orbit of 1 at 450. The shared trajectory crosses 882 by the step 879 → 883. Between 450 and 879 it changes parity at 784. An unbounded family of these certificates with r tending to infinity would prove recurrence because the shared even square is at least r². The finite pattern could stop. A missed double by itself supplies neither the shared point nor the required parity at the crossing.
+
+Reproduce from the repository root.
+
+```sh
+g++ -O3 -std=c++17 code/orbit/exception_paths.cpp -o /tmp/exceptions
+/tmp/exceptions | cmp - data/orbit/shadow/exceptions.csv
+```

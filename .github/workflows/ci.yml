@@ -41,6 +41,7 @@ jobs:
           #print axioms Erdos414.late_odd_of_recurs
           #print axioms Erdos414.recurs_iff_late_shadow
           #print axioms Erdos414.recurs_iff_late_odd_of_odd_hits
+          #print axioms Erdos414.even_square_of_shared_path
           #print axioms Erdos414.square_before_even
           #print axioms Erdos414.paired_square_of_pair
           #print axioms Erdos414.recurs_of_late_pairs
@@ -130,3 +131,5 @@ jobs:
           gzip -dc data/orbit/p50/excursions_orbit1_to_1e13.txt.gz | /tmp/overlap | cmp - data/orbit/shadow/overlap.csv
           g++ -std=c++17 -O3 -Wall -Wextra code/orbit/pair_controls.cpp -o /tmp/pairs
           /tmp/pairs | cmp - data/orbit/shadow/controls.csv
+          g++ -std=c++17 -O3 -Wall -Wextra code/orbit/exception_paths.cpp -o /tmp/exceptions
+          /tmp/exceptions | cmp - data/orbit/shadow/exceptions.csv
