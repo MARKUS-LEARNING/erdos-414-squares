@@ -31,6 +31,8 @@ jobs:
           cat > /tmp/Axioms.lean <<'EOF'
           import E414
           #print axioms Erdos414.parallel_orbit
+          #print axioms Erdos414.window_excludes
+          #print axioms Erdos414.recurs_of_late_odd_gaps
           #print axioms Erdos414.square_flips
           #print axioms Erdos414.shadow_avoiding
           #print axioms Erdos414.odd_hit_of_double_meets
@@ -136,3 +138,7 @@ jobs:
           /tmp/pairs | cmp - data/orbit/shadow/controls.csv
           g++ -std=c++17 -O3 -Wall -Wextra code/orbit/exception_paths.cpp -o /tmp/exceptions
           /tmp/exceptions | cmp - data/orbit/shadow/exceptions.csv
+      - name: Exhaustive square displacement check
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra code/orbit/parallel.cpp -o /tmp/parallel
+          /tmp/parallel
