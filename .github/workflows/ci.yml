@@ -25,6 +25,9 @@ jobs:
         run: "! grep -rnE '\\b(sorry|admit)\\b' E414"
       - name: Axioms
         run: |
+          set -eo pipefail
+          lake env lean CheckSquareShift.lean | tee /tmp/pattern-axioms.txt
+          if grep -q sorryAx /tmp/pattern-axioms.txt; then exit 1; fi
           cat > /tmp/Axioms.lean <<'EOF'
           import E414
           #print axioms Erdos414.highway_exit

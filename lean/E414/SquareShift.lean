@@ -38,8 +38,10 @@ theorem pattern_active (P s : Finset ℕ) (k : ℕ) :
   obtain ⟨hi, hbound, hsize, heq⟩ := mem_filter.mp hc
   refine mem_filter.mpr ⟨hi, hbound, hsize.trans (pattern_tau _ ?_ _ ?_)⟩
   · have hc1 := (mem_Icc.mp hi).1
+    have hc2 := (mem_Icc.mp hi).2
     have hk : 2 ≤ k := by omega
-    have hlt : c ^ 2 < k ^ 2 := by nlinarith
+    have hsum : c ^ 2 + 2 ≤ 2 * k := by omega
+    have hlt : c ^ 2 < k ^ 2 := by nlinarith [Nat.mul_le_mul_right k hk]
     exact Nat.sub_ne_zero_of_lt hlt
   · rw [← heq]
     exact filter_subset _ _
@@ -189,7 +191,9 @@ theorem count_of_column_bound (P s : Finset ℕ) (H X L : ℕ)
         have hkX := (mem_Ioc.mp hk).1
         have hi2 : (i+1)^2 ≤ H^2 := Nat.pow_le_pow_left hiH 2
         have hlin : i+1 ≤ (i+1)^2 := by nlinarith
-        exact mem_filter.mpr ⟨mem_Icc.mpr ⟨by omega, by omega⟩, by omega, hi2.trans hsize, he⟩
+        have hsq : (i+1)^2 ≤ 2*k-2 := by omega
+        have hin : i+1 ∈ Icc 1 (2*k-2) := mem_Icc.mpr ⟨by omega, hlin.trans hsq⟩
+        exact mem_filter.mpr ⟨hin, hsq, hi2.trans hsize, he⟩
       · intro i _ j _ hij
         exact Nat.add_right_cancel hij
 
