@@ -84,6 +84,10 @@ jobs:
           #print axioms Erdos414.prefix_of_window
           #print axioms Erdos414.all_meet_of_windows
           #print axioms Erdos414.recurs_of_even_windows
+          #print axioms Erdos414.odd_square_before_window_target
+          #print axioms Erdos414.odd_suffix_transfer
+          #print axioms Erdos414.suffix_seed_iff
+          #print axioms Erdos414.band_of_suffix
           #print axioms Erdos414.recurs_of_even_gates
           #print axioms Erdos414.even_gate_prefix
           #print axioms Erdos414.all_meet_of_even_gates

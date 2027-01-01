@@ -53,7 +53,7 @@ theorem tau_fourth {n : ℕ} (hn : 0 < n) : n.divisors.card ^ 4 ≤ 19680*n := b
     _ ≤ ∏ p ∈ n.primeFactors, cost p * p^n.factorization p := by
       exact prod_le_prod (fun p hp => prime_cost (Nat.prime_of_mem_primeFactors hp) _)
     _ ≤ 19680*n := by
-      rw [prod_mul_distrib,Nat.prod_primeFactors_pow_factorization hn.ne']
+      rw [prod_mul_distrib,← Nat.prod_primeFactors_pow_factorization hn.ne']
       exact Nat.mul_le_mul_right _ budget
 
 /-- Every path from below S+1 enters the width-W interval above S. -/
@@ -95,5 +95,61 @@ theorem recurs_of_even_windows
   obtain ⟨m,W,r,le,width,hit⟩ := g B
   exact ⟨m,r^2,le,⟨le_rfl,fun x hp hx gt he => hit _ gt (short_landing width hp hx) he⟩,
     r,pow_two _⟩
+
+theorem odd_square_before_window_target {S W v a : ℕ} (width : 19680*S ≤ W^4)
+    (join : WindowJoin S W v) (even : v%2 = 0) (odd : a%2 = 1) (le : a ≤ S) :
+    ∃ i : ℕ, IsSquare (h^[i] a) ∧ h^[i] a < v := by
+  have hp : 0 < a := by omega
+  obtain ⟨d,hd⟩ := prefix_of_window width join hp le
+  obtain ⟨i,lt,sq,_⟩ := square_before_even (d := d) odd (by rw [hd]; exact even)
+  exact ⟨i,sq,hd ▸ (show h^[i] a < h^[d] a from iterate_strictMono hp lt)⟩
+
+/-- Transfer a common value in the short suffix to any earlier odd
+start in the same gap. No parity switch can occur before the cut. -/
+theorem odd_suffix_transfer {a S W v : ℕ} (width : 19680*S ≤ W^4)
+    (upper : S < (a+1)^2)
+    (joined : ∀ z : ℕ, S < z → z ≤ S+W → z%2 = 1 → ∃ i : ℕ, h^[i] z = v)
+    (fuel : ℕ) {y : ℕ} (lo : a^2 < y) (le : y ≤ S) (odd : y%2 = 1)
+    (hf : S < y+fuel) : ∃ i : ℕ, h^[i] y = v := by
+  induction fuel generalizing y with
+  | zero => omega
+  | succ n ih =>
+    have pos : 0 < y := by omega
+    have next := gap_step lo (le.trans_lt upper) odd
+    have inc := lt_h pos
+    have tail : ∃ j : ℕ, h^[j] (h y) = v := by
+      by_cases small : h y ≤ S
+      · exact ih (lo.trans inc) small next (by omega)
+      exact joined _ (by omega) (short_landing width pos le) next
+    obtain ⟨j,hj⟩ := tail
+    exact ⟨j+1,by rw [Function.iterate_succ_apply,hj]⟩
+
+/-- One short suffix decides the single path as soon as the odd starts
+in that suffix coalesce by the upper square. -/
+theorem suffix_seed_iff {a S W v : ℕ} (even : a^2%2 = 0)
+    (width : 19680*S ≤ W^4) (lower : a^2 < S) (upper : S < (a+1)^2)
+    (deadline : v ≤ (a+1)^2)
+    (joined : ∀ z : ℕ, S < z → z ≤ S+W → z%2 = 1 → ∃ i : ℕ, h^[i] z = v) :
+    (∃ i : ℕ, h^[i] (a^2+1) = (a+1)^2) ↔ ∃ j : ℕ, h^[j] v = (a+1)^2 := by
+  obtain ⟨t,ht⟩ := odd_suffix_transfer width upper joined (S+1) (y := a^2+1)
+    (by omega) (by omega) (by omega) (by omega)
+  constructor
+  · rintro ⟨i,hi⟩
+    have le : t ≤ i := by
+      by_contra! bad
+      have lt : h^[i] (a^2+1) < h^[t] (a^2+1) :=
+        iterate_strictMono (show 0 < a^2+1 by omega) bad
+      rw [hi,ht] at lt
+      exact (not_lt_of_ge deadline) lt
+    exact ⟨i-t,by rw [← ht,← Function.iterate_add_apply,Nat.sub_add_cancel le,hi]⟩
+  · rintro ⟨j,hj⟩
+    exact ⟨j+t,by rw [Function.iterate_add_apply,ht,hj]⟩
+
+theorem band_of_suffix {a S W v : ℕ} (width : 19680*S ≤ W^4)
+    (lower : a^2+a ≤ S) (upper : S < (a+1)^2) (deadline : v ≤ (a+1)^2)
+    (joined : ∀ z : ℕ, S < z → z ≤ S+W → z%2 = 1 → ∃ i : ℕ, h^[i] z = v) :
+    OddBandJoin a := by
+  exact ⟨v,deadline,fun y lo hi odd =>
+    odd_suffix_transfer width upper joined (S+1) lo (by omega) odd (by omega)⟩
 
 end Erdos414
