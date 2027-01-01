@@ -196,6 +196,9 @@ jobs:
           grep -Fx "candidates=1414 paths=29 all_two=6 even_gates=5 first_two_miss=8 first_zero_miss=30" /tmp/gates.txt
           grep -Fx "smaller_odd=268 captured=260 smaller_odd_with_path=7" /tmp/gates.txt
           python3 code/orbit/confluence/descent.py
+          g++ -std=c++17 -O3 -Wall -Wextra -fopenmp code/orbit/confluence/descent_scan.cpp -o /tmp/descent_scan
+          OMP_NUM_THREADS=2 /tmp/descent_scan 8000 2> /tmp/descent.txt
+          grep -Fx "paths=29 odd=7 captured=6 overshoot=1" /tmp/descent.txt
           g++ -std=c++17 -O3 -Wall -Wextra code/orbit/confluence/local_gate.cpp -o /tmp/local_gate
           python3 code/orbit/confluence/replay_gates.py /tmp/gates /tmp/local_gate
           python3 code/orbit/confluence/returns.py | tee /tmp/returns.txt

@@ -56,10 +56,13 @@ that qualifying pairs exist arbitrarily high.
 At r = 8 and b = 5 the odd landings above 16 are 19 and 21. Both hit
 25, and 50 → 56 → 64. Yet h(48) = 58 has already passed 50.
 
-At r = 322 and b = 227 the odd gate holds, and even the largest landing
-congruent to 2 modulo 4 at S is below 103,058. But 103,038 → 103,054 →
+At r = 322 and b = 227 the odd gate holds, and the largest landing
+congruent to 2 modulo 4 at S equals 103,058. But 103,038 → 103,054 →
 103,070 misses. The takeoff is twice 51,519, already beyond A = 51,076
 on the smaller scale. A gate only controls paths inherited from its cut.
+
+At r = 650 and b = 459 every such landing is strictly below 421,362.
+The largest is 421,350, yet 421,200 → 421,350 → 421,386 misses.
 
 Across all 1,414 geometric candidates through r = 8,000, 268 have the
 odd gate and 260 have capture. The eight differences occur at r = 8,
@@ -69,9 +72,23 @@ separates these last two sets.
 
 To advance in the reverse direction, isolate the landings at S whose
 halves never appear on any incoming odd path from A before b². Proving
-capture requires controlling these additional paths as well. The r = 322
-example does not satisfy the extra path from 2b² to r², so it leaves open
+capture requires controlling these additional paths as well. Neither r = 322
+nor r = 650 satisfies the extra path from 2b² to r², so it leaves open
 whether that path plus the odd gate and no initial overshoot suffice.
+
+## Stronger test
+
+An [independent window scan](../code/orbit/confluence/descent_scan.cpp)
+through r = 400,000 imposes the path from 2b² to r² first. For each odd b
+there is only one possible r, namely ⌊√(2b²)⌋ + 1. The scan enumerates
+all these pairs with even r, counts divisor pairs in each relevant window,
+and uses the same takeoff bound as the [prefix check](even_gates.md).
+
+Of 63 pairs with the path, nine have the smaller odd gate. Eight have
+capture. The sole failure is still r = 8. Only eight cases test the
+conjecture after excluding initial overshoot, so this is weak evidence.
+The scan checks residue 2 only. Residue 0 can still defeat a full gate at
+r = 30.
 
 ## Reproduction
 
@@ -81,4 +98,9 @@ Run from the repository root with assertions enabled.
 python3 code/orbit/confluence/descent.py
 g++ -std=c++17 -O3 -Wall -Wextra code/orbit/confluence/gates.cpp -o /tmp/gates
 /tmp/gates
+g++ -std=c++17 -O3 -fopenmp code/orbit/confluence/descent_scan.cpp -o /tmp/descent_scan
+OMP_NUM_THREADS=6 /tmp/descent_scan 400000 | sort -n
 ```
+
+Rows from the final command give r, b, capture (0/1), initial overshoot
+(0/1) and the last failing takeoff (zero if none).

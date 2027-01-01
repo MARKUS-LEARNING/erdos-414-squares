@@ -68,7 +68,11 @@ int main(int argc, char** argv) {
         candidates+=candidate;
         paths+=path;
         if (candidate) {
-            if (k+1==322) for (int y:landings(s,0)) if (y%4==2) assert(y<2*b*b);
+            if (k+1==322 || k+1==650) {
+                int last=0;
+                for (int y:landings(s,0)) if (y%4==2) last=y;
+                assert(last==(k+1==322 ? 2*b*b : 2*b*b-12));
+            }
             auto hits=[&](int z,int target) {
                 while (z<target) z+=tau[z];
                 return z==target;

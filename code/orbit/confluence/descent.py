@@ -43,3 +43,4 @@ if __name__ == "__main__":
     # A failure strictly below the target, even with a doubled odd takeoff.
     assert h(103038) == 103054 < 2*227**2
     miss(322, 227, 103038)
+    miss(650, 459, 421200)
