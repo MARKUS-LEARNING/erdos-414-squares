@@ -25,6 +25,11 @@ even landing at S to hit U. An odd gate reverses both parities.
   **2b² with b odd and S < 2b² < U**. There is room for at most one
   integer b since the interval for b has length 1/√2. Its orbit must hit U.
 
+Together these conditions are exact for k ≥ 3 and r even. A path from
+2b² to U, capture of every 2 modulo 4 landing by 2b², and capture of
+every 0 modulo 4 landing by U are equivalent to the gate
+(`even_gate_iff_capture`).
+
 See [EvenGates.lean](../lean/E414/EvenGates.lean) for the conditional
 results. The numerical witnesses below were checked by programs outside Lean.
 

@@ -92,7 +92,7 @@ theorem even_gate_unique_exit {k : ℕ} (g : EvenGate k) (hk : 3 ≤ k) :
     rw [pow_two, Nat.mul_mod]
     have hb := Nat.mod_lt k (by decide : 0 < 8)
     have he : k%8 = 1 ∨ k%8 = 3 ∨ k%8 = 5 ∨ k%8 = 7 := by omega
-    rcases he with e|e|e|e <;> rw [e] <;> decide
+    rcases he with e|e|e|e <;> rw [e]
   have big : 9 ≤ k^2 := by nlinarith
   let m := k^2 - 3
   have hm : 0 < m := by unfold m; omega
@@ -111,5 +111,34 @@ theorem even_gate_unique_exit {k : ℕ} (g : EvenGate k) (hk : 3 ≤ k) :
   obtain ⟨s,ho,hl,hu,_,path⟩ := even_gate_exit g hm (by unfold m; omega) hgt h2
   exact ⟨s,⟨ho,hl,hu,path⟩,fun _ ht =>
     le_antisymm (exit_order hl ht.2.2.1) (exit_order ht.2.1 hu)⟩
+
+/-- Separate the arithmetic path from the two incoming residue classes. -/
+theorem even_gate_iff_capture {k : ℕ} (hk : 3 ≤ k) :
+    EvenGate k ↔ (k+1)^2 % 2 = 0 ∧
+      ∃ s : ℕ, Odd s ∧ k^2 < 2*s^2 ∧ 2*s^2 < (k+1)^2 ∧
+        (∃ t : ℕ, h^[t] (2*s^2) = (k+1)^2) ∧
+        ∀ m : ℕ, 0 < m → m ≤ k^2 → k^2 < h m →
+          (h m % 4 = 2 → ∃ i : ℕ, h^[i] (h m) = 2*s^2) ∧
+          (h m % 4 = 0 → ∃ j : ℕ, h^[j] (h m) = (k+1)^2) := by
+  constructor
+  · intro g
+    obtain ⟨s,⟨ho,hl,hu,path⟩,unique⟩ := even_gate_unique_exit g hk
+    refine ⟨g.1,s,ho,hl,hu,path,?_⟩
+    intro m hp le gt
+    constructor
+    · intro h2
+      obtain ⟨b,hb,bl,bu,hit,tail⟩ := even_gate_exit g hp le gt h2
+      have eq : b = s := unique b ⟨hb,bl,bu,tail⟩
+      rwa [← eq]
+    · intro h0
+      exact g.2 m hp le gt (by omega)
+  · rintro ⟨par,s,_,_,_,⟨t,ht⟩,capture⟩
+    refine ⟨par,?_⟩
+    intro m hp le gt he
+    obtain ⟨two,zero⟩ := capture m hp le gt
+    by_cases hz : h m % 4 = 0
+    · exact zero hz
+    obtain ⟨i,hi⟩ := two (by omega)
+    exact ⟨t+i,by rw [Function.iterate_add_apply,hi,ht]⟩
 
 end Erdos414
