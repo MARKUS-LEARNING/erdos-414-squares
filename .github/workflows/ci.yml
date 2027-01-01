@@ -62,6 +62,8 @@ jobs:
           #print axioms Erdos414.even_gate_exit
           #print axioms Erdos414.even_gate_unique_exit
           #print axioms Erdos414.even_gate_iff_capture
+          #print axioms Erdos414.half_of_double_hit
+          #print axioms Erdos414.odd_gate_of_two_capture
           #print axioms Erdos414.recurs_of_even_gates
           #print axioms Erdos414.even_gate_prefix
           #print axioms Erdos414.all_meet_of_even_gates
