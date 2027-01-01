@@ -79,6 +79,11 @@ jobs:
           #print axioms Erdos414.band_to_lane
           #print axioms Erdos414.odd_hits_of_bands
           #print axioms Erdos414.all_meet_of_bands
+          #print axioms Erdos414.tau_fourth
+          #print axioms Erdos414.short_landing
+          #print axioms Erdos414.prefix_of_window
+          #print axioms Erdos414.all_meet_of_windows
+          #print axioms Erdos414.recurs_of_even_windows
           #print axioms Erdos414.recurs_of_even_gates
           #print axioms Erdos414.even_gate_prefix
           #print axioms Erdos414.all_meet_of_even_gates

@@ -37,3 +37,4 @@ import E414.EvenGates
 import E414.GateDescent
 import E414.Shifted
 import E414.OddBand
+import E414.ShortWindow
