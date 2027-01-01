@@ -261,3 +261,27 @@ jobs:
           rc=0
           /tmp/short verify 1000000015 370000 1000000030000380194 || rc=$?
           test "$rc" = 2
+      - name: Replay weighted crossing tests and the two triples
+        run: |
+          set -eo pipefail
+          c=code/orbit/confluence
+          g++ -O3 -std=c++17 -Wall -Wextra -fopenmp "$c/edge_loss.cpp" -o /tmp/loss
+          g++ -O3 -std=c++17 -Wall -Wextra "$c/check_triples.cpp" -o /tmp/triples
+          export OMP_NUM_THREADS=2
+          /tmp/loss 3 5655 2 | grep -Fx 'cases=2528 fed=1577 deep=440 hits=440 odd=439 merged=192 nonzero=192'
+          /tmp/loss 3 5655 3 | tee /tmp/weighted.txt
+          grep -Fx 'qualified=168118 exits=2528 exact=440 with_competition=237' /tmp/weighted.txt
+          grep -Fx 'cases=2528 fed=1577 deep=440 hits=440 odd=440 merged=218 nonzero=218' /tmp/weighted.txt
+          /tmp/loss --pairs 10000 | awk '{print $2,$5}' | sort | uniq -c | awk '{print $2,$3,$1}' > /tmp/cells.txt
+          diff -u - /tmp/cells.txt <<'EOF'
+          12 0 237
+          12 1 20
+          12 2 38
+          13 0 264
+          13 1 30
+          13 2 30
+          23 0 110
+          23 1 8
+          23 2 25
+          EOF
+          /tmp/triples

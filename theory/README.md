@@ -4,6 +4,8 @@ The research notes are frozen after merge. This guide tracks reading order. Appl
 
 ## Square recurrence and merging
 
+See [weighted crossing tests](edge_loss.md) for the equivalence with universal merging and the gap between feeding and reaching a square.
+
 See [short intervals](short_window.md) for the largest prefix checked here and the direct predecessor counterexample at root 603.
 
 See [even gates](even_gates.md) for the doubled-square condition, finite prefix checks and the 33 odd-gate retries.

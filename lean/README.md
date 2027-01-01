@@ -42,6 +42,7 @@ Every theorem below compiles with no `sorry`, and `#print axioms` lists only `pr
 | [GateDescent](E414/GateDescent.lean) | [Descent under a spacing condition and failure of the converse](../theory/gate_descent.md) |
 | [Shifted](E414/Shifted.lean) and [OddBand](E414/OddBand.lean) | [Which crossings matter and a shorter interval test](../theory/shifted.md) |
 | [ShortWindow](E414/ShortWindow.lean) | [Fourth-power bound, transfer to a full prefix and the shorter odd interval](../theory/short_window.md) |
+| [EdgeLoss](E414/EdgeLoss.lean) and [Predecessor](E414/Predecessor.lean) | [Weighted criterion for universal merging and uniqueness of a qualifying crossing](../theory/edge_loss.md) |
 | [SameParity](E414/SameParity.lean), [Rigidity](E414/Rigidity.lean), [SquareCuts](E414/SquareCuts.lean) | Same-parity equivalence, conditional two-class rigidity, and sufficiency of square checkpoints. See [hypotheses and quantifiers](../theory/cut_rigidity.md). |
 | [Parallel](E414/Parallel.lean) and [ParallelOrbit](E414/ParallelOrbit.lean) | Arbitrarily late disjoint stretches inside one square gap, conditional here on two estimates. The [separate build](bridge/Bridge.lean) supplies both from pinned OpenAI sources. [Scope and proof](../theory/parallel_segments.md) |
 | `E414/OrbitTail.lean` | `all_meet_iff_four`, `recurs_iff_late_shadow`, `paired_square_of_pair`, `recurs_of_late_pairs`. See [proofs and limits](../theory/orbit_tail.md). |
