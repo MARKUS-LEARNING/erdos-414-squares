@@ -41,3 +41,4 @@ import E414.ShortWindow
 import E414.EdgeLoss
 import E414.Predecessor
 import E414.Offset16
+import E414.Isolated
