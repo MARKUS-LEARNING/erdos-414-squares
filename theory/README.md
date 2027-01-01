@@ -4,6 +4,8 @@ The research notes are frozen after merge. This guide tracks reading order. Appl
 
 ## Square recurrence and merging
 
+See [offset 16](offset16.md) for a factorization test, an 88-step counterexample and a conditional ancestor criterion.
+
 See [weighted crossing tests](edge_loss.md) for the equivalence with universal merging and the gap between feeding and reaching a square.
 
 See [short intervals](short_window.md) for the largest prefix checked here and the direct predecessor counterexample at root 603.

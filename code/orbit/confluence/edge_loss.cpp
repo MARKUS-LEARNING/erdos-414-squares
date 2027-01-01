@@ -23,12 +23,14 @@ vector<int> primes(int n) {
 struct Trial {
     L b,w,h,l,lo,v;
     L fed=0, oddLoss=0, allLoss=0, back=0, qualified=0, winner=0, crossing=0;
-    bool hit=true;
+    bool hit=true, joined16=true;
+    int depth16=0;
+    L span16=0;
     L feeder=0;
     L width;
     // At fixed even deficits 2 through 64, track the two tests separately.
     uint32_t candidates=0, direct=0;
-    Trial(L root,const vector<int>& ps,L scale,L gap=0) : b(root),w(12*L(ceil(sqrt(b)))),
+    Trial(L root,const vector<int>& ps,L scale,L gap=0,bool profile=false) : b(root),w(12*L(ceil(sqrt(b)))),
         h(b*b),l(h-scale*w),lo(l-w),v(h),width(h-l) {
         assert((b-1)*(b-1)<lo && h+w<(b+1)*(b+1));
         assert(__int128_t(w)*w*w*w>=__int128_t(19680)*h);
@@ -70,10 +72,28 @@ struct Trial {
             // Odd paths cannot change parity here except on leaving h.
             assert(reachesH[x-lo]==reachesV[x-lo]);
         }
+        // Test common landing by H-16 independently of the feeder.
+        // The last term through the deadline from the first odd start
+        // must be shared if any earlier term is shared.
+        if (profile) {
+            L s=h-2*w, last=s+2;
+            while (step(last)<=h-16) last=step(last);
+            vector<bool> joined(last-s+1);
+            joined[last-s]=true;
+            for (L x=last-2;x>s;x-=2) {
+                L y=step(x);
+                joined[x-s]=y<=last && joined[y-s];
+                if (x<=s+w && !joined[x-s]) joined16=false;
+            }
+            if (last<s+w) joined16=false;
+        }
         // Sweep in the opposite direction. Before processing n, area
         // counts clipped odd steps below n, and incoming[n] counts
         // the part whose paths reach n. Neither uses tau(n).
         vector<L> delta(h-lo+1), incoming(h-lo+1);
+        // Optional backward-tree profile. Depth counts steps and span
+        // counts height. These maxima need not come from the same start.
+        vector<int> depth(profile?h-lo+1:0), span(depth.size());
         L area=0, active=0;
         for (L n=lo+1;n<=h;++n) {
             if (n%2) {
@@ -87,6 +107,17 @@ struct Trial {
                     uint32_t bit=uint32_t(1)<<((h-n)/2-1);
                     if (selected) candidates|=bit;
                     if (y==h) direct|=bit;
+                }
+                if (profile) {
+                    if (h-n==16) {
+                        depth16=depth[n-lo];
+                        span16=span[n-lo];
+                        if (selected) assert(span16>=n-l && depth16*w>=n-l);
+                    }
+                    if (y<h) {
+                        depth[y-lo]=max(depth[y-lo],depth[n-lo]+1);
+                        span[y-lo]=max(span[y-lo],span[n-lo]+int(y-n));
+                    }
                 }
                 if (selected && y>=h) {
                     assert(!crossing);
@@ -149,6 +180,19 @@ int main(int argc,char** argv) {
         int limit=stoi(argv[2]);
         if (limit<1 || limit>100000) return 2;
         pairs(limit);
+        return 0;
+    }
+    if (argc==4 && string(argv[1])=="--offsets") {
+        L a=stoll(argv[2]), b=stoll(argv[3]);
+        if (a<3 || a%2==0 || a>b || b>3000000) return 2;
+        auto ps=primes(int(b));
+        #pragma omp parallel for schedule(dynamic,64)
+        for (L r=a;r<=b;r+=2) {
+            if (24*L(ceil(sqrt(r)))>r) continue;
+            Trial t(r,ps,3,0,true);
+            #pragma omp critical
+            cout<<r<<" "<<t.candidates<<" "<<t.direct<<" "<<t.depth16<<" "<<t.span16<<" "<<t.joined16<<'\n';
+        }
         return 0;
     }
     if (argc!=4) return 2;

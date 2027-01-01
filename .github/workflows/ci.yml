@@ -290,3 +290,8 @@ jobs:
           23 2 25
           EOF
           /tmp/triples
+          /tmp/loss --offsets 3 5655 | python3 "$c/offset16.py" 3 5655 > /tmp/offsets.txt
+          grep -Fx 'offset 16 qualified 612 fed 689 both 166' /tmp/offsets.txt
+          grep -Fx 'pair 4 4 fed 393 both 89' /tmp/offsets.txt
+          grep -Fx 'span 166 166 166 joined_at_2 166' /tmp/offsets.txt
+          grep -Fx 'unjoined 1 first [1255]' /tmp/offsets.txt
