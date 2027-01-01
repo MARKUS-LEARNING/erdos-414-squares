@@ -24,13 +24,12 @@ theorem previous_landing {a H y : ℕ} (ha : 0 < a) (hle : a ≤ H)
     refine ⟨H+1,⟨i,by omega,by omega,eq⟩,?_⟩
     rw [← ey, Function.iterate_succ_apply', eq, h_mod_two ns]
 
-theorem cut_mix_iff_square : CutMix ↔ SquareCutMix := by
-  constructor
-  · intro h a b ha hb
-    obtain ⟨K,hK⟩ := h a b ha hb
-    exact ⟨K,fun H hH _ => hK H hH⟩
-  intro h a b ha hb
-  obtain ⟨K,hK⟩ := h a b ha hb
+theorem extend_square_cuts {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
+    (h : ∃ K : ℕ, ∀ H ≥ K, IsSquare H → ∀ y z : ℕ,
+      Lands a H y → Lands b H z → y % 2 = z % 2 → Meets a b) :
+    ∃ K : ℕ, ∀ H ≥ K, ∀ y z : ℕ,
+      Lands a H y → Lands b H z → y % 2 = z % 2 → Meets a b := by
+  obtain ⟨K,hK⟩ := h
   let r := a+b+K+1
   have hr : a+b+K+1 ≤ r*r := Nat.le_mul_of_pos_left r (by unfold r; omega)
   refine ⟨r*r,?_⟩
@@ -44,6 +43,14 @@ theorem cut_mix_iff_square : CutMix ↔ SquareCutMix := by
     obtain ⟨u,hu,eu⟩ := previous_landing ha (by omega) sq hy
     obtain ⟨v,hv,ev⟩ := previous_landing hb (by omega) sq hz
     exact ih u v hu hv (eu.trans (e.trans ev.symm))
+
+theorem cut_mix_iff_square : CutMix ↔ SquareCutMix := by
+  constructor
+  · intro h a b ha hb
+    obtain ⟨K,hK⟩ := h a b ha hb
+    exact ⟨K,fun H hH _ => hK H hH⟩
+  intro h a b ha hb
+  exact extend_square_cuts ha hb (h a b ha hb)
 
 theorem square_cut_rigidity (mix : SquareCutMix) : ¬ AllMeet ↔ ShadowSplit :=
   shadow_split_iff (cut_mix_iff_square.mpr mix)

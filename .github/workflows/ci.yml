@@ -53,6 +53,8 @@ jobs:
           #print axioms Erdos414.shadow_split_iff
           #print axioms Erdos414.cut_mix_iff_square
           #print axioms Erdos414.square_cut_rigidity
+          #print axioms Erdos414.odd_hits_iff_four_returns
+          #print axioms Erdos414.all_meet_iff_anchor
           #print axioms Erdos414.all_meet_of_cut_mix_recurs
           #print axioms Erdos414.highway_exit
           #print axioms Erdos414.frontier_two_le

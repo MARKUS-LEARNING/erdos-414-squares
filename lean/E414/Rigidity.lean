@@ -37,9 +37,11 @@ theorem Meets.symm' {a b : ℕ} (h : Meets a b) : Meets b a := by
 
 /-- Under CutMix, disjoint paths cannot visit any square sufficiently late.
 At a square on the first path the second path crosses both cuts in one step. -/
-theorem avoiding_tail (mix : CutMix) {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
+theorem avoiding_tail_of_pair {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
+    (pair : ∃ K : ℕ, ∀ H ≥ K, ∀ y z : ℕ,
+      Lands a H y → Lands b H z → y % 2 = z % 2 → Meets a b)
     (hne : ¬ Meets a b) : ∃ i : ℕ, ∀ t : ℕ, ¬ IsSquare (h^[t] (h^[i] a)) := by
-  obtain ⟨K, hk⟩ := mix a b ha hb
+  obtain ⟨K, hk⟩ := pair
   obtain ⟨_,i,_,hi,rfl⟩ := lands_exists ha (show a ≤ a+b+K by omega)
   refine ⟨i+1, ?_⟩
   intro t hs
@@ -63,6 +65,10 @@ theorem avoiding_tail (mix : CutMix) {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
     hne (hk n (by omega) _ _ hpost ⟨j,by omega,hny,ey⟩ e)
   have hf : h n % 2 ≠ n % 2 := square_flips (by omega) hs
   omega
+
+theorem avoiding_tail (mix : CutMix) {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
+    (hne : ¬ Meets a b) : ∃ i : ℕ, ∀ t : ℕ, ¬ IsSquare (h^[t] (h^[i] a)) :=
+  avoiding_tail_of_pair ha hb (mix a b ha hb) hne
 
 /-- A permanently odd orbit and its double exhaust every positive start
 under CutMix. The dichotomy is by eventual common tails. -/
