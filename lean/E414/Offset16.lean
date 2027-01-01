@@ -60,4 +60,27 @@ theorem qualified_chain {L n H W : ℕ} (pos : 0 < L)
       omega
   exact ⟨i,hi,hi ▸ bound i le_rfl⟩
 
+/-- With a common landing by the target, one odd ancestor
+below the cut suffices. The target may be the feeder itself if the
+common landing is early enough. -/
+theorem seed_iff_ancestor {a S W v n : ℕ} (even : a^2%2 = 0)
+    (width : 19680*S ≤ W^4) (lower : a^2 < S) (upper : S < (a+1)^2)
+    (deadline : v ≤ n)
+    (joined : ∀ z : ℕ, S < z → z ≤ S+W → z%2 = 1 → ∃ i : ℕ, h^[i] z = v) :
+    (∃ i : ℕ, h^[i] (a^2+1) = n) ↔
+    ∃ x : ℕ, a^2 < x ∧ x ≤ S ∧ x%2 = 1 ∧ ∃ i : ℕ, h^[i] x = n := by
+  constructor
+  · exact fun hit => ⟨a^2+1,by omega,by omega,by omega,hit⟩
+  rintro ⟨x,lo,le,odd,i,hi⟩
+  obtain ⟨t,ht⟩ := odd_suffix_transfer width upper joined (S+1) lo le odd (by omega)
+  obtain ⟨j,hj⟩ := odd_suffix_transfer width upper joined (S+1) (y := a^2+1)
+    (by omega) (by omega) (by omega) (by omega)
+  have bound : t ≤ i := by
+    by_contra! bad
+    have lt : h^[i] x < h^[t] x := iterate_strictMono (show 0 < x by omega) bad
+    rw [hi,ht] at lt
+    exact (not_lt_of_ge deadline) lt
+  exact ⟨i-t+j,by rw [Function.iterate_add_apply,hj,← ht,← Function.iterate_add_apply,
+    Nat.sub_add_cancel bound,hi]⟩
+
 end Erdos414
