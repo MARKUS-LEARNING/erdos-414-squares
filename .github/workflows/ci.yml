@@ -218,3 +218,15 @@ jobs:
           python3 code/orbit/confluence/returns.py | tee /tmp/returns.txt
           grep -Fx '64000000,520,8352' /tmp/returns.txt
           grep -Fx '10000000000000,117648,6046467' /tmp/returns.txt
+      - name: Check shifted cuts and odd intervals
+        run: |
+          set -eo pipefail
+          g++ -std=c++17 -Wall -Wextra -O3 code/orbit/confluence/shifted.cpp -o /tmp/shifted
+          /tmp/shifted | tee /tmp/shifted.txt
+          grep -Fx 'robust=525 fresh=110 fresh_roots=101 inherited=2024 first_short=0' /tmp/shifted.txt
+          grep -Fx 'seeds=525 gates=525 joins=2752 doubled=506 four=508 via=8 square=8' /tmp/shifted.txt
+          grep -Fx 'two_fail=0 first_miss=9 last_miss=4163 recovered_by_four=2' /tmp/shifted.txt
+          g++ -std=c++17 -Wall -Wextra -O3 -fopenmp code/orbit/confluence/odd_band.cpp -o /tmp/band
+          OMP_NUM_THREADS=2 /tmp/band 5655 | tee /tmp/band.txt
+          grep -Fx 'extension fails b=41 x=1641 last=1677' /tmp/band.txt
+          grep -Fx 'bound=5655 seeds=525 hits=525 join_misses=0 last_miss=0 extension_failures=1 full=5' /tmp/band.txt

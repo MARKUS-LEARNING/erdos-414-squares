@@ -51,7 +51,7 @@ def OddBandJoin (a : ℕ) : Prop :=
 theorem band_to_lane {a : ℕ} (ha : 2 ≤ a) (even : a%2 = 0)
     (join : OddBandJoin a) (seed : ∃ i : ℕ, h^[i] (a^2+1) = (a+1)^2) :
     TwoLane (2*(a^2-1)) ((a+1)^2) := by
-  have par : a^2%2 = 0 := by rw [pow_two,Nat.mul_mod,even]; simp
+  have par : a^2%2 = 0 := by rw [pow_two,Nat.mul_mod,even]
   obtain ⟨v,le,meet⟩ := join
   obtain ⟨t,ht⟩ := meet (a^2+1) (by omega) (by omega) (by omega)
   obtain ⟨i,hi⟩ := seed

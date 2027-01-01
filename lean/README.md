@@ -40,6 +40,7 @@ Every theorem below compiles with no `sorry`, and `#print axioms` lists only `pr
 | [Anchor](E414/Anchor.lean) and [Gates](E414/Gates.lean) | Comparisons with a single orbit, returns to multiples of four and a sufficient condition using two consecutive intervals. [Proof and limits](../theory/anchor_and_gates.md) |
 | [EvenGates](E414/EvenGates.lean) | Square recurrence from unbounded even gates and the required doubled odd square. [Tests](../theory/even_gates.md) |
 | [GateDescent](E414/GateDescent.lean) | [Descent under a spacing condition and failure of the converse](../theory/gate_descent.md) |
+| [Shifted](E414/Shifted.lean) and [OddBand](E414/OddBand.lean) | [Which crossings matter and a shorter interval test](../theory/shifted.md) |
 | [SameParity](E414/SameParity.lean), [Rigidity](E414/Rigidity.lean), [SquareCuts](E414/SquareCuts.lean) | Same-parity equivalence, conditional two-class rigidity, and sufficiency of square checkpoints. See [hypotheses and quantifiers](../theory/cut_rigidity.md). |
 | [Parallel](E414/Parallel.lean) and [ParallelOrbit](E414/ParallelOrbit.lean) | Arbitrarily late disjoint stretches inside one square gap, conditional here on two estimates. The [separate build](bridge/Bridge.lean) supplies both from pinned OpenAI sources. [Scope and proof](../theory/parallel_segments.md) |
 | `E414/OrbitTail.lean` | `all_meet_iff_four`, `recurs_iff_late_shadow`, `paired_square_of_pair`, `recurs_of_late_pairs`. See [proofs and limits](../theory/orbit_tail.md). |
