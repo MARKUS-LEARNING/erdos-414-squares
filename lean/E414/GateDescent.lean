@@ -92,4 +92,27 @@ theorem odd_gate_of_two_capture {a S : ℕ} (par : (a+1)^2 % 2 = 1)
   rw [eq] at ht
   exact half_of_double_hit lo odd ht
 
+set_option maxHeartbeats 800000 in
+/-- Even with a path from 2·5² to 8², the odd gate at 5 does not
+capture the extra landing h(48) = 58 above 7². -/
+theorem descent_converse_fails :
+    OddGate 4 ∧ h (2*5^2) = 56 ∧ h 56 = 8^2 ∧ ¬ TwoCapture (7^2) (5^2) := by
+  refine ⟨⟨by decide,?_⟩, by decide, by decide, ?_⟩
+  · intro m hp le lo ho
+    have check : ∀ x : Fin 17, 4^2 < h x.val → h x.val % 2 = 1 →
+        h x.val = 19 ∨ h x.val = 21 := by decide
+    rcases check ⟨m,by omega⟩ lo ho with e|e
+    · change h m = 19 at e
+      rw [e]
+      exact ⟨2,by decide⟩
+    · change h m = 21 at e
+      rw [e]
+      exact ⟨1,by decide⟩
+  · intro cap
+    obtain ⟨t,ht⟩ := cap 48 (by decide) (by decide) (by decide) (by decide)
+    have ge : h 48 ≤ h^[t] (h 48) :=
+      (iterate_strictMono (show 0 < h 48 by decide)).monotone (Nat.zero_le t)
+    rw [ht] at ge
+    exact absurd ge (by decide)
+
 end Erdos414

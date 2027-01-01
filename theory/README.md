@@ -6,6 +6,8 @@ The research notes are frozen after merge. This guide tracks reading order. Appl
 
 See [even gates](even_gates.md) for the doubled-square condition, finite prefix checks and the 33 odd-gate retries.
 
+See [gate descent](gate_descent.md) for the implication to a smaller odd gate and counterexamples in the reverse direction.
+
 See [the one-orbit reduction and two-interval test](anchor_and_gates.md) for the current proof targets and the classification of all 221 missed deadlines.
 
 Start with [cut rigidity](cut_rigidity.md) for the distinction between the [same-parity equivalence](same_parity_confluence.md) and the open condition at square heights. See [measurement corrections](../corrections/confluence_review.md).

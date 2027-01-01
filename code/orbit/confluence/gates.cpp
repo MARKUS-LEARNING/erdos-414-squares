@@ -55,6 +55,8 @@ int main(int argc, char** argv) {
     assert(value>best*best);
     // Necessary arithmetic test for even gates, before reusing the sieve.
     int candidates=0, paths=0, highway=0, full=0, firstMiss=0, firstZero=0;
+    int smaller=0, captured=0, linked=0;
+    vector<int> failures;
     for (int k=3;k<K;k+=2) {
         int s=k*k, u=(k+1)*(k+1);
         int b=1;
@@ -65,6 +67,21 @@ int main(int argc, char** argv) {
         bool path=candidate && x==u;
         candidates+=candidate;
         paths+=path;
+        if (candidate) {
+            if (k+1==322) for (int y:landings(s,0)) if (y%4==2) assert(y<2*b*b);
+            auto hits=[&](int z,int target) {
+                while (z<target) z+=tau[z];
+                return z==target;
+            };
+            bool odd=true, capture=true;
+            for (int y:landings((b-1)*(b-1),1)) odd &= hits(y,b*b);
+            for (int y:landings(s,0)) if (y%4==2) capture &= hits(y,2*b*b);
+            assert(!capture || odd);
+            smaller+=odd;
+            captured+=capture;
+            linked+=odd && path;
+            if (odd && !capture) failures.push_back(k+1);
+        }
         auto ys=landings(s,0);
         assert(ys.count(s-3+tau[s-3]) && (s-3+tau[s-3])%4==2);
         bool two=true, zero=true;
@@ -83,6 +100,10 @@ int main(int argc, char** argv) {
         cout<<"candidates="<<candidates<<" paths="<<paths<<" all_two="<<highway
             <<" even_gates="<<full<<" first_two_miss="<<firstMiss
             <<" first_zero_miss="<<firstZero<<'\n';
+    assert((failures==vector<int>{8,240,322,650,664,882,4180,6768}));
+    if (!detail)
+        cout<<"smaller_odd="<<smaller<<" captured="<<captured
+            <<" smaller_odd_with_path="<<linked<<'\n';
     // Direct reverse recursion confirms the largest prefix independently of
     // the landing argument. Reuse the sieve storage for the indicator.
     tau[value]=1;
