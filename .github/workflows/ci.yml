@@ -158,3 +158,5 @@ jobs:
           parity=0 nontrivial=7996 missed_deadline=221 last_miss=2784 max_success_delay=10721 at_root=7233
           parity=1 nontrivial=7888 missed_deadline=0 last_miss=0 max_success_delay=771 at_root=5940
           EOF
+          g++ -std=c++17 -O3 -Wall -Wextra code/orbit/confluence/annular_check.cpp -o /tmp/annular_check
+          /tmp/annular_check | cmp - /tmp/annular.txt

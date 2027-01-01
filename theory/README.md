@@ -4,6 +4,8 @@ The research notes are frozen after merge. This guide tracks reading order. Appl
 
 ## Square recurrence and merging
 
+Start with [cut rigidity](cut_rigidity.md) for the distinction between the [same-parity equivalence](same_parity_confluence.md) and the open condition at square heights. See [measurement corrections](../corrections/confluence_review.md).
+
 [Parallel segments](parallel_segments.md) proves a local limitation on the square-difference method and separates even from odd displacements.
 
 1. [The orbit of 1](orbit1_pell_note.md) gives the finite census and Pell observations. See [landing analysis](pell_landing.md) for details.
