@@ -1,4 +1,5 @@
 import E414.Predecessor
+import E414.Gates
 
 namespace Erdos414
 
@@ -82,5 +83,31 @@ theorem seed_iff_ancestor {a S W v n : ℕ} (even : a^2%2 = 0)
     exact (not_lt_of_ge deadline) lt
   exact ⟨i-t+j,by rw [Function.iterate_add_apply,hj,← ht,← Function.iterate_add_apply,
     Nat.sub_add_cancel bound,hi]⟩
+
+/-- One ancestor reaching the direct predecessor, together with local
+merging by the upper square, captures every odd landing at the lower
+square. No weighted loss hypothesis is needed. -/
+theorem odd_gate_of_offset16 {a S W v x : ℕ} (lo : 4 < a+1) (odd : (a+1)%2 = 1)
+    (width : 19680*S ≤ W^4) (room : a^2+W ≤ S) (upper : S < (a+1)^2)
+    (deadline : v ≤ (a+1)^2)
+    (joined : ∀ z : ℕ, S < z → z ≤ S+W → z%2 = 1 → ∃ i : ℕ, h^[i] z = v)
+    (start : a^2 < x) (le : x ≤ S) (par : x%2 = 1)
+    (path : ∃ i : ℕ, h^[i] x = (a+1)^2-16)
+    (direct : (a+1-4).divisors.card * (a+1+4).divisors.card = 16) :
+    OddGate a := by
+  obtain ⟨i,hi⟩ := path
+  have hit : h^[i+1] x = (a+1)^2 := by
+    rw [Function.iterate_succ_apply',hi,(offset16_iff lo odd).mpr direct]
+  have even : a^2%2 = 0 := by rw [pow_two,Nat.mul_mod,show a%2 = 0 by omega]
+  have lower : a^2 < S := start.trans_le le
+  have seed := (seed_iff_ancestor even width lower upper deadline joined).mpr
+    ⟨x,start,le,par,i+1,hit⟩
+  obtain ⟨u,hu⟩ := (suffix_seed_iff even width lower upper deadline joined).mp seed
+  refine ⟨by rw [pow_two,Nat.mul_mod,odd],?_⟩
+  intro m pos small cross ho
+  have inc := short_landing (S := a^2) (W := W) (by omega) pos small
+  obtain ⟨j,hj⟩ := odd_suffix_transfer width upper joined (S+1) cross
+    (inc.trans room) ho (by omega)
+  exact ⟨u+j,by rw [Function.iterate_add_apply,hj,hu]⟩
 
 end Erdos414
