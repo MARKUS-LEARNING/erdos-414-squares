@@ -65,6 +65,12 @@ jobs:
           #print axioms Erdos414.half_of_double_hit
           #print axioms Erdos414.odd_gate_of_two_capture
           #print axioms Erdos414.descent_converse_fails
+          #print axioms Erdos414.shifted_join_iff
+          #print axioms Erdos414.shifted_bridge
+          #print axioms Erdos414.shifted_reach
+          #print axioms Erdos414.odd_hits_of_shifted_four
+          #print axioms Erdos414.all_meet_of_shifted_four
+          #print axioms Erdos414.recurs_of_shifted_squares
           #print axioms Erdos414.recurs_of_even_gates
           #print axioms Erdos414.even_gate_prefix
           #print axioms Erdos414.all_meet_of_even_gates
