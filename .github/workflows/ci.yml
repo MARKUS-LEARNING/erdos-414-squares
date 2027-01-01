@@ -88,6 +88,11 @@ jobs:
           #print axioms Erdos414.odd_suffix_transfer
           #print axioms Erdos414.suffix_seed_iff
           #print axioms Erdos414.band_of_suffix
+          #print axioms Erdos414.loss_excludes
+          #print axioms Erdos414.prefix_of_loss
+          #print axioms Erdos414.all_meet_iff_loss
+          #print axioms Erdos414.square_of_loss
+          #print axioms Erdos414.recurs_of_even_loss
           #print axioms Erdos414.recurs_of_even_gates
           #print axioms Erdos414.even_gate_prefix
           #print axioms Erdos414.all_meet_of_even_gates
