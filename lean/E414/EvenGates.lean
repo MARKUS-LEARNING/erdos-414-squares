@@ -53,4 +53,63 @@ theorem all_meet_of_even_gates
   obtain ⟨j,hj⟩ := even_gate_prefix gate join hb (by omega)
   exact ⟨i,j,hi.trans hj.symm⟩
 
+/-- A landing congruent to 2 mod 4 must pass through a doubled odd
+square before it can hit the gate. -/
+theorem even_gate_exit {k m : ℕ} (g : EvenGate k) (hp : 0 < m)
+    (hle : m ≤ k^2) (hgt : k^2 < h m) (h2 : h m % 4 = 2) :
+    ∃ s : ℕ, Odd s ∧ k^2 < 2*s^2 ∧ 2*s^2 < (k+1)^2 ∧
+      (∃ t : ℕ, h^[t] (h m) = 2*s^2) ∧ (∃ t : ℕ, h^[t] (2*s^2) = (k+1)^2) := by
+  obtain ⟨j,hj⟩ := g.2 m hp hle hgt (by omega)
+  have hsq : IsSquare (h^[j] (h m)) := by rw [hj]; exact ⟨k+1,pow_two _⟩
+  obtain ⟨l,_,hlt,s,hodd,hs⟩ := highway_exit_between (h m) 0 j (Nat.zero_le _) h2 hsq
+  have mono := iterate_strictMono (show 0 < h m by omega)
+  have hl : h m ≤ h^[l] (h m) := mono.monotone (Nat.zero_le l)
+  have hu : h^[l] (h m) < h^[j] (h m) := mono hlt
+  refine ⟨s,hodd,by omega,by omega,⟨l,hs⟩,j-l,?_⟩
+  rw [← hs, ← Function.iterate_add_apply, Nat.sub_add_cancel hlt.le, hj]
+
+private theorem exit_order {k s t : ℕ} (hs : k^2 < 2*s^2)
+    (ht : 2*t^2 < (k+1)^2) : t ≤ s := by
+  by_contra! h
+  have hk : k < 2*s := by
+    by_contra! hle
+    nlinarith [Nat.pow_le_pow_left hle 2]
+  nlinarith [Nat.pow_le_pow_left (show s+1 ≤ t by omega) 2]
+
+/-- No assumption that a 2 mod 4 landing exists is needed for k ≥ 3.
+Use the explicit takeoff k² - 3. -/
+theorem even_gate_unique_exit {k : ℕ} (g : EvenGate k) (hk : 3 ≤ k) :
+    ∃! s : ℕ, Odd s ∧ k^2 < 2*s^2 ∧ 2*s^2 < (k+1)^2 ∧
+      ∃ t : ℕ, h^[t] (2*s^2) = (k+1)^2 := by
+  have hp := g.1
+  have h8 : k^2 % 8 = 1 := by
+    have ho : k % 2 = 1 := by
+      rw [pow_two, Nat.mul_mod] at hp
+      by_contra he
+      have hz : (k+1)%2 = 1 := by omega
+      rw [hz] at hp
+      contradiction
+    rw [pow_two, Nat.mul_mod]
+    have hb := Nat.mod_lt k (by decide : 0 < 8)
+    have he : k%8 = 1 ∨ k%8 = 3 ∨ k%8 = 5 ∨ k%8 = 7 := by omega
+    rcases he with e|e|e|e <;> rw [e] <;> decide
+  have big : 9 ≤ k^2 := by nlinarith
+  let m := k^2 - 3
+  have hm : 0 < m := by unfold m; omega
+  have hn : ¬ IsSquare (m / 2) := by
+    rintro ⟨a,ha⟩
+    have hc : a*a % 4 = 3 := by rw [← ha]; unfold m; omega
+    rw [Nat.mul_mod] at hc
+    have hb := Nat.mod_lt a (by decide : 0 < 4)
+    have he : a%4 = 0 ∨ a%4 = 1 ∨ a%4 = 2 ∨ a%4 = 3 := by omega
+    rcases he with e|e|e|e <;> rw [e] at hc <;> contradiction
+  have h2 := h_mod_four (show m % 4 = 2 by unfold m; omega) hn
+  have hgt : k^2 < h m := by
+    have inc := lt_h hm
+    have eq : m+3 = k^2 := by unfold m; omega
+    omega
+  obtain ⟨s,ho,hl,hu,_,path⟩ := even_gate_exit g hm (by unfold m; omega) hgt h2
+  exact ⟨s,⟨ho,hl,hu,path⟩,fun _ ht =>
+    le_antisymm (exit_order hl ht.2.2.1) (exit_order ht.2.1 hu)⟩
+
 end Erdos414
