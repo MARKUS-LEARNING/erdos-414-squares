@@ -889,3 +889,11 @@ The merged branch `near-log` could not be deleted from here (the proxy refuses r
 - Every sieve, marking, memory and probability step would transfer. A level-one theorem for quadratic roots would give PD(1) for k² − j and I_sq.
 - **Verdict:** R2 closed as a transfer. The wall has now appeared three times as polynomial sparsity (R1, harmonic form, R2).
 - **Next falsification test:** none on the wall. Candidates: R4 (parity window LP) or switch problems; Jordan's call.
+
+## 73. R4: the parity window for C2's constant (2026-12-31, Jordan chose R4)
+- Selberg-type conspiracy w = 1 + ε_j φ(n_s) λ(n) keeps all level-1/2 congruence sums and the τ-mean, and moves Σa by the factor 1 ± Δ.
+- **Proved (elementary):** for squarefree-supported laws, Σ_j s(j)E[λ1{τ≥j}] = (Eτ + 2Eλ)/3 with s(j) = (−1)^{⌈log₂ j⌉}; Poisson model Δ = 1/3 + (2/3)e^{−3λ₀} exactly.
+- **P54 (prereg cddb3ea):** (a) PASS; (b) FAIL (integers: Δ = 0.109, 0.105 with j-only signs; prime squares smear the sign pattern, our model error); (c) FAIL (family 0.148, +41% vs integers). C = Python byte-identical (integers 10⁶ at 10⁹; family all 1764 j at k ≈ 10⁵).
+- **Post hoc (exploratory):** signs allowed to see the small-prime class (what sieves see): Δ = 0.315–0.330 (integers, 10¹²), 0.303 (family, k ≈ 10⁶).
+- **Verdict (Heuristic barrier):** sieve-level information cannot pin C better than ≈ [1.4, 2.6] at k ≈ 10⁶, tending to [4/3, 8/3]. The full LP beyond parity can only widen it; not pursued.
+- **Next falsification test:** family Δ′ at k ≈ 10⁷ (predict 0.30–0.34). Otherwise #414 is at a natural end; Jordan's call.
