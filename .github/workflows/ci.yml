@@ -189,6 +189,9 @@ jobs:
           g++ -std=c++17 -O3 -Wall -Wextra code/orbit/confluence/gates.cpp -o /tmp/gates
           /tmp/gates | tee /tmp/gates.txt
           grep -Fx 'odd_gates=717 joined=684 last_root=7996 prefix=63936016 common=63953642' /tmp/gates.txt
+          grep -Fx "candidates=1414 paths=29 all_two=6 even_gates=5 first_two_miss=8 first_zero_miss=30" /tmp/gates.txt
+          g++ -std=c++17 -O3 -Wall -Wextra code/orbit/confluence/local_gate.cpp -o /tmp/local_gate
+          python3 code/orbit/confluence/replay_gates.py /tmp/gates /tmp/local_gate
           python3 code/orbit/confluence/returns.py | tee /tmp/returns.txt
           grep -Fx '64000000,520,8352' /tmp/returns.txt
           grep -Fx '10000000000000,117648,6046467' /tmp/returns.txt

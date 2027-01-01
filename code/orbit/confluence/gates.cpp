@@ -53,6 +53,36 @@ int main(int argc, char** argv) {
         if (detail) cout<<k<<','<<odds.size()<<','<<n<<','<<(joined?value:0)<<'\n';
     }
     assert(value>best*best);
+    // Necessary arithmetic test for even gates, before reusing the sieve.
+    int candidates=0, paths=0, highway=0, full=0, firstMiss=0, firstZero=0;
+    for (int k=3;k<K;k+=2) {
+        int s=k*k, u=(k+1)*(k+1);
+        int b=1;
+        while (2*b*b<=s) b+=2;
+        bool candidate=2*b*b<u;
+        int x=2*b*b;
+        while (x<u) x+=tau[x];
+        bool path=candidate && x==u;
+        candidates+=candidate;
+        paths+=path;
+        auto ys=landings(s,0);
+        assert(ys.count(s-3+tau[s-3]) && (s-3+tau[s-3])%4==2);
+        bool two=true, zero=true;
+        for (int y:ys) {
+            int z=y;
+            while (z<u) z+=tau[z];
+            if (z!=u) (y%4==2 ? two : zero)=false;
+        }
+        assert(!two || path);
+        highway+=two;
+        full+=two && zero;
+        if (path && !two && !firstMiss) firstMiss=k+1;
+        if (two && !zero && !firstZero) firstZero=k+1;
+    }
+    if (!detail)
+        cout<<"candidates="<<candidates<<" paths="<<paths<<" all_two="<<highway
+            <<" even_gates="<<full<<" first_two_miss="<<firstMiss
+            <<" first_zero_miss="<<firstZero<<'\n';
     // Direct reverse recursion confirms the largest prefix independently of
     // the landing argument. Reuse the sieve storage for the indicator.
     tau[value]=1;

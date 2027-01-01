@@ -15,6 +15,7 @@ Compile C with `gcc -O2` (add `-fopenmp -lpthread` where the file uses threads).
 | File | Role | Status |
 |---|---|---|
 | [gates.cpp](orbit/confluence/gates.cpp) and [returns.py](orbit/confluence/returns.py) | [Two-interval certificates and counts of multiples of four](../theory/anchor_and_gates.md) | finite checks |
+| [local_gate.cpp](orbit/confluence/local_gate.cpp) and [replay_gates.py](orbit/confluence/replay_gates.py) | [Archived gates and delayed merging](../theory/even_gates.md) | finite checks |
 | [confluence](orbit/confluence/) | [Landing parity scan](../theory/cut_rigidity.md) and [front comparisons](../corrections/confluence_review.md) | finite checks |
 | [parallel.cpp](orbit/parallel.cpp) | [Square displacements and localization](../theory/parallel_segments.md) through two million | exploratory |
 | [shadow_overlap.cpp](orbit/shadow_overlap.cpp), [pair_controls.cpp](orbit/pair_controls.cpp), [exception_paths.cpp](orbit/exception_paths.cpp) | [Doubling replay, controls and exception traces](../theory/orbit_tail.md) | exploratory |
