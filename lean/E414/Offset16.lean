@@ -110,4 +110,27 @@ theorem odd_gate_of_offset16 {a S W v x : ℕ} (lo : 4 < a+1) (odd : (a+1)%2 = 1
     (inc.trans room) ho (by omega)
   exact ⟨u+j,by rw [Function.iterate_add_apply,hj,hu]⟩
 
+/-- A local first miss beyond a full crossing window is the global first
+miss. If it lies below the target, it has no positive predecessor. -/
+theorem first_miss_of_window {S W v m : ℕ} (width : 19680*S ≤ W^4)
+    (room : S+W < m) (below : m < v)
+    (good : ∀ y : ℕ, S < y → y < m → ∃ i : ℕ, h^[i] y = v)
+    (miss : Miss v m) :
+    (∀ a : ℕ, 0 < a → a < m → ∃ i : ℕ, h^[i] a = v) ∧
+    (∀ x : ℕ, 0 < x → h x ≠ m) := by
+  have prefix : ∀ a : ℕ, 0 < a → a < m → ∃ i : ℕ, h^[i] a = v := by
+    intro a pos lt
+    by_cases le : a ≤ S
+    · exact prefix_of_window width (fun y hy small => good y hy (small.trans_lt room)) pos le
+    exact good a (by omega) lt
+  refine ⟨prefix,?_⟩
+  intro x pos step
+  have lt := lt_h pos
+  obtain ⟨i,hi⟩ := prefix x pos (by omega)
+  cases i with
+  | zero => change x = v at hi; omega
+  | succ i =>
+    rw [Function.iterate_succ_apply,step] at hi
+    exact miss ⟨i,hi⟩
+
 end Erdos414

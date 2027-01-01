@@ -57,7 +57,7 @@ struct Window {
         for (int i=1;i<=w;++i) if (last[i]!=last[1]) return 0;
         return s+last[1];
     }
-    bool verify(L v) const {
+    bool verify(L v,L* firstMiss=nullptr) const {
         if (v<=s || v>end) return false;
         vector<bool> reaches(tau.size());
         reaches[v-s]=true;
@@ -67,6 +67,11 @@ struct Window {
             reaches[i]=j<=v-s && reaches[j];
         }
         for (L i=1;i<=w;++i) if (!reaches[i]) return false;
+        if (firstMiss) {
+            L x=s+w+1;
+            while (x<=v && reaches[x-s]) ++x;
+            *firstMiss=x;
+        }
         return true;
     }
 };
@@ -75,8 +80,24 @@ int main(int argc,char** argv) {
     if (argc!=5) return 2;
     string mode=argv[1];
     L b=stoll(argv[2]), w=stoll(argv[3]), arg=stoll(argv[4]);
-    if (b<200 || b>2000000000 || w<1 || w>=b || w>2000000 ||
+    if (b<200 || b>2147483647 || w<1 || w>=b || w>2000000 ||
         Wide(w)*w*w*w<Wide(19680)*(b*b-2*w)) return 2;
+    if (mode=="verify16") {
+        if (b%2==0 || w<=16 || 2*w>=b) return 2;
+        Window a(b,w);
+        a.pairs();
+        L n=a.u-16, firstMiss;
+        if (a.tau[n-a.s]!=16 || !a.verify(arg,&firstMiss) || arg<a.u) return 1;
+        vector<bool> hit(n-a.s+1);
+        hit[n-a.s]=true;
+        for (L x=n-2;x>a.s;x-=2) {
+            L y=x+a.tau[x-a.s];
+            hit[x-a.s]=y<=n && hit[y-a.s];
+            if (x<=a.s+w && !hit[x-a.s]) return 1;
+        }
+        cout<<"root="<<b<<" prefix="<<firstMiss-1<<" feeder="<<n<<" target="<<arg<<'\n';
+        return 0;
+    }
     if (mode=="verify") {
         Window a(b,w);
         a.pairs();

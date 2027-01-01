@@ -25,7 +25,7 @@ struct Trial {
     L fed=0, oddLoss=0, allLoss=0, back=0, qualified=0, winner=0, crossing=0;
     bool hit=true, joined16=true;
     int depth16=0;
-    L span16=0;
+    L span16=0, firstMiss=0;
     L feeder=0;
     L width;
     // At fixed even deficits 2 through 64, track the two tests separately.
@@ -58,6 +58,7 @@ struct Trial {
         for (L x=v-1;x>lo;--x) {
             L y=step(x);
             reachesV[x-lo]=y<=v && reachesV[y-lo];
+            if (profile && x>h-2*w && !reachesV[x-lo]) firstMiss=x;
             if (x>=h) continue;
             reachesH[x-lo]=y<=h && reachesH[y-lo];
             L weight=max<L>(0,min(y,h)-max(x,l));
@@ -72,6 +73,7 @@ struct Trial {
             // Odd paths cannot change parity here except on leaving h.
             assert(reachesH[x-lo]==reachesV[x-lo]);
         }
+        if (profile && !firstMiss) firstMiss=v+1;
         // Test common landing by H-16 independently of the feeder.
         // The last term through the deadline from the first odd start
         // must be shared if any earlier term is shared.
@@ -175,7 +177,59 @@ void pairs(int limit) {
     }
 }
 
+// Segmented sieve keeps the large-root mode within a modest memory budget.
+vector<int> segmented(int limit) {
+    auto small=primes(int(sqrt(limit))+1);
+    vector<int> ps;
+    ps.reserve(limit/15);
+    for (L a=2;a<=limit;a+=1048576) {
+        L end=min<L>(a+1048576,L(limit)+1);
+        vector<char> composite(end-a);
+        for (L p:small) {
+            if (p*p>=end) break;
+            for (L j=max(p*p,((a+p-1)/p)*p);j<end;j+=p) composite[j-a]=1;
+        }
+        for (L x=a;x<end;++x) if (!composite[x-a]) ps.push_back(int(x));
+    }
+    return ps;
+}
+
+int count_factors(L x,const vector<int>& ps) {
+    int t=1;
+    for (L p:ps) {
+        if (p*p>x) break;
+        int e=1;
+        while (x%p==0) { x/=p; ++e; }
+        t*=e;
+    }
+    return x>1 ? 2*t : t;
+}
+
+void large_roots(L a,L b) {
+    auto small=primes(int(sqrt(b+4))+1);
+    vector<L> roots;
+    for (L r=a;r<=b;r+=2)
+        if (count_factors(r-4,small)*count_factors(r+4,small)==16) roots.push_back(r);
+    if (roots.empty()) return;
+    auto ps=segmented(int(roots.back()));
+    #pragma omp parallel for schedule(dynamic,1)
+    for (L i=0;i<L(roots.size());++i) {
+        L r=roots[i];
+        Trial t(r,ps,3,16,true);
+        assert(t.direct&128);
+        #pragma omp critical
+        cout<<r<<" "<<t.w<<" "<<bool(t.candidates&128)<<" "<<t.span16<<" "
+            <<t.depth16<<" "<<t.joined16<<" "<<t.oddLoss<<" "<<t.allLoss<<" "<<t.v<<" "<<t.firstMiss<<endl;
+    }
+}
+
 int main(int argc,char** argv) {
+    if (argc==4 && string(argv[1])=="--large") {
+        L a=stoll(argv[2]), b=stoll(argv[3]);
+        if (a<601 || a%2==0 || a>b || b>2147483647) return 2;
+        large_roots(a,b);
+        return 0;
+    }
     if (argc==3 && string(argv[1])=="--pairs") {
         int limit=stoi(argv[2]);
         if (limit<1 || limit>100000) return 2;

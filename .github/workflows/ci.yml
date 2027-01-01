@@ -102,6 +102,7 @@ jobs:
           #print axioms Erdos414.qualified_chain
           #print axioms Erdos414.seed_iff_ancestor
           #print axioms Erdos414.odd_gate_of_offset16
+          #print axioms Erdos414.first_miss_of_window
           #print axioms Erdos414.recurs_of_even_gates
           #print axioms Erdos414.even_gate_prefix
           #print axioms Erdos414.all_meet_of_even_gates
@@ -296,3 +297,8 @@ jobs:
           grep -Fx 'pair 4 4 fed 393 both 89' /tmp/offsets.txt
           grep -Fx 'span 166 166 166 joined_at_2 166' /tmp/offsets.txt
           grep -Fx 'unjoined 1 first [1255]' /tmp/offsets.txt
+          /tmp/loss --large 601 613 | grep -Fx '613 300 1 1182 144 1 186 382 376062 375668'
+          /tmp/short verify16 2100001773 549912 4410007446603693294 | grep -Fx 'root=2100001773 prefix=4410007446603142952 feeder=4410007446603143513 target=4410007446603693294'
+          rc=0
+          /tmp/short verify16 613 300 376061 || rc=$?
+          test "$rc" = 1
