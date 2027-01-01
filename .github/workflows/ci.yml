@@ -93,6 +93,9 @@ jobs:
           #print axioms Erdos414.all_meet_iff_loss
           #print axioms Erdos414.square_of_loss
           #print axioms Erdos414.recurs_of_even_loss
+          #print axioms Erdos414.qualified_forces
+          #print axioms Erdos414.qualified_exit_unique
+          #print axioms Erdos414.odd_hits_of_qualified_feeders
           #print axioms Erdos414.recurs_of_even_gates
           #print axioms Erdos414.even_gate_prefix
           #print axioms Erdos414.all_meet_of_even_gates
