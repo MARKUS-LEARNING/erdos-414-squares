@@ -24,9 +24,9 @@ theorem safe_sign {q i d : ℕ} {r : ℤ} (ok : Allowed i d)
   obtain ⟨⟨t,ht,plus⟩,u,hu,minus⟩ := bad
   have hd : (q : ℤ) ∣ ((i : ℤ)-t)^2-d := by
     have h := dvd_sub root (dvd_mul_of_dvd_left plus (r+i-t))
-    convert h using 1 <;> ring
+    convert h using 1; ring
   have hs : (q : ℤ) ∣ (t : ℤ)+u-2*i := by
-    convert dvd_add plus minus using 1 <;> ring
+    convert dvd_add plus minus using 1; ring
   unfold Allowed at ok
   unfold Shift at ht hu
   have sum := Int.eq_zero_of_abs_lt_dvd hs (by rw [abs_lt]; omega)
@@ -133,19 +133,27 @@ def Witness (K b j : ℕ) : Prop :=
   b%2 = 1 ∧ (j = 64 ∨ j = 256) ∧ K+256 < b^2 ∧ h (b^2-j) = b^2 ∧
     ∀ d : ℕ, 0 < d → d ≤ K+256 → d ≠ j → b^2 < h (b^2-d)
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 800000 in
 theorem unbounded (input : ProgressionInput) (K N : ℕ) :
     ∃ b j : ℕ, N < b ∧ Witness K b j := by
   classical
   let T := ((Finset.range 70) ×ˢ (Finset.range (K+257))).filter
     (fun z => Allowed z.1 z.2)
-  obtain ⟨M,R,pos,cls⟩ := progression T (fun z hz => (Finset.mem_filter.mp hz).2) (K+256)
+  have ok : ∀ z ∈ T, Allowed z.1 z.2 := by
+    intro z hz
+    simp only [T,Finset.mem_filter] at hz
+    exact hz.2
+  obtain ⟨M,R,pos,cls⟩ := progression T ok (K+256)
   obtain ⟨x,hx,cong,pairs⟩ :=
     input M R pos (cls R (Nat.ModEq.refl _)).1 (N+K+257)
   have large := (cls _ cong).2
   have build : ∀ i j : ℕ, (i = 53 ∧ j = 64 ∨ i = 69 ∧ j = 64 ∨ i = 61 ∧ j = 256) →
       h ((2310*x+i)^2-j) = (2310*x+i)^2 → ∃ b j : ℕ, N < b ∧ Witness K b j := by
     intro i j pair direct
-    have size : K+256 < (2310*x+i)^2 := by nlinarith
+    have size : K+256 < (2310*x+i)^2 := by
+      have a : K+256 < 2310*x+i := by omega
+      exact a.trans_le (by nlinarith)
     refine ⟨2310*x+i,j,by omega,by omega,by omega,size,direct,?_⟩
     intro d hd le ne
     have mem : (i,d) ∈ T := by
@@ -161,7 +169,7 @@ theorem unbounded (input : ProgressionInput) (K N : ℕ) :
 
 theorem long_entry {K b j y : ℕ} (w : Witness K b j) (step : h y = b^2-j) :
     y+K < b^2-j := by
-  obtain ⟨_,pair,size,_,over⟩ := w
+  obtain ⟨_,pair,size,_,overshoot⟩ := w
   have pos : 0 < y := by
     by_contra! hy
     have eq : y = 0 := by omega
@@ -170,7 +178,7 @@ theorem long_entry {K b j y : ℕ} (w : Witness K b j) (step : h y = b^2-j) :
     omega
   have inc := lt_h pos
   by_contra! close
-  have bad := over (b^2-y) (by omega) (by omega) (by omega)
+  have bad := overshoot (b^2-y) (by omega) (by omega) (by omega)
   rw [show b^2-(b^2-y) = y by omega] at bad
   omega
 
