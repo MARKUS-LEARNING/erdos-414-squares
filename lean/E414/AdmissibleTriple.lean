@@ -27,10 +27,7 @@ private theorem residue {p M : ℕ} (pos : 0 < p) (co : p.Coprime M) (A u : ℕ)
     have e : A+(p-1)*A = p*A := by
       conv => rhs; lhs; rw [← Nat.sub_add_cancel pos]
       ring
-    have mult : p*A ≡ 0 [MOD p] := by
-      change (p*A)%p = 0%p
-      simp
-    exact (hy.add_left A).trans (by rw [← add_assoc,e]; simpa using mult.add_right u)
+    exact (hy.add_left A).trans (by rw [← add_assoc,e]; simp)
 
 theorem admissible {M R A : ℕ} (hguard : Protected M R) (base : 2310*A ≡ R [MOD M])
     (p : ℕ) (hp : p.Prime) : ∃ t : ℕ,
