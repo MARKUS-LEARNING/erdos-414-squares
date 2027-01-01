@@ -51,9 +51,11 @@ theorem E2_coprime_shift {C u v α β d : ℕ} (hu : IsE2 C u) (hv : IsE2 C v)
     have := Nat.le_of_dvd hd0 h3; omega
   exact Nat.Coprime.mul_left (key p hp hpC (dvd_mul_right p q)) (key q hq hqC (dvd_mul_left q p))
 
-theorem fed_of_pair12 (x : ℕ) (h1 : IsE2 100 (2310 * x + 61)) (h2 : IsE2 100 (154 * x + 3)) :
-    ((2310 * x + 53) ^ 2) ∈ fedSquares := by
-  refine ⟨⟨2310 * x + 53, by ring⟩, 15 * (154 * x + 3) * (2310 * x + 61), ?_⟩
+theorem step_of_pair12 (x : ℕ) (h1 : IsE2 100 (2310 * x + 61)) (h2 : IsE2 100 (154 * x + 3)) :
+    h ((2310 * x + 53) ^ 2 - 64) = (2310 * x + 53) ^ 2 := by
+  have eq : (2310 * x + 53) ^ 2 - 64 = 15 * (154 * x + 3) * (2310 * x + 61) := by
+    rw [show (2310 * x + 53) ^ 2 = 15 * (154 * x + 3) * (2310 * x + 61) + 64 by ring, Nat.add_sub_cancel]
+  rw [eq]
   have c12 := E2_coprime_shift h1 h2 (α := 1) (β := 15) (d := 16) (by norm_num) (by norm_num) (by ring)
   have c1 := E2_coprime_small h1 (w := 15) (by norm_num) (by norm_num)
   have c2 := E2_coprime_small h2 (w := 15) (by norm_num) (by norm_num)
@@ -65,9 +67,15 @@ theorem fed_of_pair12 (x : ℕ) (h1 : IsE2 100 (2310 * x + 61)) (h2 : IsE2 100 (
       card_divisors_E2 h1, card_divisors_E2 h2]
   unfold h; rw [hτ]; ring
 
-theorem fed_of_pair13 (x : ℕ) (h1 : IsE2 100 (2310 * x + 61)) (h3 : IsE2 100 (30 * x + 1)) :
-    ((2310 * x + 69) ^ 2) ∈ fedSquares := by
-  refine ⟨⟨2310 * x + 69, by ring⟩, (2310 * x + 61) * (77 * (30 * x + 1)), ?_⟩
+theorem fed_of_pair12 (x : ℕ) (h1 : IsE2 100 (2310 * x + 61)) (h2 : IsE2 100 (154 * x + 3)) :
+    ((2310 * x + 53) ^ 2) ∈ fedSquares := by
+  exact ⟨⟨2310 * x + 53, by ring⟩, _, step_of_pair12 x h1 h2⟩
+
+theorem step_of_pair13 (x : ℕ) (h1 : IsE2 100 (2310 * x + 61)) (h3 : IsE2 100 (30 * x + 1)) :
+    h ((2310 * x + 69) ^ 2 - 64) = (2310 * x + 69) ^ 2 := by
+  have eq : (2310 * x + 69) ^ 2 - 64 = (2310 * x + 61) * (77 * (30 * x + 1)) := by
+    rw [show (2310 * x + 69) ^ 2 = (2310 * x + 61) * (77 * (30 * x + 1)) + 64 by ring, Nat.add_sub_cancel]
+  rw [eq]
   have c13 := E2_coprime_shift h3 h1 (α := 77) (β := 1) (d := 16) (by norm_num) (by norm_num) (by ring)
   have c3 := E2_coprime_small h3 (w := 77) (by norm_num) (by norm_num)
   have c1 := E2_coprime_small h1 (w := 77) (by norm_num) (by norm_num)
@@ -79,9 +87,15 @@ theorem fed_of_pair13 (x : ℕ) (h1 : IsE2 100 (2310 * x + 61)) (h3 : IsE2 100 (
       card_divisors_E2 h1, card_divisors_E2 h3]
   unfold h; rw [hτ]; ring
 
-theorem fed_of_pair23 (x : ℕ) (h2 : IsE2 100 (154 * x + 3)) (h3 : IsE2 100 (30 * x + 1)) :
-    ((2310 * x + 61) ^ 2) ∈ fedSquares := by
-  refine ⟨⟨2310 * x + 61, by ring⟩, (15 * (154 * x + 3)) * (77 * (30 * x + 1)), ?_⟩
+theorem fed_of_pair13 (x : ℕ) (h1 : IsE2 100 (2310 * x + 61)) (h3 : IsE2 100 (30 * x + 1)) :
+    ((2310 * x + 69) ^ 2) ∈ fedSquares := by
+  exact ⟨⟨2310 * x + 69, by ring⟩, _, step_of_pair13 x h1 h3⟩
+
+theorem step_of_pair23 (x : ℕ) (h2 : IsE2 100 (154 * x + 3)) (h3 : IsE2 100 (30 * x + 1)) :
+    h ((2310 * x + 61) ^ 2 - 256) = (2310 * x + 61) ^ 2 := by
+  have eq : (2310 * x + 61) ^ 2 - 256 = (15 * (154 * x + 3)) * (77 * (30 * x + 1)) := by
+    rw [show (2310 * x + 61) ^ 2 = (15 * (154 * x + 3)) * (77 * (30 * x + 1)) + 256 by ring, Nat.add_sub_cancel]
+  rw [eq]
   have c23 := E2_coprime_shift h3 h2 (α := 77) (β := 15) (d := 32) (by norm_num) (by norm_num) (by ring)
   have c2_15 := E2_coprime_small h2 (w := 15) (by norm_num) (by norm_num)
   have c2_77 := E2_coprime_small h2 (w := 77) (by norm_num) (by norm_num)
@@ -99,6 +113,10 @@ theorem fed_of_pair23 (x : ℕ) (h2 : IsE2 100 (154 * x + 3)) (h3 : IsE2 100 (30
     rw [Nat.Coprime.card_divisors_mul hcop, Nat.Coprime.card_divisors_mul c2_15.symm,
       Nat.Coprime.card_divisors_mul c3_77.symm, h15, h77, card_divisors_E2 h2, card_divisors_E2 h3]
   unfold h; rw [hτ]; ring
+
+theorem fed_of_pair23 (x : ℕ) (h2 : IsE2 100 (154 * x + 3)) (h3 : IsE2 100 (30 * x + 1)) :
+    ((2310 * x + 61) ^ 2) ∈ fedSquares := by
+  exact ⟨⟨2310 * x + 61, by ring⟩, _, step_of_pair23 x h2 h3⟩
 
 /-- The conclusion of the GGPY Basic Theorem (Goldston–Graham–Pintz–Yıldırım, arXiv 0803.2636)
 for the admissible triple (2310x+61, 154x+3, 30x+1) with C = 100. Stated as a hypothesis: it is a
