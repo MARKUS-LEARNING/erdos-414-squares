@@ -51,6 +51,8 @@ jobs:
           #print axioms Erdos414.odd_hits_of_same_parity
           #print axioms Erdos414.all_meet_iff_same_parity
           #print axioms Erdos414.shadow_split_iff
+          #print axioms Erdos414.cut_mix_iff_square
+          #print axioms Erdos414.square_cut_rigidity
           #print axioms Erdos414.all_meet_of_cut_mix_recurs
           #print axioms Erdos414.highway_exit
           #print axioms Erdos414.frontier_two_le
@@ -146,3 +148,13 @@ jobs:
         run: |
           g++ -std=c++17 -O3 -Wall -Wextra code/orbit/parallel.cpp -o /tmp/parallel
           /tmp/parallel
+      - name: Verify post-square confluence windows
+        run: |
+          set -eo pipefail
+          g++ -std=c++17 -O3 -Wall -Wextra code/orbit/confluence/annular.cpp -o /tmp/annular
+          /tmp/annular | tee /tmp/annular.txt
+          diff -u - /tmp/annular.txt <<'EOF'
+          roots=8000 max_tau=720
+          parity=0 nontrivial=7996 missed_deadline=221 last_miss=2784 max_success_delay=10721 at_root=7233
+          parity=1 nontrivial=7888 missed_deadline=0 last_miss=0 max_success_delay=771 at_root=5940
+          EOF
