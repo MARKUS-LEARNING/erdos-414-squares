@@ -49,5 +49,5 @@ jobs:
           set -eo pipefail
           cp ../E414/Parallel.lean .
           lake env lean -o Parallel.olean Parallel.lean
-          lake env bash -c 'LEAN_PATH=".:$LEAN_PATH" lean Bridge.lean' | tee /tmp/bridge.txt
+          lake env bash -c 'LEAN_PATH="$LEAN_PATH:." lean Bridge.lean' | tee /tmp/bridge.txt
           ! grep -q sorryAx /tmp/bridge.txt
