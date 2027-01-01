@@ -4,6 +4,8 @@ The research notes are frozen after merge. This guide tracks reading order. Appl
 
 ## Square recurrence and merging
 
+See [isolated direct steps](isolated.md) for the limits of bounded incoming jumps at odd squares.
+
 See [large odd roots](large_odd_roots.md) for the largest verified prefix here and its exact boundary for the chosen target.
 
 See [offset 16](offset16.md) for a factorization test, an 88-step counterexample and a conditional ancestor criterion.

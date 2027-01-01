@@ -157,8 +157,14 @@ theorem unbounded (input : ProgressionInput) (K N : ℕ) :
     refine ⟨2310*x+i,j,by omega,by omega,by omega,size,direct,?_⟩
     intro d hd le ne
     have mem : (i,d) ∈ T := by
-      simp only [T, Finset.mem_filter, Finset.mem_product, Finset.mem_range, Allowed]
-      omega
+      apply Finset.mem_filter.mpr
+      constructor
+      · apply Finset.mem_product.mpr
+        exact ⟨Finset.mem_range.mpr (show i < 70 by omega),
+          Finset.mem_range.mpr (show d < K+257 by omega)⟩
+      · change Allowed i d
+        unfold Allowed
+        omega
     have bound : K+256 < ((2310*x+i)^2-d).divisors.card := large (i,d) mem (le.trans_lt size)
     unfold h
     omega
