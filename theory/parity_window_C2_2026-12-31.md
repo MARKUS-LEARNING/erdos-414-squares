@@ -20,7 +20,7 @@ first order. The count for shift j moves by ε_j·E[φ(n_s)λ(n)1{τ(n) ≥ j}].
 
 Since λ and τ of n_s are fixed once n_s is, the conditional law only needs the class (τ(n_s), λ(n_s)).
 
-**Status.** On the integers this is the classical parity barrier, and the construction is rigorous there (Selberg).
+**Status.** On the integers this is the classical parity barrier (Selberg); with W fixed, the needed cancellation of λ on progressions is standard there.
 For the family k² − j, the claim that the re-weighted family still has the same level-1/2 sums is itself a
 Chowla-type statement. So for our family the window is a **Heuristic barrier**: it is what the standard abstract
 sieve framework cannot exclude.
@@ -48,8 +48,13 @@ An adversary who also sees the small primes, which is exactly the information si
 **Parity window (Heuristic barrier, numbers Observed):** information at the level of sieve methods cannot pin
 the constant in C2 better than about
   C ∈ [2·(1 − 0.30), 2·(1 + 0.30)] ≈ [1.4, 2.6] at k ≈ 10⁶, tending to [4/3, 8/3] if the Poisson picture holds.
-This makes the qualitative claim in `C2_reduction.md` §3 quantitative: the constant 2 is ±33% parity-sensitive. It is
-not a second-order effect.
+So the constant 2 is ±33% parity-sensitive for sieve-only arguments. It is not a second-order effect.
+
+**Scope (after `corrections/2026-12-31_review.md`).** This is a barrier for arguments that use only sieve-level information.
+It does not claim that block independence or rough-part cancellation is *necessary* for C2; the review shows that
+neither has been proved necessary. In the review's notation, C2 ⇔ Σ_{j≤2K}(F_j − G_j) = o(log K). The conspiracy above
+moves Σ_j F_j by about ±Δ·2 log K while every sieve-visible quantity stays fixed, so no sieve-only estimate can prove
+that criterion.
 
 ## 5. The full linear program beyond parity (assessment)
 At level 1/2 there are invisible changes other than ±λ. One example moves mass between "n has a prime factor above
