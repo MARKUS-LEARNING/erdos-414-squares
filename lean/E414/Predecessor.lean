@@ -25,7 +25,7 @@ theorem qualified_forces {p L n x : ℕ} (q : Qualified p L n)
   exact loss_excludes step q pos le ⟨⟨par,hn.1⟩,
     hn.2⟩
 
-private theorem reaches_qualified {L n H : ℕ} (pos : 0 < L)
+theorem reaches_qualified {L n H : ℕ} (pos : 0 < L)
     (gap : ∀ x, L ≤ x → x < H → ¬ IsSquare x)
     (q : Qualified (L%2) L n) (lt : n < H) : ∃ i : ℕ, h^[i] L = n := by
   rcases qualified_forces q pos le_rfl rfl with ⟨i,le,sq⟩ | hit

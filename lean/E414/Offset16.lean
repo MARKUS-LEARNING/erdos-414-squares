@@ -1,0 +1,63 @@
+import E414.Predecessor
+
+namespace Erdos414
+
+theorem offset16_coprime {b : ℕ} (lo : 4 < b) (odd : b%2 = 1) :
+    Nat.Coprime (b-4) (b+4) := by
+  have ho : Odd (b-4) := ⟨(b-4)/2,by omega⟩
+  have hc : Nat.Coprime (b-4) 8 :=
+    Nat.Coprime.pow_right 3 ((Nat.coprime_two_left.mpr ho).symm)
+  let d := Nat.gcd (b-4) (b+4)
+  have left : d ∣ b-4 := Nat.gcd_dvd_left _ _
+  have right : d ∣ b+4 := Nat.gcd_dvd_right _ _
+  have diff := Nat.dvd_sub right left
+  rw [show b+4-(b-4) = 8 by omega] at diff
+  have one := Nat.dvd_gcd left diff
+  rw [hc.gcd_eq_one] at one
+  exact Nat.eq_one_of_dvd_one one
+
+theorem offset16_iff {b : ℕ} (lo : 4 < b) (odd : b%2 = 1) :
+    h (b^2-16) = b^2 ↔ (b-4).divisors.card * (b+4).divisors.card = 16 := by
+  have eq : b^2 = (b-4)*(b+4)+16 := by
+    obtain ⟨k,hk⟩ := Nat.exists_eq_add_of_le (show 4 ≤ b by omega)
+    rw [hk, Nat.add_sub_cancel_left]
+    ring
+  unfold h
+  rw [eq, Nat.add_sub_cancel, Nat.Coprime.card_divisors_mul (offset16_coprime lo odd)]
+  omega
+
+theorem odd_hits_of_offset16
+    (g : ∀ B : ℕ, ∃ L b : ℕ, B ≤ L ∧ 4 < b ∧ b%2 = 1 ∧
+      Qualified 1 L (b^2-16) ∧ (b-4).divisors.card * (b+4).divisors.card = 16) :
+    OddHits := by
+  apply odd_hits_of_qualified_feeders
+  intro B
+  obtain ⟨L,b,le,lo,odd,q,f⟩ := g B
+  refine ⟨L,b^2-16,le,q,?_⟩
+  rw [(offset16_iff lo odd).mpr f]
+  exact ⟨b,pow_two _⟩
+
+/-- Any proposed qualified point must have a chain of earlier terms.
+This lower bound works for any offset and uses no information about
+the step at the candidate itself. -/
+theorem qualified_chain {L n H W : ℕ} (pos : 0 < L)
+    (gap : ∀ x, L ≤ x → x < H → ¬ IsSquare x)
+    (q : Qualified (L%2) L n) (lt : n < H) (width : 19680*H ≤ W^4) :
+    ∃ i : ℕ, h^[i] L = n ∧ n ≤ L+i*W := by
+  obtain ⟨i,hi⟩ := reaches_qualified pos gap q lt
+  have bound : ∀ j : ℕ, j ≤ i → h^[j] L ≤ L+j*W := by
+    intro j
+    induction j with
+    | zero => intro; simp
+    | succ j ih =>
+      intro hj
+      have le : j ≤ i := by omega
+      have small : h^[j] L ≤ h^[i] L := (iterate_strictMono pos).monotone le
+      have hw : 19680*h^[j] L ≤ W^4 := by omega
+      have inc := short_landing hw (iterate_pos pos j) le_rfl
+      have prev := ih le
+      rw [Function.iterate_succ_apply', Nat.succ_mul]
+      omega
+  exact ⟨i,hi,hi ▸ bound i le_rfl⟩
+
+end Erdos414
