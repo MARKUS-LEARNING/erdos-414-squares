@@ -4,6 +4,8 @@ The research notes are frozen after merge. This guide tracks reading order. Appl
 
 ## Square recurrence and merging
 
+See [short intervals](short_window.md) for the largest prefix checked here and the direct predecessor counterexample at root 603.
+
 See [even gates](even_gates.md) for the doubled-square condition, finite prefix checks and the 33 odd-gate retries.
 
 See [gate descent](gate_descent.md) for the implication to a smaller odd gate and counterexamples in the reverse direction.

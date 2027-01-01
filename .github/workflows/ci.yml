@@ -239,3 +239,17 @@ jobs:
           OMP_NUM_THREADS=2 /tmp/band 5655 | tee /tmp/band.txt
           grep -Fx 'extension fails b=41 x=1641 last=1677' /tmp/band.txt
           grep -Fx 'bound=5655 seeds=525 hits=525 join_misses=0 last_miss=0 extension_failures=1 full=5' /tmp/band.txt
+          grep -Fx 'suffixes=2528 merged=2528 hits=440 fed=1577 one_feeder=996' /tmp/band.txt
+      - name: Replay the large prefix with two divisor counters
+        run: |
+          set -eo pipefail
+          g++ -std=c++17 -O3 -Wall -Wextra code/orbit/confluence/short_window.cpp -o /tmp/short
+          /tmp/short search 1000000015 380000 1 | grep -Fx 'root=1000000015 width=380000 prefix=1000000029999240225 target=1000000030000380194'
+          /tmp/short verify 1000000015 380000 1000000030000380194
+          # Both a wrong target and an insufficient width must fail.
+          rc=0
+          /tmp/short verify 1000000015 380000 1000000030000380193 || rc=$?
+          test "$rc" = 1
+          rc=0
+          /tmp/short verify 1000000015 370000 1000000030000380194 || rc=$?
+          test "$rc" = 2
