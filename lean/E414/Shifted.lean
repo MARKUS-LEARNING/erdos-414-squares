@@ -105,4 +105,80 @@ theorem recurs_of_shifted_squares
   obtain ⟨i,hi⟩ := shifted_reach join (show 0 < 2*x by omega) (by omega) (by omega) no
   exact no i (hi.symm ▸ sq)
 
+/-- Only edges which both start and end at 2 modulo 4 matter for
+excluding an odd orbit which avoids all squares. -/
+def TwoLane (S T : ℕ) : Prop :=
+  ∀ z : ℕ, 0 < z → z ≤ S → S < h z → z % 4 = 2 → h z % 4 = 2 →
+    ∃ t : ℕ, h^[t] (h z) = 2*T
+
+/-- Even landings divisible by four can be discarded entirely for OddHits.
+A doubled odd avoider would always land in residue two. -/
+theorem odd_hits_of_two_lane
+    (g : ∀ B : ℕ, ∃ S b : ℕ, B ≤ S ∧ TwoLane S (b^2)) : OddHits := by
+  intro a ha
+  by_contra hn
+  push Not at hn
+  obtain ⟨S,b,le,cap⟩ := g (2*a)
+  have pos : 0 < 2*a := by omega
+  obtain ⟨_,i,hi,hy,rfl⟩ := lands_exists pos le
+  have h2 : h^[i+1] (2*a) % 4 = 2 := by
+    rw [shadow_avoiding ha hn]
+    have hp := orbit_parity_const a hn (i+1)
+    omega
+  rw [Function.iterate_succ_apply'] at hy h2
+  have h0 : h^[i] (2*a) % 4 = 2 := by
+    rw [shadow_avoiding ha hn]
+    have hp := orbit_parity_const a hn i
+    omega
+  obtain ⟨t,ht⟩ := cap _ (iterate_pos pos i) hi hy h0 h2
+  have hd : h^[t+(i+1)] (2*a) = 2*b^2 := by
+    rw [Function.iterate_add_apply,Function.iterate_succ_apply',ht]
+  rw [shadow_avoiding ha hn] at hd
+  apply hn (t+(i+1))
+  have eq : h^[t+(i+1)] a = b^2 := by omega
+  rw [eq]
+  exact ⟨b,pow_two _⟩
+
+theorem all_meet_of_two_lane (mix : SquareCutMix)
+    (g : ∀ B : ℕ, ∃ S b : ℕ, B ≤ S ∧ TwoLane S (b^2)) : AllMeet := by
+  by_contra hn
+  obtain ⟨a,ha,avoid,_⟩ := (square_cut_rigidity mix).mp hn
+  obtain ⟨i,hi⟩ := odd_hits_of_two_lane g a ha
+  exact avoid i hi
+
+theorem double_of_half_hit {a y t : ℕ} (lo : a^2 < y) (odd : y % 2 = 1)
+    (hit : h^[t] y = (a+1)^2) : h^[t] (2*y) = 2*(a+1)^2 := by
+  induction t generalizing y with
+  | zero =>
+    change y = (a+1)^2 at hit
+    exact congrArg (fun z => 2*z) hit
+  | succ t ih =>
+    have pos : 0 < y := by omega
+    have inc : y < h^[t+1] y := iterate_strictMono pos (Nat.zero_lt_succ t)
+    have next := gap_step lo (by omega) odd
+    rw [Function.iterate_succ_apply] at hit
+    rw [Function.iterate_succ_apply,h_two_mul (show Odd y from ⟨y/2,by omega⟩)]
+    exact ih (lo.trans (lt_h pos)) next hit
+
+/-- Exact transfer. No hypothesis on takeoffs divisible by four or
+on a square at the lower boundary is used. -/
+theorem shifted_lane_iff {a : ℕ} (even : a^2 % 2 = 0) :
+    TwoLane (2*(a^2-1)) ((a+1)^2) ↔
+      ∀ m : ℕ, 0 < m → m ≤ a^2 → a^2 < h m → m % 2 = 1 → h m % 2 = 1 →
+        ∃ i : ℕ, h^[i] (h m) = (a+1)^2 := by
+  constructor
+  · intro cap m hp le gt ho hy
+    have eq := h_two_mul (show Odd m from ⟨m/2,by omega⟩)
+    obtain ⟨t,ht⟩ := cap (2*m) (by omega) (by omega) (by omega) (by omega) (by omega)
+    rw [eq] at ht
+    exact half_of_double_hit gt hy ht
+  · intro cap z hp le gt hz hy
+    obtain ⟨m,ho,rfl⟩ : ∃ m, Odd m ∧ z = 2*m :=
+      ⟨z/2,⟨z/4,by omega⟩,by omega⟩
+    rw [h_two_mul ho] at gt hy ⊢
+    have hi : a^2 < h m := by omega
+    have hh : h m % 2 = 1 := by omega
+    obtain ⟨t,ht⟩ := cap m (by omega) (by omega) hi (by omega) hh
+    exact ⟨t,double_of_half_hit hi hh ht⟩
+
 end Erdos414

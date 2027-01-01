@@ -8,7 +8,7 @@ def TwoCapture (S T : ℕ) : Prop :=
   ∀ m : ℕ, 0 < m → m ≤ S → S < h m → h m % 4 = 2 →
     ∃ t : ℕ, h^[t] (h m) = 2*T
 
-private theorem gap_step {a y : ℕ} (lo : a^2 < y) (hi : y < (a+1)^2)
+theorem gap_step {a y : ℕ} (lo : a^2 < y) (hi : y < (a+1)^2)
     (odd : y % 2 = 1) : h y % 2 = 1 := by
   have ns : ¬ IsSquare y := by
     rintro ⟨r,hr⟩
