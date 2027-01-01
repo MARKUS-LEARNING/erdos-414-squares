@@ -164,4 +164,25 @@ jobs:
           parity=1 nontrivial=7888 missed_deadline=0 last_miss=0 max_success_delay=771 at_root=5940
           EOF
           g++ -std=c++17 -O3 -Wall -Wextra code/orbit/confluence/annular_check.cpp -o /tmp/annular_check
-          /tmp/annular_check | cmp - /tmp/annular.txt
+          /tmp/annular_check 2>/tmp/diagnostics.txt | cmp - /tmp/annular.txt
+          cat /tmp/diagnostics.txt
+          diff -u - /tmp/diagnostics.txt <<'EOF'
+          four_visits=8352 last_four=63823104 anchor_misses=208 last_anchor_miss=2784 mixed_starts=221 two_misses=12 last_two_miss=386 max_extra=13106 at_root=931
+          tails0=0 tails2=2 groups=33
+          tails0=1 tails2=1 groups=177
+          tails0=1 tails2=2 groups=4
+          tails0=2 tails2=0 groups=2
+          tails0=2 tails2=1 groups=5
+          square_departures=0 groups=192
+          square_departures=2 groups=28
+          square_departures=4 groups=1
+          EOF
+      - name: Replay adjacent-square certificates and archive comparison
+        run: |
+          set -eo pipefail
+          g++ -std=c++17 -O3 -Wall -Wextra code/orbit/confluence/gates.cpp -o /tmp/gates
+          /tmp/gates | tee /tmp/gates.txt
+          grep -Fx 'odd_gates=717 joined=684 last_root=7996 prefix=63936016 common=63953642' /tmp/gates.txt
+          python3 code/orbit/confluence/returns.py | tee /tmp/returns.txt
+          grep -Fx '64000000,520,8352' /tmp/returns.txt
+          grep -Fx '10000000000000,117648,6046467' /tmp/returns.txt
