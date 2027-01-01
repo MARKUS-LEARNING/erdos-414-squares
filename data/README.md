@@ -1,6 +1,6 @@
 # Data inventory
 
-180 tracked files grouped by topic. Report links identify related experiments. For available generation commands see [computation records](../MANIFEST.md).
+195 tracked files grouped by topic. Report links identify related experiments. For available generation commands see [computation records](../MANIFEST.md).
 
 **Exclude the G = 97 run** from analysis. Use the [corrected G = 98 output](issue49/c5walk_C_1.25e9.txt). The [P52 report](../predictions/RESULT_2026-12-30_p52_issue49.md) explains the sampling error.
 
@@ -193,6 +193,26 @@ After staging data changes run `python3 scripts/check_catalog.py --write` from t
 | [p53_1e7_c.txt](p53/p53_1e7_c.txt) | [P53](../predictions/RESULT_2026-12-30_p53_sparsity.md) |
 | [p53_1e7_py.txt](p53/p53_1e7_py.txt) | [P53](../predictions/RESULT_2026-12-30_p53_sparsity.md) |
 | [p53_1e8_c.txt](p53/p53_1e8_c.txt) | [P53](../predictions/RESULT_2026-12-30_p53_sparsity.md) |
+
+## [p54](../code/p54/) · 15 files
+
+| File | Related record |
+|---|---|
+| [famL_c.txt](p54/famL_c.txt) | [P54](../predictions/RESULT_2026-12-31_p54_parity_window.md) |
+| [famLw10.txt](p54/famLw10.txt) | [P54](../predictions/RESULT_2026-12-31_p54_parity_window.md) |
+| [famS_c.txt](p54/famS_c.txt) | [P54](../predictions/RESULT_2026-12-31_p54_parity_window.md) |
+| [famS_py.txt](p54/famS_py.txt) | [P54](../predictions/RESULT_2026-12-31_p54_parity_window.md) |
+| [int12_c.txt](p54/int12_c.txt) | [P54](../predictions/RESULT_2026-12-31_p54_parity_window.md) |
+| [int9_1e6_c.txt](p54/int9_1e6_c.txt) | [P54](../predictions/RESULT_2026-12-31_p54_parity_window.md) |
+| [int9_1e6_py.txt](p54/int9_1e6_py.txt) | [P54](../predictions/RESULT_2026-12-31_p54_parity_window.md) |
+| [int9_c.txt](p54/int9_c.txt) | [P54](../predictions/RESULT_2026-12-31_p54_parity_window.md) |
+| [intw12A_W1.txt](p54/intw12A_W1.txt) | [P54](../predictions/RESULT_2026-12-31_p54_parity_window.md) |
+| [intw12A_W10.txt](p54/intw12A_W10.txt) | [P54](../predictions/RESULT_2026-12-31_p54_parity_window.md) |
+| [intw12A_W30.txt](p54/intw12A_W30.txt) | [P54](../predictions/RESULT_2026-12-31_p54_parity_window.md) |
+| [intw12B_W1.txt](p54/intw12B_W1.txt) | [P54](../predictions/RESULT_2026-12-31_p54_parity_window.md) |
+| [intw12B_W10.txt](p54/intw12B_W10.txt) | [P54](../predictions/RESULT_2026-12-31_p54_parity_window.md) |
+| [intw12B_W30.txt](p54/intw12B_W30.txt) | [P54](../predictions/RESULT_2026-12-31_p54_parity_window.md) |
+| [poisson.txt](p54/poisson.txt) | [P54](../predictions/RESULT_2026-12-31_p54_parity_window.md) |
 
 ## [race](../code/race/) · 15 files
 
