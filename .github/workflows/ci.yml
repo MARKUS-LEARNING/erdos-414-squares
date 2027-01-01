@@ -25,8 +25,26 @@ jobs:
         run: "! grep -rnE '\\b(sorry|admit)\\b' E414"
       - name: Axioms
         run: |
+          set -eo pipefail
+          lake env lean CheckSquareShift.lean | tee /tmp/pattern-axioms.txt
+          if grep -q sorryAx /tmp/pattern-axioms.txt; then exit 1; fi
           cat > /tmp/Axioms.lean <<'EOF'
           import E414
+          #print axioms Erdos414.square_flips
+          #print axioms Erdos414.shadow_avoiding
+          #print axioms Erdos414.odd_hit_of_double_meets
+          #print axioms Erdos414.odd_hits_of_all_meet
+          #print axioms Erdos414.double_reaches_four
+          #print axioms Erdos414.odd_hit_iff_double_reaches_four
+          #print axioms Erdos414.reaches_four_of_odd_hits
+          #print axioms Erdos414.all_meet_iff_four
+          #print axioms Erdos414.late_odd_of_recurs
+          #print axioms Erdos414.recurs_iff_late_shadow
+          #print axioms Erdos414.recurs_iff_late_odd_of_odd_hits
+          #print axioms Erdos414.even_square_of_shared_path
+          #print axioms Erdos414.square_before_even
+          #print axioms Erdos414.paired_square_of_pair
+          #print axioms Erdos414.recurs_of_late_pairs
           #print axioms Erdos414.highway_exit
           #print axioms Erdos414.frontier_two_le
           #print axioms Erdos414.feeder_offset_even
@@ -79,6 +97,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Data inventory and guide links
+        run: python3 scripts/check_catalog.py
       - name: Frozen pre-registrations unchanged
         run: sha256sum -c predictions/SHA256SUMS
       - name: C programs compile
@@ -106,3 +126,12 @@ jobs:
           /tmp/orbO 30000000 P.txt resume > P2.log
           cmp O.txt P.txt
           test "$(tail -1 O.log | sed 's/.*HASH=//')" = "$(tail -1 P2.log | sed 's/.*HASH=//')"
+      - name: Replay odd stretches and the even-square selection control
+        run: |
+          set -eo pipefail
+          g++ -std=c++17 -O3 -Wall -Wextra code/orbit/shadow_overlap.cpp -o /tmp/overlap
+          gzip -dc data/orbit/p50/excursions_orbit1_to_1e13.txt.gz | /tmp/overlap | cmp - data/orbit/shadow/overlap.csv
+          g++ -std=c++17 -O3 -Wall -Wextra code/orbit/pair_controls.cpp -o /tmp/pairs
+          /tmp/pairs | cmp - data/orbit/shadow/controls.csv
+          g++ -std=c++17 -O3 -Wall -Wextra code/orbit/exception_paths.cpp -o /tmp/exceptions
+          /tmp/exceptions | cmp - data/orbit/shadow/exceptions.csv

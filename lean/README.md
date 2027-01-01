@@ -5,12 +5,14 @@ Toolchain `leanprover/lean4:v4.38.0-rc2`; Mathlib pinned to commit `cea72d4f9fda
 ```
 lake exe cache get
 lake build
+lake env lean CheckSquareShift.lean
 ```
 
 Every theorem below compiles with no `sorry`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`.
 
 | File | Main results |
 |---|---|
+| `E414/SquareShift.lean` | `square_shift_lower_of_columns` combines finite counting and weighted truncation under explicit column and numerical hypotheses. `count_with_endpoint` and `pool_rounding` handle the depth estimates. The asymptotic sieve argument remains informal. |
 | `E414/Highway.lean` | `h n = n + τ n`; `card_divisors_eq` (divisors below, at, above √n); `h_two_mul` (h(2m) = 2h(m), m odd); `highway_exit`, `highway_exit_between` (leaving n ≡ 2 mod 4 happens only at 2s²); `highway_return_iff` and its cases (exact mod-4 return criterion) |
 | `E414/Collapse.lean` | `parity_freeze`, `no_merge`: without feeders, parity is frozen and opposite-parity orbits never meet |
 | `E414/AnnularDynamics.lean` | Li's `E`, `A`, `W`; `card_divisors_lt_two_mul` (τ(y) < 2c for y < c², so no annulus is skipped); `exitVal_trans`; **`frontier_two_le`**: m feederless squares ⇒ \|W_{k,s}\| ≥ 2 for s < m, so d(k) ≥ m |
@@ -35,6 +37,7 @@ Every theorem below compiles with no `sorry`, and `#print axioms` lists only `pr
 | `E414/Window.lean` | **`count_window_le`** (incomplete periods: window of length n has ≤ (n/P+1)·R hits), **`simple_all_periodic`**, **`count_simple_all_window`** (corrected T2 endpoint, corrections/2026-12-21_T2-endpoint.md) |
 | `E414/PeriodCount.lean` | **`count_simpleAll_eq`** (CRT product over any set T of primes: residues mod ∏p² where every p ∥ x²−j = product of single counts), **`count_simpleAll_le`** (R_T ≤ 2^{\|T\|}·∏p, i.e. 2^{ω(e)}e). Closes the last finite step of the T2 endpoint |
 | `E414/Race.lean` | **`race_terminates_iff`** (Li Lemma 9.1: lower-runner race terminates iff orbits meet, a,b ≥ 1), **`race_gap_step`** (Li (9.1)), **`race_gap_parity`** (d′ ≡ d + τ(x) mod 2). Track C |
+| `E414/OrbitTail.lean` | `all_meet_iff_four`, `recurs_iff_late_shadow`, `paired_square_of_pair`, `recurs_of_late_pairs`. See [proofs and limits](../theory/orbit_tail.md). |
 | `E414/Worlds.lean` | **`orbit_parity_const`** (a square-free orbit keeps its parity), **`necessary_square_hitting`** (#414 ⇒ every odd orbit hits a square or every even orbit does; blueprint (C2)) |
 | `E414/Averaging.lean` | **`exists_good_choice_sum`**: averaging over independent prime choices from disjoint sets yields a single good choice for all targets (D_full_proof §12); **`sum_choices_prod`**, **`pow_card_le_of_primes_dvd`** |
 | `E414/DivisorPower.lean` | **`pow_succ_le_choose`**: (ν+1)^r ≤ C(ν+2^r−1, ν), i.e. τ(p^ν)^r ≤ τ_{2^r}(p^ν) (D_full_proof §13) |

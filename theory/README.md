@@ -1,59 +1,47 @@
-# theory/: what to read, and in what order
+# Theory guide
 
-Each file is **frozen** once merged. Corrections go in `corrections/` (dated), and newer files supersede older ones. This index says which file is current.
+The research notes are frozen after merge. This guide tracks reading order. Apply [dated corrections](../corrections/) before relying on any manuscript. Start with the [December 31 amendments](../corrections/2026-12-31_review.md) and [prior work assessment](../docs/STATUS_2026-12-29_414.md).
+
+## Square recurrence and merging
+
+1. [The orbit of 1](orbit1_pell_note.md) gives the finite census and Pell observations. See [landing analysis](pell_landing.md) for details.
+2. [Orbit tails and doubling](orbit_tail.md) strengthens the [solution blueprint](solution_blueprint.md). The [Lean proof](../lean/E414/OrbitTail.lean) isolates what would suffice for infinitely many square hits.
+3. [Worlds](layer2_worlds.md), [the Z route](z_world_route.md) and [gap dynamics](orbit_gap_dynamics.md) describe other approaches.
+4. [Almost-all reduction](almost_all_reduction.md), [fed squares](fed_squares_note.md) and [the three-form argument](fed_squares_ggpy.md) concern squares with predecessors. Their presence somewhere in the graph leaves membership in the orbit of 1 open.
+
+## Active deficits and the proposed constant 2
+
+Start with [the reduction](C2_reduction.md) and [the replacement square-shift argument](square_shift_patterns.md). The lower-bound proof in [the earlier plan](C2_next_steps_2026-12-29.md) was withdrawn. See [formal counting lemmas](../lean/E414/SquareShift.lean) for the precise hypotheses.
+
+For background see [the constant](sigma_a_constant.md), [transfer map](R2_transfer_map_2026-12-30.md), [parity methods](parity_wall_methods_2026-12-30.md) and [constant assessment](rn_constant_assessment.md).
 
 ## Track A: collapse depth d(k) (Li's annular framework)
 
-**Current claim (Proved (informal), candidate, not expert-reviewed).** d(k) ≥ (log k)^{1−o(1)} for infinitely many k. More precisely, d(k) ≥ log k · exp(−A log log k / log log log k).
+**Informal candidate awaiting expert review.** d(k) ≥ (log k)^{1−o(1)} for infinitely many k. More precisely, d(k) ≥ log k · exp(−A log log k / log log log k).
 
 Reading order for an expert:
-1. `D_proof_v2.md`: the elementary proof of unbounded depth via long feederless runs. §8 lists the expert hotspots.
-2. `../corrections/2026-12-20_v2-layer-cake.md` and `..._closed.md`: the K₀ = 2^{33} fix, now closed in Lean.
-3. `D_near_log.md`: polylog CRT primes give the (log k)^{1−o(1)} exponent.
-4. `D_endpoint_chain.md`: Regime 3 written out step by step (endpoint term, uniform Lemma P′). It replaces D_proof_v2 §6.3 and D_near_log §3; see `../corrections/2026-12-21_endpoint-term.md`.
+1. [D_proof_v2.md](D_proof_v2.md): the elementary proof of unbounded depth via long feederless runs. §8 lists the expert hotspots.
+2. [2026-12-20_v2-layer-cake.md](../corrections/2026-12-20_v2-layer-cake.md) and [closure](../corrections/2026-12-20_v2-layer-cake_closed.md): the K₀ = 2^{33} fix, now closed in Lean.
+3. [D_near_log.md](D_near_log.md): polylog CRT primes give the (log k)^{1−o(1)} exponent.
+4. [D_endpoint_chain.md](D_endpoint_chain.md): Regime 3 written out step by step (endpoint term, uniform Lemma P′). It replaces D_proof_v2 §6.3 and D_near_log §3; see [2026-12-21_endpoint-term.md](../corrections/2026-12-21_endpoint-term.md).
 
 Superseded, kept as the record:
 
 | File | Superseded by | Why |
 |---|---|---|
-| `B2_feederless_runs_v1.md`, `B2_feederless_runs.md` | `D_proof_v2.md` | Used Henriot's erratum and Shiu. These are now replaced by elementary arguments |
-| `B2_quantitative.md` (exponent 1/3) | `B2_half.md` | Diagonal kills |
-| `B2_half.md` (exponent 1/2) | `B2_one.md` | Averaging over CRT primes |
-| `B2_one.md`, `R3_elementary.md` | `D_proof_v2.md` | Consolidated |
-| `D_unbounded_depth_draft.md`, `D_full_proof.md` | `D_proof_v2.md` | Earlier consolidations |
-| `B2_ledger.md` | (audit record) | Dependency ledger for the Henriot/Shiu route, kept for the audit trail |
+| [B2_feederless_runs_v1.md](B2_feederless_runs_v1.md), [B2_feederless_runs.md](B2_feederless_runs.md) | [D_proof_v2.md](D_proof_v2.md) | Used Henriot's erratum and Shiu. These are now replaced by elementary arguments |
+| [B2_quantitative.md](B2_quantitative.md) (exponent 1/3) | [B2_half.md](B2_half.md) | Diagonal kills |
+| [B2_half.md](B2_half.md) (exponent 1/2) | [B2_one.md](B2_one.md) | Averaging over CRT primes |
+| [B2_one.md](B2_one.md), [R3_elementary.md](R3_elementary.md) | [D_proof_v2.md](D_proof_v2.md) | Consolidated |
+| [D_unbounded_depth_draft.md](D_unbounded_depth_draft.md), [D_full_proof.md](D_full_proof.md) | [D_proof_v2.md](D_proof_v2.md) | Earlier consolidations |
+| [B2_ledger.md](B2_ledger.md) | (audit record) | Dependency ledger for the Henriot/Shiu route, kept for the audit trail |
 
-## Track B: Li's exit sets E_k
+## Track B · Exit sets
 
-**Start here:** `exit_sets_note.md`, then `active_deficits_loglog.md` (Theorem 4′ sharpens Theorem 4 to K log K·log log K). `exit_sets_note.md` is a self-contained note with Theorems 1, 3 and 4, the corrected T2, the Lean map and an expert checklist. The files below are the record it was assembled from.
-- `orbit_gap_dynamics.md`: Track C. The lower-runner race (Li §9) with Known and Formalized pieces, exploratory race statistics, and open targets.
-- `solution_blueprint.md`: **what a full proof of #414 must contain**, with each part marked Known, ours or open; the hardest obstruction (exact landing, the parity barrier); and the almost-all assessment. Read this first if you are new.
+Read the [frontier audit](audit_hyp6666_frontiers.md) first for stronger prior claims and attribution. Our [reviewer note](exit_sets_reviewer_note.md) summarizes the internal argument. The [consolidated note](exit_sets_note.md) includes the Lean map.
 
-**Current claim (Proved (informal), candidate, not expert-reviewed).** Σ_{k≤K} |E_k| ≥ K(log K)^{1−o(1)}.
+- **Lower estimates.** [Growth](exit_sets_grow.md), [large deviations](exit_sets_large_deviation.md) and [the Kubilius argument](exit_sets_kubilius.md). Apply the [exit-set correction](../corrections/2026-12-21_exit-sets.md) and [endpoint correction](../corrections/2026-12-21_T2-endpoint.md).
+- **Upper estimates.** [Initial bound](active_deficits_upper.md) and [refinement](active_deficits_loglog.md). See [P28](../predictions/RESULT_2026-12-21_p28.md) for the finite-scale test.
+- **Remaining losses.** [Conjecture E](conjecture_E_anatomy.md) and [large primes](route_large_primes.md).
 
-1. `exit_sets_grow.md`: Lemmas A, B and C. Theorem 1 (|E_k| → ∞ for almost all k; the qualitative version has prior art, trureturing#25602). Theorem 2 (exponent log 2).
-2. `../corrections/2026-12-21_exit-sets.md`: repairs (character-sum chain, small k, μ_j error).
-3. `exit_sets_large_deviation.md`: Theorem 3, exponent 1 − o(1). It supersedes Theorem 2's exponent.
-4. `../corrections/2026-12-21_T2-endpoint.md`: the Lemma T2 off-G endpoint is 2^{ω(e)}e/K, not 2^{ω(e)}/K (found by Jordan). Corrected, and the theorem survives.
-
-6. `exit_sets_kubilius.md` (2026-12-22): Theorem 5, Σa_k ≫ K log K/log log K, and Theorem 3′, Σ|E_k| ≫ K log K/(log log K)^{3/2}. Sharpens Theorem 3's o(1).
-
-5. `active_deficits_upper.md` (its closing "Numerics" heuristic, Σa_k ≈ 2K log K, was then refuted at K ~ 10⁵ by pre-registered P28: see `../predictions/RESULT_2026-12-21_p28.md`): Theorem 4, Σa_k ≪_δ K(log K)^{1+δ}. Together with Theorem 3, Σ|E_k| = K(log K)^{1+o(1)}.
-
-## Orbit of 1 (squares)
-
-`conjecture_E_anatomy.md`: where the loss in Conjecture E comes from (P39), and a multiplicity route.
-
-`exit_sets_reviewer_note.md`: **expert-ready summary** of Track B (Theorems 3″, 5, 4′) with hotspots and reviewer questions.
-
-`fed_squares_note.md`: **expert-ready version** of the L2 theorem with reviewer questions (start here).
-
-`fed_squares_ggpy.md`: **L2 settled modulo GGPY (Known)**: infinitely many n with n + τ(n) a square, via three linear forms (Formalized as GGPY ⇒ L2 in FedGGPY.lean).
-
-`orbit1_pell_note.md`: **self-contained write-up** of the orbit-of-1 census to 10¹³ and the Pell-near mechanism (2026-12-28).
-
-`sigma_a_constant.md`: the constant in Σa_k; square-shift term (Proposition S); Conjecture C2 (C = 2).
-
-`almost_all_reduction.md`: almost-all merging (blueprint L3/L4) and #414 each imply L2, infinitely many fed squares (Formalized in Feeding.lean); routes to L2. `route_large_primes.md`: why the log log losses in Track B resist elementary routes.
-
-There is no other theory file. Conjecture A and its heuristic are in `../NOTES.md` §1–§12 and in the pre-registrations under `../predictions/`.
+Further records include the [early audit](audit_2026-12-21_AV_step5.md), [literature check](literature_check_2026-12-26.md), [research log](../NOTES.md) and [prediction archive](../predictions/).
