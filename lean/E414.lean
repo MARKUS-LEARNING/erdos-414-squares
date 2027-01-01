@@ -28,3 +28,5 @@ import E414.Crossing
 import E414.SquareShift
 import E414.OrbitTail
 import E414.ParallelOrbit
+import E414.SameParity
+import E414.Rigidity
