@@ -39,17 +39,18 @@ variable {a A S W v H : ℕ}
 
 /-- If the upper square is reached after an entry at 2 mod 4, then
 the unique possible doubled square must occur on the path. -/
-theorem double_test (g : Tests a A S W v H) {m : ℕ} (lo : a^2 < m)
+theorem double_gap (gap : 2*(a+1)^2 < H) (bound : H ≤ 2*(a+2)^2)
+    (square : IsSquare H) {m : ℕ} (lo : a^2 < m)
     (odd : m%2 = 1) :
     Visits (2*m) H ↔ Visits m ((a+1)^2) ∧ Visits (2*(a+1)^2) H := by
   have pos : 0 < 2*m := by omega
   constructor
   · rintro ⟨i,hi⟩
     obtain ⟨j,_,lt,r,_,hr⟩ := highway_exit_between (2*m) 0 i (Nat.zero_le _)
-      (show (2*m)%4 = 2 by omega) (hi.symm ▸ g.square)
+      (show (2*m)%4 = 2 by omega) (hi.symm ▸ square)
     have lower : 2*m ≤ h^[j] (2*m) := (iterate_strictMono pos).monotone (Nat.zero_le j)
     have upper : h^[j] (2*m) < h^[i] (2*m) := iterate_strictMono pos lt
-    have next := g.next
+    have next := bound
     have eq : r = a+1 := by
       rcases lt_trichotomy r (a+1) with small|same|big
       · have := Nat.pow_le_pow_left (show r ≤ a by omega) 2
@@ -58,9 +59,14 @@ theorem double_test (g : Tests a A S W v H) {m : ℕ} (lo : a^2 < m)
       · have := Nat.pow_le_pow_left (show a+2 ≤ r by omega) 2
         omega
     subst r
-    exact ⟨half_of_double_hit lo odd hr,(via pos ⟨j,hr⟩ g.gap.le).mp ⟨i,hi⟩⟩
+    exact ⟨half_of_double_hit lo odd hr,(via pos ⟨j,hr⟩ gap.le).mp ⟨i,hi⟩⟩
   · rintro ⟨⟨i,hi⟩,tail⟩
-    exact (via pos ⟨i,double_of_half_hit lo odd hi⟩ g.gap.le).mpr tail
+    exact (via pos ⟨i,double_of_half_hit lo odd hi⟩ gap.le).mpr tail
+
+theorem double_test (g : Tests a A S W v H) {m : ℕ} (lo : a^2 < m)
+    (odd : m%2 = 1) :
+    Visits (2*m) H ↔ Visits m ((a+1)^2) ∧ Visits (2*(a+1)^2) H :=
+  double_gap g.gap g.next g.square lo odd
 
 /-- For any odd input between the previous square and the end of the
 window, the answer agrees with the seed. This gives a gap in the possible
