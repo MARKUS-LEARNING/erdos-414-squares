@@ -143,6 +143,9 @@ jobs:
           #print axioms Erdos414.Isolated.progression_input
           #print axioms Erdos414.Isolated.two_steps
           #print axioms Erdos414.Isolated.fixed_offset
+          #print axioms Erdos414.route_parity
+          #print axioms Erdos414.no_first_hit
+          #print axioms Erdos414.next_square_of_windows
           #print axioms Erdos414.card_le_overshoots_add_collisions
           #print axioms Erdos414.two_pow_dvd_card_divisors
           #print axioms Erdos414.count_periodic
