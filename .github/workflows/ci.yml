@@ -147,6 +147,10 @@ jobs:
           #print axioms Erdos414.no_first_hit
           #print axioms Erdos414.point_of_windows
           #print axioms Erdos414.feeder_on_prefix
+          #print axioms Erdos414.SplitGate.double_test
+          #print axioms Erdos414.SplitGate.window_iff
+          #print axioms Erdos414.SplitGate.exclude_prefix
+          #print axioms Erdos414.SplitGate.recurrence
           #print axioms Erdos414.card_le_overshoots_add_collisions
           #print axioms Erdos414.two_pow_dvd_card_divisors
           #print axioms Erdos414.count_periodic
