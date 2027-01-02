@@ -165,6 +165,10 @@ jobs:
           #print axioms Erdos414.PellCut.first_step
           #print axioms Erdos414.PellCut.difference
           #print axioms Erdos414.PellCut.shifted_bound
+          #print axioms Erdos414.EvenFed.ab
+          #print axioms Erdos414.EvenFed.bc
+          #print axioms Erdos414.EvenFed.ac
+          #print axioms Erdos414.EvenFed.unbounded
           #print axioms Erdos414.card_le_overshoots_add_collisions
           #print axioms Erdos414.two_pow_dvd_card_divisors
           #print axioms Erdos414.count_periodic
