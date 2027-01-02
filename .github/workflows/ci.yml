@@ -153,6 +153,8 @@ jobs:
           #print axioms Erdos414.SplitGate.exclude_prefix
           #print axioms Erdos414.SplitGate.recurrence
           #print axioms Erdos414.ReverseCut.marked
+          #print axioms Erdos414.ReverseCut.odd_before
+          #print axioms Erdos414.ReverseCut.odd_covered
           #print axioms Erdos414.ReverseCut.exact_cut
           #print axioms Erdos414.ReverseCut.recurrence_iff
           #print axioms Erdos414.card_le_overshoots_add_collisions

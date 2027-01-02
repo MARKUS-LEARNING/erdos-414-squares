@@ -45,7 +45,7 @@ theorem marked (lh : L ≤ H) (width : 19680*L ≤ W^4) (sq : IsSquare H)
         have small := tau_fourth pos
         omega
       exact (Nat.add_le_add_left bound x).trans far
-    rcases bad with over | back
+    rcases bad with jumped | back
     · omega
     · exact (not_lt_of_ge cap) back.1
 
@@ -62,7 +62,7 @@ theorem exact_cut (lh : L ≤ H) (width : 19680*L ≤ W^4) (sq : IsSquare H) :
       | zero => exact ns s
       | succ j =>
         rw [Function.iterate_succ_apply] at le s
-        rcases bad with over | back
+        rcases bad with jumped | back
         · have rise : h x ≤ h^[j] (h x) :=
             (iterate_strictMono (pos.trans (lt_h pos))).monotone (Nat.zero_le j)
           omega
@@ -71,6 +71,30 @@ theorem exact_cut (lh : L ≤ H) (width : 19680*L ≤ W^4) (sq : IsSquare H) :
   · rintro ⟨B,cut⟩ x pos le even
     by_contra miss
     exact (not_lt_of_ge le) (marked lh width sq cut H pos (le.trans lh) ⟨even,miss⟩ (by omega)).1
+
+/-- A square reached from the double requires a strictly earlier
+square on the odd path, below half the height. -/
+theorem odd_before {x t : ℕ} (odd : x%2 = 1)
+    (sq : IsSquare (h^[t] (2*x))) :
+    ∃ i : ℕ, i < t ∧ 2*(h^[i] x) < h^[t] (2*x) ∧ IsSquare (h^[i] x) := by
+  induction t generalizing x with
+  | zero => exact (not_isSquare_of_mod_four (show (2*x)%4 = 2 by omega) sq).elim
+  | succ t ih =>
+    by_cases now : IsSquare x
+    · have rise : 2*x < h^[t+1] (2*x) :=
+        iterate_strictMono (show 0 < 2*x by omega) (Nat.zero_lt_succ t)
+      exact ⟨0,Nat.zero_lt_succ t,rise,now⟩
+    have next := (h_mod_two now).trans odd
+    rw [Function.iterate_succ_apply,h_two_mul (show Odd x from ⟨x/2,by omega⟩)] at sq ⊢
+    obtain ⟨i,lt,hi,s⟩ := ih next sq
+    exact ⟨i+1,by omega,by rw [Function.iterate_succ_apply]; exact hi,
+      by rw [Function.iterate_succ_apply]; exact s⟩
+
+theorem odd_covered (cover : Covered L H) {x : ℕ} (odd : x%2 = 1) (le : 2*x ≤ L) :
+    ∃ i : ℕ, 2*(h^[i] x) < H ∧ IsSquare (h^[i] x) := by
+  obtain ⟨t,bound,s⟩ := cover (2*x) (by omega) le (by omega)
+  obtain ⟨i,_,hi,hit⟩ := odd_before odd s
+  exact ⟨i,hi.trans_le bound,hit⟩
 
 theorem recurrence_iff :
     (∀ x : ℕ, 0 < x → SquareRecurs x) ↔
@@ -119,9 +143,7 @@ theorem recurrence_iff :
     · obtain ⟨i,_,sq⟩ := cover x pos (by omega) ev
       exact avoid i sq
     have odd : x%2 = 1 := by omega
-    obtain ⟨i,_,sq⟩ := cover (2*x) (by omega) le (by omega)
-    rw [shadow_avoiding odd avoid] at sq
-    have hp := orbit_parity_const x avoid i
-    exact not_isSquare_of_mod_four (by omega) sq
+    obtain ⟨i,_,sq⟩ := odd_covered cover odd le
+    exact avoid i sq
 
 end Erdos414.ReverseCut
