@@ -43,7 +43,11 @@ theorem ab (x : ℕ) (a : IsE2 100 (A x)) (b : IsE2 100 (B x)) :
     unfold A B
     rw [show 20790*x+1763-4 = 20790*x+1759 by omega]
     ring
-  refine ⟨by unfold B; omega,4860*A x*B x,?_,eq,?_⟩
+  have parity : 6*(B x-4)%4 = 2 := by
+    unfold B
+    rw [show 20790*x+1763-4 = 20790*x+1759 by omega]
+    omega
+  refine ⟨parity,4860*A x*B x,?_,eq,?_⟩
   · unfold A B
     ring_nf
     omega

@@ -401,3 +401,15 @@ jobs:
           EOF
       - name: Check Pell differences and forced overshoots
         run: python3 code/orbit/confluence/pell_cut.py
+      - name: Replay even-square entries and two-step controls
+        run: |
+          g++ -std=c++17 -Wall -Wextra -O3 code/orbit/confluence/even_fed.cpp -o /tmp/even_fed
+          /tmp/even_fed > /tmp/even_fed.out
+          diff -u - /tmp/even_fed.out <<'EOF'
+          1 70 76429592728980 76429592729028 76429592729604
+          2 162 408786043895440 408786043895460 408786043897764
+          0 217 733279498189356 733279498189380 733279498189956
+          0 316 10 9
+          1 472 10 7
+          2 212 10 9
+          EOF
