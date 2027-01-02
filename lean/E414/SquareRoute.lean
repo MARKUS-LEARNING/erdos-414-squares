@@ -33,10 +33,9 @@ theorem no_first_hit {a H i : ℕ} (pos : 0 < a)
   apply miss _ cross bound par
   exact ⟨i-(t+1),by rw [← Function.iterate_add_apply,Nat.sub_add_cancel ti,hi]⟩
 
-/-- A route certificate discards only squares of the current parity.
-The incoming orbit is forced through H as its next square. -/
-theorem next_square_of_windows {a H S W : ℕ} (pos : 0 < a)
-    (_target : IsSquare H) (le : a ≤ S) (lt : S < H) (width : 19680*S ≤ W^4)
+/-- The target may be a square or a prescribed predecessor. -/
+theorem point_of_windows {a H S W : ℕ} (pos : 0 < a)
+    (le : a ≤ S) (lt : S < H) (width : 19680*S ≤ W^4)
     (earlier : ∀ m : ℕ, a ≤ m → m < H → IsSquare m → m%2 = a%2 →
       ExcludeWindow a (a%2) m)
     (capture : ∀ z : ℕ, S < z → z ≤ S+W → z%2 = a%2 → ∃ i : ℕ, h^[i] z = H) :
@@ -44,7 +43,7 @@ theorem next_square_of_windows {a H S W : ℕ} (pos : 0 < a)
   have clear : ∀ j : ℕ, h^[j] a < H → ¬ IsSquare (h^[j] a) := by
     intro j
     induction j using Nat.strong_induction_on with
-    | h j ih =>
+    | ind j ih =>
       intro small sq
       have prev : ∀ k < j, ¬ IsSquare (h^[k] a) :=
         fun k hk => ih k hk ((iterate_strictMono pos hk).trans small)
@@ -64,5 +63,35 @@ theorem next_square_of_windows {a H S W : ℕ} (pos : 0 < a)
   refine ⟨_,hit,?_⟩
   intro j hj
   exact clear j ((iterate_strictMono pos hj).trans_eq hit)
+
+/-- An exact last step shared by a prefix of starting values. The first
+window forces a common term v. The remaining tests force the next square
+after v and specify its immediate predecessor. -/
+theorem feeder_on_prefix {A B v n H S W : ℕ} (width₀ : 19680*A ≤ B^4)
+    (join : WindowJoin A B v) (pos : 0 < v)
+    (le : v ≤ S) (lt : S < n) (width : 19680*S ≤ W^4)
+    (earlier : ∀ m : ℕ, v ≤ m → m < H → IsSquare m → m%2 = v%2 →
+      ExcludeWindow v (v%2) m)
+    (capture : ∀ z : ℕ, S < z → z ≤ S+W → z%2 = v%2 → ∃ i : ℕ, h^[i] z = n)
+    (ns : ¬ IsSquare n) (step : h n = H) (sq : IsSquare H) :
+    ∀ a : ℕ, 0 < a → a ≤ A → ∃ i j : ℕ, h^[i] a = v ∧ h^[i+j] a = n ∧
+      h^[i+j+1] a = H ∧ IsSquare (h^[i+j+1] a) ∧
+      ∀ k : ℕ, i ≤ k → k ≤ i+j → ¬ IsSquare (h^[k] a) := by
+  intro a ha small
+  obtain ⟨i,hi⟩ := prefix_of_window width₀ join ha small
+  have bound : n < H := (lt_h (show 0 < n by omega)).trans_eq step
+  obtain ⟨j,hj,clear⟩ := point_of_windows pos le lt width
+    (fun m low high => earlier m low (high.trans bound)) capture
+  have at_n : h^[i+j] a = n := by rw [Nat.add_comm,Function.iterate_add_apply,hi,hj]
+  have at_H : h^[i+j+1] a = H := by rw [Function.iterate_succ_apply',at_n,step]
+  refine ⟨i,j,hi,at_n,at_H,by rw [at_H]; exact sq,?_⟩
+  intro k low high
+  rcases lt_or_eq_of_le high with hlt|heq
+  · have eq : h^[k-i] v = h^[k] a := by
+      rw [← hi,← Function.iterate_add_apply,Nat.sub_add_cancel low]
+    rw [← eq]
+    exact clear _ (by omega)
+  · rw [heq,at_n]
+    exact ns
 
 end Erdos414
