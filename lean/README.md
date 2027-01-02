@@ -44,6 +44,7 @@ Every theorem below compiles with no `sorry`, and `#print axioms` lists only `pr
 | [Shifted](E414/Shifted.lean) and [OddBand](E414/OddBand.lean) | [Which crossings matter and a shorter interval test](../theory/shifted.md) |
 | [ShortWindow](E414/ShortWindow.lean) | [Fourth-power bound, transfer to a full prefix and the shorter odd interval](../theory/short_window.md) |
 | [SquareRoute](E414/SquareRoute.lean) | [Parity exclusions and exact predecessor visits on a whole prefix](../theory/square_route.md) |
+| [SplitGate](E414/SplitGate.lean) | [Odd ancestors, even windows and exclusion from a prefix](../theory/split_gate.md) |
 | [Offset16](E414/Offset16.lean) | [Factorization, necessary chain length and conditional ancestor transfer](../theory/offset16.md) and [large odd gates and first misses](../theory/large_odd_roots.md) |
 | [EdgeLoss](E414/EdgeLoss.lean) and [Predecessor](E414/Predecessor.lean) | [Weighted criterion for universal merging and uniqueness of a qualifying crossing](../theory/edge_loss.md) |
 | [SameParity](E414/SameParity.lean), [Rigidity](E414/Rigidity.lean), [SquareCuts](E414/SquareCuts.lean) | Same-parity equivalence, conditional two-class rigidity, and sufficiency of square checkpoints. See [hypotheses and quantifiers](../theory/cut_rigidity.md). |

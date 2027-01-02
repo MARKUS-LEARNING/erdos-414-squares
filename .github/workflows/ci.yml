@@ -148,6 +148,7 @@ jobs:
           #print axioms Erdos414.point_of_windows
           #print axioms Erdos414.feeder_on_prefix
           #print axioms Erdos414.SplitGate.double_test
+          #print axioms Erdos414.SplitGate.odd_iff
           #print axioms Erdos414.SplitGate.window_iff
           #print axioms Erdos414.SplitGate.exclude_prefix
           #print axioms Erdos414.SplitGate.recurrence
@@ -341,3 +342,11 @@ jobs:
           1557808818 1557808833 2426768248011060786 17 72 8
           EOF
           /tmp/route pairs 5 | sort -n | diff -u <(head -5 /tmp/routes) -
+      - name: Replay split tests and a tighter deadline failure
+        run: |
+          set -eo pipefail
+          g++ -std=c++17 -O3 -Wall -Wextra -fopenmp code/orbit/confluence/split_gate.cpp -o /tmp/split
+          export OMP_NUM_THREADS=2
+          rows=data/orbit/confluence/split_gate.txt
+          awk '{print $1,$2,$4,$5}' "$rows" | /tmp/split 2 | sort -n | diff -u "$rows" -
+          echo '16992 12015 7614 159' | /tmp/split 1 | awk 'END {exit !(NR==1 && $10==2 && $12==786)}'

@@ -17,8 +17,8 @@ theorem via {x y z : ℕ} (pos : 0 < x) (xy : Visits x y) (le : y ≤ z) :
   · rintro ⟨j,hj⟩
     exact ⟨j+i,by rw [Function.iterate_add_apply,hi,hj]⟩
 
-/-- H is the even target. The odd window ends at S+W, before or at
-the deadline for merging. Multiples of four only have to change residue
+/-- H is the even target. Odd starts through S+W must merge by the smaller
+square within the tested window. Multiples of four only have to change residue
 by 2*(S+W). No assumption that either square is hit. -/
 structure Tests (a A S W v H : ℕ) : Prop where
   lower : 2*a^2 < A
@@ -62,6 +62,22 @@ theorem double_test (g : Tests a A S W v H) {m : ℕ} (lo : a^2 < m)
   · rintro ⟨⟨i,hi⟩,tail⟩
     exact (via pos ⟨i,double_of_half_hit lo odd hi⟩ g.gap.le).mpr tail
 
+/-- For any odd input between the previous square and the end of the
+window, the answer agrees with the seed. This gives a gap in the possible
+backward spans of the smaller square. -/
+theorem odd_iff (g : Tests a A S W v H) {x : ℕ} (lo : a^2 < x)
+    (hi : x ≤ S+W) (odd : x%2 = 1) :
+    Visits x ((a+1)^2) ↔ Visits (S+2) ((a+1)^2) := by
+  have xv : Visits x v := by
+    by_cases le : x ≤ S
+    · exact odd_suffix_transfer g.width g.upper g.merge (S+1) lo le odd (by omega)
+    exact g.merge x (by omega) hi odd
+  have wide := g.wide
+  have seed := g.seed
+  have sv := g.merge (S+2) (by omega) (by omega) (by omega)
+  exact (via (show 0 < x by omega) xv g.deadline).trans
+    (via (show 0 < S+2 by omega) sv g.deadline).symm
+
 /-- Every even start in the outer window gives exactly the same answer.
 Only one odd path and one arithmetic continuation remain to test. -/
 theorem window_iff (g : Tests a A S W v H) {y : ℕ}
@@ -82,15 +98,14 @@ theorem window_iff (g : Tests a A S W v H) {y : ℕ}
   obtain ⟨m,rfl⟩ : ∃ m : ℕ, u = 2*m := ⟨u/2,by omega⟩
   have lo : a^2 < m := by omega
   have odd : m%2 = 1 := by omega
-  have mv : Visits m v := by
+  have small : m ≤ (a+1)^2 := by
     by_cases le : m ≤ S
-    · exact odd_suffix_transfer g.width upper g.merge (S+1) lo le odd (by omega)
-    exact g.merge m (by omega) (by omega) odd
-  have wide := g.wide
-  have seed := g.seed
-  have sv := g.merge (S+2) (by omega) (by omega) (by omega)
+    · exact le.trans upper.le
+    obtain ⟨j,hj⟩ := g.merge m (by omega) (by omega) odd
+    have riseM : m ≤ h^[j] m := (iterate_strictMono (show 0 < m by omega)).monotone (Nat.zero_le j)
+    exact (riseM.trans_eq hj).trans g.deadline
   rw [via pos hit (show 2*m ≤ H by omega), double_test g lo odd,
-    via (show 0 < m by omega) mv g.deadline,via (show 0 < S+2 by omega) sv g.deadline]
+    odd_iff g lo (by omega) odd]
 
 /-- Failure rules out the target from the entire prefix, even when the
 incoming parity is unknown and earlier squares may already have been hit. -/

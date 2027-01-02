@@ -26,9 +26,10 @@ int screen_tau(L x,const vector<int>& ps) {
 }
 
 int main(int argc,char**argv) {
-    if(argc!=4) return 2;
+    bool emit=argc==5 && string(argv[4])=="--candidates";
+    if(argc!=4 && !emit) return 2;
     L lo=stoll(argv[1]),hi=stoll(argv[2]),cap=stoll(argv[3]);
-    if(lo<3200000 || lo%2 || hi<lo || hi>2100000000 || cap<=0 || cap>60000) return 2;
+    if(lo<(emit?10000:3200000) || lo%2 || hi<lo || hi>2100000000 || cap<=0 || cap>60000) return 2;
     auto small=primes(2000000);
     vector<L> candidates;
     #pragma omp parallel for schedule(dynamic,100000)
@@ -42,6 +43,15 @@ int main(int argc,char**argv) {
         }
     }
     cerr<<"screen successes "<<candidates.size()<<endl;
+    if(emit) {
+        sort(candidates.begin(),candidates.end());
+        for(L e:candidates) {
+            L b=L(sqrtl(e*e/2)),x=2*b*b,steps=0;
+            while(x<e*e) { x+=screen_tau(x,small); ++steps; }
+            cout<<e<<" "<<b<<" "<<e*e-2*b*b<<" "<<steps<<'\n';
+        }
+        return 0;
+    }
     if(candidates.empty()) return 0;
     auto ps=segmented(int(*max_element(candidates.begin(),candidates.end())+500));
     #pragma omp parallel for schedule(dynamic)

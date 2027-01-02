@@ -1,6 +1,6 @@
 # Data inventory
 
-180 tracked files grouped by topic. Report links identify related experiments. For available generation commands see [computation records](../MANIFEST.md).
+181 tracked files grouped by topic. Report links identify related experiments. For available generation commands see [computation records](../MANIFEST.md).
 
 **Exclude the G = 97 run** from analysis. Use the [corrected G = 98 output](issue49/c5walk_C_1.25e9.txt). The [P52 report](../predictions/RESULT_2026-12-30_p52_issue49.md) explains the sampling error.
 
@@ -119,10 +119,11 @@ After staging data changes run `python3 scripts/check_catalog.py --write` from t
 | [gates_oddsq_k2_99999.txt.gz](issue49/gates_oddsq_k2_99999.txt.gz) | [P52](../predictions/RESULT_2026-12-30_p52_issue49.md) |
 | [tsakalis_rivers_k3_to_99999.csv.gz](issue49/tsakalis_rivers_k3_to_99999.csv.gz) | [P52](../predictions/RESULT_2026-12-30_p52_issue49.md) |
 
-## [orbit](../code/orbit/) · 60 files
+## [orbit](../code/orbit/) · 61 files
 
 | File | Related record |
 |---|---|
+| [confluence/split_gate.txt](orbit/confluence/split_gate.txt) | [Computation records](../MANIFEST.md) |
 | [excursions_1.1e9.txt](orbit/excursions_1.1e9.txt) | [Computation records](../MANIFEST.md) |
 | [excursions_merged_to_1e12.txt](orbit/excursions_merged_to_1e12.txt) | [Computation records](../MANIFEST.md) |
 | [excursions_run_to_2e11.txt](orbit/excursions_run_to_2e11.txt) | [Computation records](../MANIFEST.md) |

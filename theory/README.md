@@ -5,6 +5,7 @@ The research notes are frozen after merge. This guide tracks reading order. Appl
 ## Square recurrence and merging
 
 See [nine square pairs on the orbit of 1](square_route.md) for exact entries above the earlier census and the limits of the lower bound.
+See [odd ancestors and even square entry](split_gate.md) for a test that also excludes candidates.
 
 See [isolated direct steps](isolated.md) for the limits of bounded incoming jumps at odd squares.
 
