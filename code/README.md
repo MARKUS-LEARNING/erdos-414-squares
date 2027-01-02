@@ -22,6 +22,7 @@ Compile C with `gcc -O2` (add `-fopenmp -lpthread` where the file uses threads).
 | [square_route.cpp](orbit/confluence/square_route.cpp) and [search_routes.cpp](orbit/confluence/search_routes.cpp) | [Verify and discover consecutive square pairs on the orbit of 1](../theory/square_route.md) | finite checks |
 | [split_gate.cpp](orbit/confluence/split_gate.cpp) | [Separate odd ancestry from the final square approach](../theory/split_gate.md) | finite checks |
 | [reverse_pairs.cpp](orbit/confluence/reverse_pairs.cpp) | [Independent check of the largest reverse cut](../theory/reverse_cut.md) | finite check |
+| [odd_probe.cpp](orbit/confluence/odd_probe.cpp) | [Fixed-offset counterexamples and lane classification](../theory/lane_cut.md) | finite checks |
 | [entry.cpp](orbit/confluence/entry.cpp) | [Shortest incoming steps at offset 16](../theory/isolated.md) | finite checks |
 | [offset16.py](orbit/confluence/offset16.py) | [Predecessor and ancestor profiles](../theory/offset16.md) | finite checks |
 | [edge_loss.cpp](orbit/confluence/edge_loss.cpp) and [check_triples.cpp](orbit/confluence/check_triples.cpp) | [Weighted tests and direct checks of two triples](../theory/edge_loss.md) | finite checks |

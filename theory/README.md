@@ -7,6 +7,7 @@ The research notes are frozen after merge. This guide tracks reading order. Appl
 See [nine square pairs on the orbit of 1](square_route.md) for exact entries above the earlier census and the limits of the lower bound.
 See [odd ancestors and even square entry](split_gate.md) for a test that also excludes candidates.
 [Reverse cuts](reverse_cut.md) test square coverage without a local merging assumption.
+[Three failure modes](lane_cut.md) separate odd misses, late arrivals and overshoots.
 
 See [isolated direct steps](isolated.md) for the limits of bounded incoming jumps at odd squares.
 

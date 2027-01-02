@@ -65,3 +65,7 @@ Machine: 4-core Linux container. Compiler: gcc with -O2 (version printed by `gcc
 ## Reverse cuts
 
 [reverse_cut.txt](data/orbit/confluence/reverse_cut.txt) uses the same 154 inputs as the square entry tests. See [reverse cuts](theory/reverse_cut.md) for the boundary check, columns and replication.
+
+## Failure modes
+
+[lane_cut.txt](data/orbit/confluence/lane_cut.txt) decomposes the reverse cuts on the 154 selected pairs. See [three failure modes](theory/lane_cut.md) for columns and replay.

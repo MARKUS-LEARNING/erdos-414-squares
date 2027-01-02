@@ -42,7 +42,7 @@ Cone trace(L A,L T,L w,Step h){
     return c;
 }
 
-void check(L e,L b,L gap,L steps,L scale,bool reverse,const vector<int>& ps) {
+void check(L e,L b,L gap,L steps,L scale,bool reverse,bool lanes,const vector<int>& ps) {
     L H=e*e,D=2*b*b,w=12*L(ceil(sqrt(e)));
     assert(H-D==gap && gap>0 && H<=2*(b+1)*(b+1));
     L A=D-(4+scale)*w,S=b*b-2*w;
@@ -66,6 +66,46 @@ void check(L e,L b,L gap,L steps,L scale,bool reverse,const vector<int>& ps) {
     L x=D,used=0;
     while(x<H) {x=h(x);++used;}
     assert(x==H && used==steps);
+    if(lanes){
+        // Tag a failure by the first 2 mod 4 value, or by a pure
+        // multiple-of-four overshoot. Never classify successful paths.
+        vector<int> tag((H-A)/2+1);
+        L far[4]={},count[4]={},first[4]={},oddFar=0;
+        for(L y=H-2;y>A;y-=2){
+            L z=h(y);
+            assert(z>y && z%2==0);
+            if(z<=H && !tag[(z-A)/2]) continue;
+            int k=y%4==2 ? (y<D?1:2) : (z>H?3:tag[(z-A)/2]);
+            tag[(y-A)/2]=k;
+            far[k]=H-y; ++count[k]; first[k]=y;
+            if(k==1 && y%4==2) oddFar=(D-y)/2;
+        }
+        // Independent half-orbit recursion below D, using tau(2m)=2*tau(m).
+        vector<bool> miss((D-A)/4+1);
+        for(L y=D-4;y>A;y-=4){
+            L z=h(y);
+            assert(z%4==2);
+            miss[(D-y)/4]=z>D || miss[(D-z)/4];
+            assert(miss[(D-y)/4]==(tag[(y-A)/2]==1));
+        }
+        for(L y=D+4;y<H;y+=4) assert(tag[(y-A)/2]==2);
+        L pure=0;
+        for(int k=1;k<=3;++k) if(first[k]){
+            L u=first[k];
+            while(u<H && u%4==0) u=h(u);
+            if(k==3) assert(u>H);
+            else {
+                assert(u<H && (k==1?u<D:u>D));
+                if(k==1) pure=u-first[k];
+            }
+        }
+        Cone c=trace(A,H,w,h);
+        assert(max({far[1],far[2],far[3]})==c.far && count[1]+count[2]+count[3]==c.count);
+        #pragma omp critical
+        cout<<e<<" "<<oddFar<<" "<<far[1]<<" "<<far[2]<<" "<<far[3]<<" "
+            <<count[1]<<" "<<count[2]<<" "<<count[3]<<" "<<pure<<endl;
+        return;
+    }
     if(reverse){
         Cone upper=trace(A,H,w,h),lower=trace(A,D,w,h);
         bool ok=upper.far+w<H-A,via=lower.far+w<D-A;
@@ -138,7 +178,8 @@ void check(L e,L b,L gap,L steps,L scale,bool reverse,const vector<int>& ps) {
 
 int main(int argc,char**argv){
     bool reverse=argc==3 && string(argv[2])=="--reverse";
-    if(argc!=2 && !reverse) return 2;
+    bool lanes=argc==3 && string(argv[2])=="--lanes";
+    if(argc!=2 && !reverse && !lanes) return 2;
     L scale=stoll(argv[1]);
     if(scale<1 || scale>12) return 2;
     vector<array<L,4>> rows;
@@ -154,6 +195,6 @@ int main(int argc,char**argv){
     #pragma omp parallel for schedule(dynamic,1)
     for(int i=int(rows.size())-1;i>=0;--i){
         auto [r,s,d,u]=rows[i];
-        check(r,s,d,u,scale,reverse,ps);
+        check(r,s,d,u,scale,reverse,lanes,ps);
     }
 }
