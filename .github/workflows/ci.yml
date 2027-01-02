@@ -318,3 +318,22 @@ jobs:
           /tmp/loss --offsets 3 5655 | /tmp/entry > /tmp/entries
           test "$(wc -l < /tmp/entries)" = 689
           awk '$2 && $3>64' /tmp/entries | diff -u - <(echo '4317 1 128')
+      - name: Replay nine square pairs on the orbit of 1
+        run: |
+          set -eo pipefail
+          c=code/orbit/confluence
+          g++ -std=c++17 -O3 -Wall -Wextra -fopenmp "$c/square_route.cpp" -o /tmp/route
+          export OMP_NUM_THREADS=2
+          /tmp/route factor 9 | sort -n > /tmp/routes
+          diff -u - /tmp/routes <<'EOF'
+          6252282 6252297 39090842669298 14 144 32
+          7055346 7055347 49777751994102 5 20 8
+          11364104 11364109 129142609753066 7 96 64
+          17189920 17189955 295493108997310 20 448 64
+          59174750 59174751 3501645711929154 22 48 16
+          123247104 123247119 15189830157460030 44 128 8
+          202102156 202102197 40845281055814598 20 8 8
+          1301346356 1301346359 1693502278412979750 12 160 256
+          1557808818 1557808833 2426768248011060786 17 72 8
+          EOF
+          /tmp/route pairs 5 | sort -n | diff -u <(head -5 /tmp/routes) -

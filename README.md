@@ -7,6 +7,7 @@
 | Status | Result | Inspect |
 |---|---|---|
 | Observed | The orbit of 1 hits 23 squares below 10¹³. | [Square list](data/orbit/p50/squares_orbit1_to_1e13.txt) · [Census](theory/orbit1_pell_note.md) |
+| Finite lower bound | Nine further pairs give at least 41 square visits on the orbit of 1 through 2,426,768,360,172,821,889. Gaps between pairs remain unchecked. | [Exact visits and replay](theory/square_route.md) · [Lean implication](lean/E414/SquareRoute.lean) |
 | Proved in Lean | Universal merging is equivalent to every odd start hitting a square **and** all positive multiples of four merging pairwise. | [Proof](lean/E414/OrbitTail.lean) · [Explanation](theory/orbit_tail.md) |
 | Proved in Lean | Arbitrarily large odd m with both m and 2m on the orbit would imply infinitely many square hits. Existence of such unbounded pairs remains open. | [Doubling criterion](theory/orbit_tail.md) · [Exploratory data](data/orbit/shadow/) |
 | Finite merging | Every positive start through 4,410,007,446,603,142,952 reaches 4,410,007,446,603,693,294. The next start misses this target. | [Finite check and limits](theory/large_odd_roots.md) · [Lean proof of the implication](lean/E414/Offset16.lean) |

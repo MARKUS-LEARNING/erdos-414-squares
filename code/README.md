@@ -19,6 +19,7 @@ Compile C with `gcc -O2` (add `-fopenmp -lpthread` where the file uses threads).
 | [descent.py](orbit/confluence/descent.py) and [descent_scan.cpp](orbit/confluence/descent_scan.cpp) | [Finite spacing exceptions and counterexamples](../theory/gate_descent.md) | finite checks |
 | [shifted.cpp](orbit/confluence/shifted.cpp) and [odd_band.cpp](orbit/confluence/odd_band.cpp) | [Shifted cuts, odd intervals and boundary check](../theory/shifted.md) | finite checks |
 | [short_window.cpp](orbit/confluence/short_window.cpp) | [Search and independent divisor-pair check of a large prefix](../theory/short_window.md) and [the large-root replay](../theory/large_odd_roots.md) | finite checks |
+| [square_route.cpp](orbit/confluence/square_route.cpp) and [search_routes.cpp](orbit/confluence/search_routes.cpp) | [Verify and discover consecutive square pairs on the orbit of 1](../theory/square_route.md) | finite checks |
 | [entry.cpp](orbit/confluence/entry.cpp) | [Shortest incoming steps at offset 16](../theory/isolated.md) | finite checks |
 | [offset16.py](orbit/confluence/offset16.py) | [Predecessor and ancestor profiles](../theory/offset16.md) | finite checks |
 | [edge_loss.cpp](orbit/confluence/edge_loss.cpp) and [check_triples.cpp](orbit/confluence/check_triples.cpp) | [Weighted tests and direct checks of two triples](../theory/edge_loss.md) | finite checks |

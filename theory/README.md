@@ -4,6 +4,8 @@ The research notes are frozen after merge. This guide tracks reading order. Appl
 
 ## Square recurrence and merging
 
+See [nine square pairs on the orbit of 1](square_route.md) for exact entries above the earlier census and the limits of the lower bound.
+
 See [isolated direct steps](isolated.md) for the limits of bounded incoming jumps at odd squares.
 
 See [large odd roots](large_odd_roots.md) for the largest verified prefix here and its exact boundary for the chosen target.
