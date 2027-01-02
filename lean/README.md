@@ -49,6 +49,7 @@ Every theorem below compiles with no `sorry`, and `#print axioms` lists only `pr
 | [LaneCut](E414/LaneCut.lean) | [Three failure modes before an even square](../theory/lane_cut.md) |
 | [PellCut](E414/PellCut.lean) | [Nearby doubled squares and necessary divisor bounds](../theory/pell_cut_sieve.md) |
 | [EvenFed](E414/EvenFed.lean) | [Even-square entries at offsets 576 and 2304](../theory/even_fed.md) |
+| [SquareTrees](E414/SquareTrees.lean) | [Two-step entries and arbitrary finite trees under an explicit sieve input](../theory/square_trees.md) |
 | [Offset16](E414/Offset16.lean) | [Factorization, necessary chain length and conditional ancestor transfer](../theory/offset16.md) and [large odd gates and first misses](../theory/large_odd_roots.md) |
 | [EdgeLoss](E414/EdgeLoss.lean) and [Predecessor](E414/Predecessor.lean) | [Weighted criterion for universal merging and uniqueness of a qualifying crossing](../theory/edge_loss.md) |
 | [SameParity](E414/SameParity.lean), [Rigidity](E414/Rigidity.lean), [SquareCuts](E414/SquareCuts.lean) | Same-parity equivalence, conditional two-class rigidity, and sufficiency of square checkpoints. See [hypotheses and quantifiers](../theory/cut_rigidity.md). |

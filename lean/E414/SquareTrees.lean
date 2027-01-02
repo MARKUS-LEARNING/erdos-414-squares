@@ -7,10 +7,10 @@ def right (R t i : ℕ) := R*(t+i)+1
 def node (R t i : ℕ) := 4*(left R t i * right R t i)
 
 /-- Specialization of Zheng, Theorem 2, to 2d primitive forms.
-Only the divisor counts are requested. K must precede the slope R. -/
+Only the divisor counts are requested. K and M must precede the slope R. -/
 def Prescription : Prop :=
-  ∀ d : ℕ, 0 < d → ∃ K : ℕ, 0 < K ∧
-    ∀ R : ℕ, 0 < R → ∀ u : ℕ → ℕ, (∀ i, 0 < i → i ≤ d → 0 < u i) →
+  ∀ d : ℕ, 0 < d → ∃ K M : ℕ, 0 < K ∧ 0 < M ∧
+    ∀ R : ℕ, 0 < R → M ∣ R → ∀ u : ℕ → ℕ, (∀ i, 0 < i → i ≤ d → 0 < u i) →
     ∀ N : ℕ, ∃ t : ℕ, N ≤ t ∧ d < t ∧
       ∀ i : ℕ, 0 < i → i ≤ d →
         (left R t i).divisors.card = K ∧ (right R t i).divisors.card = K*u i
@@ -80,9 +80,9 @@ theorem realize (input : Prescription) {d : ℕ} (hd : 0 < d)
     (p : ℕ → ℕ) (parent : ∀ i, 0 < i → i ≤ d → p i < i) :
     ∃ R : ℕ, 0 < R ∧ 2 ∣ R ∧ ∀ N : ℕ, ∃ t : ℕ, N ≤ t ∧ d < t ∧
       ∀ i : ℕ, 0 < i → i ≤ d → h (node R t i) = node R t (p i) := by
-  obtain ⟨K,hK,sieve⟩ := input d hd
-  let F := Nat.factorial d
-  have hf : 0 < F := Nat.factorial_pos d
+  obtain ⟨K,M,hK,hM,sieve⟩ := input d hd
+  let F := Nat.factorial d * M
+  have hf : 0 < F := Nat.mul_pos (Nat.factorial_pos d) hM
   have hr : 0 < 6*K*F := by positivity
   let u := fun i => 48*F^2*(i^2-(p i)^2)
   have hu : ∀ i, 0 < i → i ≤ d → 0 < u i := by
@@ -92,10 +92,10 @@ theorem realize (input : Prescription) {d : ℕ} (hd : 0 < d)
     positivity
   refine ⟨6*K*F,hr,⟨3*K*F,by ring⟩,?_⟩
   intro N
-  obtain ⟨t,large,dt,counts⟩ := sieve _ hr u hu N
+  obtain ⟨t,large,dt,counts⟩ := sieve _ hr (dvd_mul_of_dvd_right (dvd_mul_left M (Nat.factorial d)) (6*K)) u hu N
   refine ⟨t,large,dt,?_⟩
   intro i hi le
-  exact step (parent i hi le) (le.trans dt.le) (Nat.dvd_factorial hi le)
+  exact step (parent i hi le) (le.trans dt.le) (dvd_mul_of_dvd_left (Nat.dvd_factorial hi le) M)
     (counts i hi le).1 (counts i hi le).2
 
 theorem chains (input : Prescription) {d : ℕ} (hd : 0 < d) (N : ℕ) :
@@ -124,5 +124,36 @@ theorem chains (input : Prescription) {d : ℕ} (hd : 0 < d) (N : ℕ) :
     omega
   · rw [run d le_rfl]
     simpa using (position R (show 0 ≤ t by omega))
+
+
+/-- The requested case. Both jumps take place in one gap between squares. -/
+theorem two_step (input : Prescription) (N : ℕ) :
+    ∃ x e : ℕ, N < x ∧ e%4 = 2 ∧ (e-1)^2 < x ∧ x < h x ∧
+      h x < e^2 ∧ h (h x) = e^2 := by
+  obtain ⟨R,hr,evenR,g⟩ := realize input (show 0 < 2 by decide)
+    (fun i => i-1) (by intros; omega)
+  obtain ⟨t,large,dt,edges⟩ := g (N+4*R+3)
+  have h2 : h (node R t 2) = node R t 1 := edges 2 (by decide) le_rfl
+  have h1 : h (node R t 1) = node R t 0 := edges 1 (by decide) (by decide)
+  have big : N < node R t 2 := by
+    have a : t-2 ≤ R*(t-2) := by simpa using Nat.mul_le_mul_right (t-2) (show 1 ≤ R from hr)
+    have b : left R t 2 ≤ left R t 2 * right R t 2 := by
+      simpa using Nat.mul_le_mul_left (left R t 2) (show 1 ≤ right R t 2 by unfold right; omega)
+    unfold left at b
+    unfold node left
+    omega
+  have finish : h (h (node R t 2)) = (2*(R*t+1))^2 := by
+    rw [h2,h1]
+    simpa using (position R (show 0 ≤ t by omega))
+  have inc := lt_h (show 0 < node R t 2 by omega)
+  refine ⟨node R t 2,2*(R*t+1),big,?_,?_,inc,?_,finish⟩
+  · obtain ⟨w,hw⟩ := evenR
+    rw [hw]
+    ring_nf
+    omega
+  · rw [show 2*(R*t+1)-1 = 2*(R*t)+1 by omega]
+    have bound := Nat.mul_le_mul_left R (show 4*R ≤ t by omega)
+    nlinarith only [position R (show 2 ≤ t by omega),bound]
+  · exact (lt_h (show 0 < h (node R t 2) by omega)).trans_eq finish
 
 end Erdos414.SquareTrees

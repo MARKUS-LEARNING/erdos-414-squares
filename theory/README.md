@@ -10,6 +10,7 @@ See [odd ancestors and even square entry](split_gate.md) for a test that also ex
 [Three failure modes](lane_cut.md) separate odd misses, late arrivals and overshoots.
 [The Pell sieve](pell_cut_sieve.md) bounds the number of even square targets with very short reverse cuts.
 [Even-square entries](even_fed.md) give a quantitative lower bound for the separate one-step question.
+[Arbitrary finite square-entry trees](square_trees.md) give infinitely many two-step entries using Zheng’s linear-form theorem. See the [sieve details](square_trees_sieve.md).
 
 See [isolated direct steps](isolated.md) for the limits of bounded incoming jumps at odd squares.
 
