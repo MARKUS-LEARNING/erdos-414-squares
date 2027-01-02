@@ -23,7 +23,7 @@ theorem position {i t : ℕ} (R : ℕ) (le : i ≤ t) :
   rw [Nat.add_sub_cancel_left]
   ring
 
-theorem separate {R t i : ℕ} (even : 2 ∣ R) (div : i ∣ R) (le : i ≤ t) :
+theorem separate_support {R t i : ℕ} (even : 2 ∣ R) (div : ∀ p : ℕ, p.Prime → p ∣ i → p ∣ R) (le : i ≤ t) :
     Nat.Coprime (left R t i) (right R t i) := by
   change Nat.gcd (left R t i) (right R t i) = 1
   by_contra ne
@@ -42,9 +42,33 @@ theorem separate {R t i : ℕ} (even : 2 ∣ R) (div : i ∣ R) (le : i ≤ t) :
     · rcases hp.dvd_mul.mp a with c|c
       · exact dvd_trans c even
       exact c
-    exact dvd_trans b div
+    exact div p hp b
   have one := (Nat.dvd_add_right (dvd_mul_of_dvd_left pr (t-i))).mp l
   exact hp.not_dvd_one one
+
+theorem separate {R t i : ℕ} (even : 2 ∣ R) (div : i ∣ R) (le : i ≤ t) :
+    Nat.Coprime (left R t i) (right R t i) :=
+  separate_support even (fun _ _ h => dvd_trans h div) le
+
+theorem prescribed_count {K F t i u : ℕ} (it : i ≤ t)
+    (div : ∀ p : ℕ, p.Prime → p ∣ i → p ∣ F)
+    (a : (left (6*K*F) t i).divisors.card = K)
+    (b : (right (6*K*F) t i).divisors.card = K*u) :
+    (node (6*K*F) t i).divisors.card = 3*(K*(K*u)) := by
+  let R := 6*K*F
+  have even : 2 ∣ R := ⟨3*K*F,by unfold R; ring⟩
+  have co := separate_support even (fun p hp h => dvd_mul_of_dvd_right (div p hp h) (6*K)) it
+  have odd (z : ℕ) : Odd (R*z+1) := by
+    obtain ⟨w,hw⟩ := even
+    exact ⟨w*z,by rw [hw]; ring⟩
+  have parity : Odd (left R t i * right R t i) := (odd (t-i)).mul (odd (t+i))
+  have count : (node R t i).divisors.card = 3*(K*(K*u)) := by
+    unfold node
+    rw [show (4 : ℕ) = 2^2 by decide,card_divisors_two_pow_mul parity,
+      Nat.Coprime.card_divisors_mul co]
+    change 3*((left (6*K*F) t i).divisors.card * (right (6*K*F) t i).divisors.card) = _
+    rw [a,b]
+  exact count
 
 theorem step {K F t i j : ℕ} (ji : j < i) (it : i ≤ t)
     (div : i ∣ F)
@@ -52,18 +76,7 @@ theorem step {K F t i j : ℕ} (ji : j < i) (it : i ≤ t)
     (b : (right (6*K*F) t i).divisors.card = K*(48*F^2*(i^2-j^2))) :
     h (node (6*K*F) t i) = node (6*K*F) t j := by
   let R := 6*K*F
-  have even : 2 ∣ R := ⟨3*K*F,by unfold R; ring⟩
-  have co := separate even (dvd_mul_of_dvd_right div (6*K)) it
-  have odd (z : ℕ) : Odd (R*z+1) := by
-    obtain ⟨w,hw⟩ := even
-    exact ⟨w*z,by rw [hw]; ring⟩
-  have parity : Odd (left R t i * right R t i) := (odd (t-i)).mul (odd (t+i))
-  have count : (node R t i).divisors.card = 3*(K*(K*(48*F^2*(i^2-j^2)))) := by
-    unfold node
-    rw [show (4 : ℕ) = 2^2 by decide,card_divisors_two_pow_mul parity,
-      Nat.Coprime.card_divisors_mul co]
-    change 3*((left (6*K*F) t i).divisors.card * (right (6*K*F) t i).divisors.card) = _
-    rw [a,b]
+  have count := prescribed_count it (fun _ _ hi => dvd_trans hi div) a b
   have total : (node R t i).divisors.card + 4*(R*j)^2 = 4*(R*i)^2 := by
     rw [count]
     have eq := Nat.sub_add_cancel (Nat.pow_le_pow_left ji.le 2)

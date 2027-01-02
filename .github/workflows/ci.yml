@@ -177,6 +177,9 @@ jobs:
           #print axioms Erdos414.SquareTrees.two_step
           #print axioms Erdos414.Incoming.block
           #print axioms Erdos414.Incoming.landing
+          #print axioms Erdos414.Incoming.from_below
+          #print axioms Erdos414.SquareTrees.prescribed_count
+          #print axioms Erdos414.Incoming.program
           #print axioms Erdos414.card_le_overshoots_add_collisions
           #print axioms Erdos414.two_pow_dvd_card_divisors
           #print axioms Erdos414.count_periodic
