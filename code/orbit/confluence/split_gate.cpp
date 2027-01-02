@@ -5,7 +5,44 @@
 #error Enable assertions
 #endif
 
-void check(L e,L b,L gap,L steps,L scale,const vector<int>& ps) {
+// In a square-free gap, reject a takeoff if it overshoots T or
+// lands on another rejected point. For T=D only even starts are used.
+// If no rejection reaches the first W positions, earlier starts cannot
+// enter this set directly. Return the farthest rejection and a witness.
+struct Cone {
+    L far=0,count=0,jumps=0,depth=0;
+};
+template<class Step>
+Cone trace(L A,L T,L w,Step h){
+    vector<int> depth((T-A)/2+1);
+    Cone c;
+    for(L x=T-2;x>A;x-=2){
+        L y=h(x);
+        assert(y>x && y%2==0);
+        if(y>T) ++c.jumps;
+        int d=y>T?1:depth[(y-A)/2];
+        if(d){
+            depth[(x-A)/2]=y>T?1:d+1;
+            ++c.count;
+            c.far=T-x;
+            c.depth=max(c.depth,L(depth[(x-A)/2]));
+        }
+    }
+    if(c.far+w<T-A){
+        // Check the exact boundary L=T-far-2 and the one-step
+        // implication directly, including takeoffs below L.
+        L L0=T-c.far-2;
+        assert(L0-w>=A);
+        for(L x=L0-w+2;x<=L0;x+=2){
+            L y=h(x);
+            assert(y<=T && !depth[(y-A)/2]);
+        }
+        if(c.far) assert(depth[(L0+2-A)/2]);
+    }
+    return c;
+}
+
+void check(L e,L b,L gap,L steps,L scale,bool reverse,const vector<int>& ps) {
     L H=e*e,D=2*b*b,w=12*L(ceil(sqrt(e)));
     assert(H-D==gap && gap>0 && H<=2*(b+1)*(b+1));
     L A=D-(4+scale)*w,S=b*b-2*w;
@@ -29,6 +66,16 @@ void check(L e,L b,L gap,L steps,L scale,const vector<int>& ps) {
     L x=D,used=0;
     while(x<H) {x=h(x);++used;}
     assert(x==H && used==steps);
+    if(reverse){
+        Cone upper=trace(A,H,w,h),lower=trace(A,D,w,h);
+        bool ok=upper.far+w<H-A,via=lower.far+w<D-A;
+        assert(!via || ok);
+        #pragma omp critical
+        cout<<e<<" "<<w<<" "<<gap<<" "<<ok<<" "<<upper.far<<" "<<upper.count<<" "
+            <<upper.jumps<<" "<<upper.depth<<" "<<via<<" "<<lower.far<<" "
+            <<lower.count<<" "<<lower.jumps<<" "<<lower.depth<<endl;
+        return;
+    }
     // The doubled odd window starts at 2*S+4 and ends at 2*S+2*w.
     // Below D the doubled trajectories stay 2 mod 4 until they cross D.
     vector<L> last(D-A+1);
@@ -90,7 +137,8 @@ void check(L e,L b,L gap,L steps,L scale,const vector<int>& ps) {
 }
 
 int main(int argc,char**argv){
-    if(argc!=2) return 2;
+    bool reverse=argc==3 && string(argv[2])=="--reverse";
+    if(argc!=2 && !reverse) return 2;
     L scale=stoll(argv[1]);
     if(scale<1 || scale>12) return 2;
     vector<array<L,4>> rows;
@@ -106,6 +154,6 @@ int main(int argc,char**argv){
     #pragma omp parallel for schedule(dynamic,1)
     for(int i=int(rows.size())-1;i>=0;--i){
         auto [r,s,d,u]=rows[i];
-        check(r,s,d,u,scale,ps);
+        check(r,s,d,u,scale,reverse,ps);
     }
 }

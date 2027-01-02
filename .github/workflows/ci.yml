@@ -355,3 +355,13 @@ jobs:
           rows=data/orbit/confluence/split_gate.txt
           awk '{print $1,$2,$4,$5}' "$rows" | /tmp/split 2 | sort -n | diff -u "$rows" -
           echo '16992 12015 7614 159' | /tmp/split 1 | awk 'END {exit !(NR==1 && $10==2 && $12==786)}'
+      - name: Check reverse cuts and independently verify the largest boundary
+        run: |
+          set -eo pipefail
+          export OMP_NUM_THREADS=2
+          rows=data/orbit/confluence/split_gate.txt
+          cuts=data/orbit/confluence/reverse_cut.txt
+          awk '{print $1,$2,$4,$5}' "$rows" | /tmp/split 2 --reverse | sort -n | diff -u "$cuts" -
+          paste "$cuts" "$rows" | awk 'NF!=28 || $1!=$14 || $4!=($19==0) || $4!=$9 {exit 1}'
+          g++ -std=c++17 -O3 -Wall -Wextra code/orbit/confluence/reverse_pairs.cpp -o /tmp/revp
+          /tmp/revp | diff -u <(echo '2426768313438557124 2426768313438550462 2426768313438550464 1099 83 14 6') -

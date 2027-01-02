@@ -61,3 +61,7 @@ Machine: 4-core Linux container. Compiler: gcc with -O2 (version printed by `gcc
 ## Square entry tests
 
 [split_gate.txt](data/orbit/confluence/split_gate.txt) records the 154 selected pairs checked by [split_gate.cpp](code/orbit/confluence/split_gate.cpp). See [the column definitions and replay commands](theory/split_gate.md). Exploratory.
+
+## Reverse cuts
+
+[reverse_cut.txt](data/orbit/confluence/reverse_cut.txt) uses the same 154 inputs as the square entry tests. See [reverse cuts](theory/reverse_cut.md) for the boundary check, columns and replication.
