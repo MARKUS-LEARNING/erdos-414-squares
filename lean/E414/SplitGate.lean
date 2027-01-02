@@ -11,7 +11,7 @@ theorem via {x y z : ℕ} (pos : 0 < x) (xy : Visits x y) (le : y ≤ z) :
   · rintro ⟨j,hj⟩
     have ij : i ≤ j := by
       by_contra! bad
-      have := iterate_strictMono pos bad
+      have badlt : h^[j] x < h^[i] x := iterate_strictMono pos bad
       omega
     exact ⟨j-i,by rw [← hi,← Function.iterate_add_apply,Nat.sub_add_cancel ij,hj]⟩
   · rintro ⟨j,hj⟩
@@ -19,7 +19,7 @@ theorem via {x y z : ℕ} (pos : 0 < x) (xy : Visits x y) (le : y ≤ z) :
 
 /-- H is the even target. The odd window ends at S+W, before or at
 the deadline for merging. Multiples of four only have to change residue
-by 2*S. No assumption that either square is hit. -/
+by 2*(S+W). No assumption that either square is hit. -/
 structure Tests (a A S W v H : ℕ) : Prop where
   lower : 2*a^2 < A
   room : A+W ≤ 2*S
@@ -30,7 +30,7 @@ structure Tests (a A S W v H : ℕ) : Prop where
   deadline : v ≤ (a+1)^2
   merge : ∀ z : ℕ, S < z → z ≤ S+W → z%2 = 1 → Visits z v
   escape : ∀ z : ℕ, A < z → z ≤ A+W → z%4 = 0 →
-    ∃ u : ℕ, Visits z u ∧ u%4 = 2 ∧ u ≤ 2*S
+    ∃ u : ℕ, Visits z u ∧ u%4 = 2 ∧ u ≤ 2*(S+W)
   gap : 2*(a+1)^2 < H
   next : H ≤ 2*(a+2)^2
   square : IsSquare H
@@ -48,7 +48,7 @@ theorem double_test (g : Tests a A S W v H) {m : ℕ} (lo : a^2 < m)
     obtain ⟨j,_,lt,r,_,hr⟩ := highway_exit_between (2*m) 0 i (Nat.zero_le _)
       (show (2*m)%4 = 2 by omega) (hi.symm ▸ g.square)
     have lower : 2*m ≤ h^[j] (2*m) := (iterate_strictMono pos).monotone (Nat.zero_le j)
-    have upper := iterate_strictMono pos lt
+    have upper : h^[j] (2*m) < h^[i] (2*m) := iterate_strictMono pos lt
     have next := g.next
     have eq : r = a+1 := by
       rcases lt_trichotomy r (a+1) with small|same|big
@@ -72,7 +72,7 @@ theorem window_iff (g : Tests a A S W v H) {y : ℕ}
   have gap := g.gap
   have upper := g.upper
   have pos : 0 < y := by omega
-  obtain ⟨u,hit,par,bound⟩ : ∃ u : ℕ, Visits y u ∧ u%4 = 2 ∧ u ≤ 2*S := by
+  obtain ⟨u,hit,par,bound⟩ : ∃ u : ℕ, Visits y u ∧ u%4 = 2 ∧ u ≤ 2*(S+W) := by
     by_cases hz : y%4 = 0
     · exact g.escape y start stop hz
     exact ⟨y,⟨0,rfl⟩,by omega,by omega⟩
@@ -82,9 +82,10 @@ theorem window_iff (g : Tests a A S W v H) {y : ℕ}
   obtain ⟨m,rfl⟩ : ∃ m : ℕ, u = 2*m := ⟨u/2,by omega⟩
   have lo : a^2 < m := by omega
   have odd : m%2 = 1 := by omega
-  have le : m ≤ S := by omega
-  have mv : Visits m v :=
-    odd_suffix_transfer g.width upper g.merge (S+1) lo le odd (by omega)
+  have mv : Visits m v := by
+    by_cases le : m ≤ S
+    · exact odd_suffix_transfer g.width upper g.merge (S+1) lo le odd (by omega)
+    exact g.merge m (by omega) (by omega) odd
   have wide := g.wide
   have seed := g.seed
   have sv := g.merge (S+2) (by omega) (by omega) (by omega)
