@@ -8,6 +8,7 @@ See [nine square pairs on the orbit of 1](square_route.md) for exact entries abo
 See [odd ancestors and even square entry](split_gate.md) for a test that also excludes candidates.
 [Reverse cuts](reverse_cut.md) test square coverage without a local merging assumption.
 [Three failure modes](lane_cut.md) separate odd misses, late arrivals and overshoots.
+[The Pell sieve](pell_cut_sieve.md) bounds the number of even square targets with very short reverse cuts.
 
 See [isolated direct steps](isolated.md) for the limits of bounded incoming jumps at odd squares.
 

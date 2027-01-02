@@ -395,3 +395,5 @@ jobs:
           9934199 37824 2044 0 109 0
           9934199 37824 2586 2 139 6
           EOF
+      - name: Check Pell differences and forced overshoots
+        run: python3 code/orbit/confluence/pell_cut.py

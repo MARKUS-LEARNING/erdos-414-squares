@@ -32,10 +32,8 @@ difference between the new and old squared first coordinates. -/
 theorem difference {A B e f b : ℕ} (unit : A^2 = 1+2*B^2)
     (mul : e = A*f+2*B*b) : B ∣ e^2-f^2 := by
   have id : e^2 = f^2 + B*(2*B*f^2+4*A*f*b+4*B*b^2) := by
-    rw [mul]
-    have h1 := congrArg (fun t : ℕ => t*f^2) unit
-    dsimp only at h1
-    nlinarith only [h1]
+    rw [mul,add_sq,mul_pow A f 2,unit]
+    ring
   exact ⟨2*B*f^2+4*A*f*b+4*B*b^2,by rw [id,Nat.add_sub_cancel_left]⟩
 
 /-- A necessary divisor bound for every earlier even coordinate
@@ -50,8 +48,8 @@ theorem shifted_bound {A B e f b L : ℕ} (cover : Covered L (e^2))
     have : 2*e ≤ e^2+1 := by nlinarith [Nat.mul_le_mul_left e (show 2 ≤ e by omega)]
     omega
   have parity : (e^2-f^2)%2 = 0 := by
-    have a : e^2%2 = 0 := by rw [pow_two,Nat.mul_mod,ev]; simp
-    have c : f^2%2 = 0 := by rw [pow_two,Nat.mul_mod,fv]; simp
+    have a : e^2%2 = 0 := by rw [pow_two,Nat.mul_mod,ev]
+    have c : f^2%2 = 0 := by rw [pow_two,Nat.mul_mod,fv]
     omega
   have ns : ¬ IsSquare (e^2-f^2) := by
     rintro ⟨r,hr⟩
